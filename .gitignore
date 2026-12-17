@@ -51,3 +51,15 @@ Thumbs.db
 !/시험결과/평면도.pdf
 !/시험결과/토목물량표.xlsx
 !/시험결과/설계변경표.xlsx
+# Local civil engineering sessions
+HJ_v3_*/
+*.hwp
+*.hwpx
+*.docx
+*.pptx
+*.dgn
+*.tmp
+profiles/
+*.json
+!ZWCAD_MCP/도구스키마.json
+!검증/도구스키마.json

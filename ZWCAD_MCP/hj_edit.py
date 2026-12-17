@@ -65,12 +65,11 @@ def validate(doc,a,view):
         e=c.target(doc,a["handle"])
         k=c.kind(e)
         ok=k=="circle"
-        if k in ("polyline","lwpolyline") and e.Closed and len(e.Coordinates)==8:
-            xy=e.Coordinates
-            pts=list(zip(xy[::2],xy[1::2]))
-            ok=(len(set(pts))==4 and len(set(xy[::2]))==len(set(xy[1::2]))==2 and
-                all((p[0]==q[0] or p[1]==q[1]) and e.GetBulge(i)==0 for i,(p,q) in enumerate(zip(pts,pts[1:]+pts[:1]))))
-        c.require(ok and e.Area>0 and tuple(e.Normal)==(0.,0.,1.) and view["before"]["length"]/a["pattern_scale"]<5000,"BOUNDARY","XY 평면 원 또는 축 정렬 사각형과 적정 해치 간격 필요")
+        if k in ("polyline","lwpolyline") and e.Closed and len(e.Coordinates)<=1000:
+            import hj_engineering as eng, hj_quantity as q
+            poly=eng.boundary(c,q.read_entity(c,e,{},doc))
+            ok=poly.area>0
+        c.require(ok and e.Area>0 and tuple(e.Normal)==(0.,0.,1.) and view["before"]["length"]/a["pattern_scale"]<5000,"BOUNDARY","XY 평면 원 또는 500점 이하의 단순 직선 폐합 경계와 적정 해치 간격 필요")
     if op=="rectangle":
         c.require(all(x!=y for x,y in zip(a["p1"],a["p2"])),"ZERO","가로·세로를 확인하세요.")
     if op=="aligned_dim":

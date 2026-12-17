@@ -8,7 +8,17 @@ class ReadProxy:
         self.values={}
     def __getattr__(self,key):
         if key in self.values:return self.values[key]
-        if key in ("GetBoundingBox","GetBulge"):
+        if key=="GetBulge":
+            k=(self.ObjectName,key)
+            if k not in self.cache:self.cache[k]=self.raw.GetIDsOfNames(0,key)
+            def bulge(i):
+                try:return self.raw.Invoke(self.cache[k],0,1,True,int(i))
+                except Exception:
+                    from win32com.client import dynamic
+                    return dynamic.Dispatch(self.raw).GetBulge(i)
+            self.values[key]=bulge
+            return bulge
+        if key=="GetBoundingBox":
             from win32com.client import dynamic
             return getattr(dynamic.Dispatch(self.raw),key)
         if key.startswith("_"):raise AttributeError(key)

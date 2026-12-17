@@ -2,10 +2,10 @@ import subprocess as sp,sys,os,json,shutil,threading,time,datetime,pathlib
 from pathlib import Path
 def ts(): return datetime.datetime.now().astimezone().isoformat(timespec="milliseconds")
 class Codex:
-    def __init__(self,log):
+    def __init__(self,log,timeout=180):
         self.log=Path(log) if log else None;self.seq=0
         self.p=sp.Popen([shutil.which("codex"),"app-server"],stdin=sp.PIPE,stdout=sp.PIPE,stderr=sp.DEVNULL,creationflags=sp.CREATE_NO_WINDOW)
-        self.timer=threading.Timer(180,self.p.kill); self.timer.daemon=True;self.timer.start()
+        self.timer=threading.Timer(timeout,self.p.kill); self.timer.daemon=True;self.timer.start()
         self.rpc("initialize",clientInfo={"name":"hj_zwcad_check","version":"2.0"},capabilities={"experimentalApi":True})
         self.send({"method":"initialized","params":{}})
         self.thread=self.rpc("thread/start",ephemeral=True,cwd=os.getcwd())["thread"]["id"]

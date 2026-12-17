@@ -34,6 +34,24 @@ def read_entity(c,e,layer_state,doc):
         for p in ("PatternName","Area"):r[p]=c.optional(e,p)
     return r
 
+def rotation(seq):
+    """Lexicographically smallest cyclic rotation in linear time."""
+    n=len(seq); i,j,k=0,1,0
+    while i<n and j<n and k<n:
+        a,b=seq[(i+k)%n],seq[(j+k)%n]
+        if a==b:
+            k+=1
+            continue
+        if a>b:
+            i+=k+1
+            if i==j:i+=1
+        else:
+            j+=k+1
+            if i==j:j+=1
+        k=0
+    first=min(i,j)
+    return seq[first:]+seq[:first]
+
 def fingerprint(r):
     k=r["kind"]
     if k=="line" and r.get("StartPoint") and r.get("EndPoint"):
@@ -44,9 +62,21 @@ def fingerprint(r):
             if r.get("StartAngle") is None or r.get("EndAngle") is None:return
             v.extend([r["StartAngle"],r["EndAngle"]])
     elif k in PL and r.get("bulges") is not None and r.get("normal") and r.get("elevation") is not None:
-        v=[r["coordinates"],r["closed"],r["bulges"],r["elevation"],r["normal"]]
+        if r.get("coordinates_truncated") or r["closed"] is None:return
+        pts=r["coordinates"]
+        vertices=list(zip(pts[::2],pts[1::2]))
+        if r["closed"]:vertices+=vertices[:1]
+        if not r["bulges"] or len(r["bulges"])!=len(vertices)-1:return
+        edges=[(p,t,b or 0) for p,t,b in zip(vertices,vertices[1:],r["bulges"])]
+        reverse=[(t,p,-b if b else 0) for p,t,b in reversed(edges)]
+        if r["closed"]:edges,reverse=rotation(edges),rotation(reverse)
+        v=[min(edges,reverse),r["closed"],r["elevation"],r["normal"]]
     else:return
-    return hashlib.sha256(json.dumps([k,v],allow_nan=False).encode()).digest()
+    def normalize(x):
+        if isinstance(x,(list,tuple)):return [normalize(z) for z in x]
+        if isinstance(x,(float,int)):return float(x) if x else 0.
+        return x
+    return hashlib.sha256(json.dumps([k,normalize(v)],allow_nan=False).encode()).digest()
 
 def grouped(rows,field="layer"):
     groups=defaultdict(list)
@@ -85,7 +115,7 @@ def analyze(s):
     s.update(layers=grouped(rows),structures=grouped(rows,"structure"),problems=problems)
     s["summary"]=dict(count=len(rows),types=dict(Counter(r["kind"] for r in rows)),issue_counts=dict(counts),
                       layers=len(s["layers"]),unmapped=sum("structure" not in r for r in rows),basis=NOTE,
-                      duplicate_test="동일 좌표의 선(역방향 포함), 원, 호, 같은 순서의 경량 폴리선만 비교. 중복 후보 자동 차감 없음.",
+                      duplicate_test="선, 원, 호, 경량 폴리선의 정확한 좌표 비교. 역방향 선·폴리선 및 폐합 시작점 이동 포함. 후보 자동 차감 없음.",
                       scale_verified=False,**{k:s[k] for k in ("insunits","unit","scope","drawing","time","id")})
 
 def convert(s,conv):
@@ -134,15 +164,43 @@ def stations(r,origin=0):
     return dict(segments=out,length=total,basis=basis,normal=r.get("normal"),elevation=z,
                 note="입력 기준 측점에서 객체 작성 방향으로 누적. 도면의 공식 측점 및 좌표계와 대조 필요.")
 
-def compare(before,after):
+def geometry_changes(before,after):
+    groups=defaultdict(lambda:[[],[]])
+    changes=[];matched=0
+    def record(u,v,status,fields=()):
+        changes.append(dict(handle=(v or u)["handle"],status=status,fields=list(fields),
+                            before_handle=(u or {}).get("handle"),after_handle=(v or {}).get("handle"),
+                            before_layer=(u or {}).get("layer"),after_layer=(v or {}).get("layer")))
+    for i,s in enumerate((before,after)):
+        for r in s["rows"]:
+            h=fingerprint(r)
+            if h is None:record(r if not i else None,r if i else None,"unsupported")
+            else:groups[h][i].append(r)
+    for left,right in groups.values():
+        if len(left)==len(right)==1:
+            matched+=1
+            u,v=left[0],right[0]
+            fields=[k for k in ("layer","color","Linetype","Lineweight","visible") if u.get(k)!=v.get(k)]
+            if fields:record(u,v,"modified",fields)
+        elif len(left)>1 or len(right)>1:
+            for r in left:record(r,None,"ambiguous")
+            for r in right:record(None,r,"ambiguous")
+        elif left:record(left[0],None,"removed")
+        else:record(None,right[0],"added")
+    return changes,matched
+
+def compare(before,after,method="handle"):
     a,b=({r["handle"]:r for r in s["rows"]} for s in (before,after))
     changes=[]
-    for h in sorted(a.keys()|b.keys()):
+    for h in sorted(a.keys()|b.keys()) if method=="handle" else ():
         old,new=a.get(h),b.get(h)
         keys=sorted(k for k in set(old or {})|set(new or {}) if k!="structure" and (old or {}).get(k)!=(new or {}).get(k))
         if keys:
             changes.append(dict(handle=h,status="added" if not old else "removed" if not new else "modified",
                            before_layer=(old or {}).get("layer"),after_layer=(new or {}).get("layer"),fields=keys if old and new else []))
+    info={"method":method}
+    if method=="geometry":
+        changes,info["matched_pairs"]=geometry_changes(before,after)
     x,y=({r["layer"]:r for r in s["layers"]} for s in (before,after))
     delta=[]
     for layer in sorted(x.keys()|y.keys()):
@@ -154,5 +212,7 @@ def compare(before,after):
             row["before_"+f]=left;row["after_"+f]=right
             row[f+"_delta"]=None if (left is None and right is None or u.get("measurement_errors") or v.get("measurement_errors")) else (right or 0)-(left or 0)
         delta.append(row)
-    return dict(changes=changes,delta=delta,counts=dict(Counter(c["status"] for c in changes)),
-                before=before["drawing"],after=after["drawing"],note="같은 계보 DWG의 핸들과 추출 속성 비교. 블록 정의·참조 내부·미지원 속성 변경은 확인 불가. 증감은 측정 가능한 형상 기준.")
+    note=("같은 계보 DWG의 핸들과 추출 속성 비교." if method=="handle" else
+          "동일 좌표의 유일한 선·원·호·경량 폴리선 쌍에 한해 레이어·색·선종류·선가중치·표시 속성 비교. 이동·형상 변화는 삭제 및 추가 후보. ambiguous·unsupported는 양쪽 개별 객체 건수.")
+    return dict(changes=changes,delta=delta,counts=dict(Counter(c["status"] for c in changes)),**info,
+                before=before["drawing"],after=after["drawing"],note=note+" 블록 정의·참조 내부·미지원 속성 변경은 확인 불가. 증감은 측정 가능한 형상 기준.")

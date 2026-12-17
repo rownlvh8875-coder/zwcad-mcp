@@ -20,22 +20,25 @@ for(const t of [d.tables[0],...tables.slice(0,-1)]){
   all.format.font={name:font,size:10,color:"#20384B"};
   all.format.verticalAlignment="center";
   all.format.rowHeight=21;
-  r("B2").values=[[t.name==="객체"?"도면 객체별 측정값": t.name==="증감"||t.name==="변경"?"설계 변경 비교":"도면 물량 집계"]];
+  const title={"객체":"도면 객체별 측정값","증감":"설계 변경 비교","변경":"설계 변경 비교","순면적":"사업구역 순면적 산출","측점":"노선 측점 및 이격 좌표","순면적 증감":"사업구역 순면적 증감 비교"};
+  r("B2").values=[[title[t.name]||"도면 물량 집계"]];
   r("B2").format.font={name:font,size:14,bold:true,color:navy};
   r("B2:"+last+"2").format.borders={bottom:{style:"thin",color:"#ACC8CF"}};
   r("B2").format.rowHeight=28;
-  r("B3").values=[[t.name]];
+  const stamp=["변경","순면적 증감"].includes(t.name)?d.previous+"   →   "+d.source:d.source+"    /    "+d.time;
+  r("B3").values=[[t.name+(t.note?"    /    "+stamp:"")]];
   r("B3").format.font={name:font,size:10,bold:true,color:teal};
   const note=t.name==="객체"?"출처  "+d.source+"   /   "+d.time+"   /   기준점은 객체별 시작점, 중심점, 삽입점 또는 문자 위치":
     ["증감","변경"].includes(t.name)?"변경 전  "+d.previous+"    변경 후  "+d.source:
     "삽입 단위 "+d.unit+"   /   도면 원단위 단순합. 중복 및 겹침 미공제. 블록과 외부참조 내부 제외. 빈칸은 측정값 없음.";
-  r("B5").values=[[note+(d.filtered?"   /   범위 제한":"")+(d.scope==="preselected"?"   /   사전 선택":"")]];
+  r("B5").values=[[(t.note||note)+(d.filtered?"   /   범위 제한":"")+(d.scope==="preselected"?"   /   사전 선택":"")]];
   r("B5").format.font={name:font,size:10,color:"#475D6F",italic:true};
   r("B6:"+last+"6").values=[t.header];
   if(t.rows.length)r("B7:"+last+end).values=t.rows;
   const widths=t.header.map((h,i)=>{
     const w=Math.max(...[h,...t.rows.map(row=>row[i])].map(v=>typeof v==="string"?v.replace(/[^\x00-\x7F]/g,"aa").length:0));
-    return Math.max(i===0?26:16,Math.min(56,w+6));
+    const numeric=t.rows.some(row=>typeof row[i]==="number");
+    return Math.max(i===0?26:numeric&&t.name!=="측점"?22:16,Math.min(56,w+6));
   });
   widths.forEach((w,i)=>{r(col(i)+"6").format.columnWidth=w});
   if(t.rows.length){
@@ -46,11 +49,32 @@ for(const t of [d.tables[0],...tables.slice(0,-1)]){
       const cells=t.rows[i],height=Math.max(...cells.map((v,j)=>typeof v==="string"?Math.ceil(v.replace(/[^\x00-\x7F]/g,"aa").length/(widths[j]-3)):1));
       if(height>1){const rr=r("B"+(i+7)+":"+last+(i+7));rr.format.wrapText=true;rr.format.rowHeight=Math.min(400,20*height)}
     }
-    const numeric={"객체":[3,4,5,8,9],"레이어":[1,2,3,4,5,6,7],"구조물":[1,2,3,4,5,6,7],"증감":[1,2,3,4,5,6,7,8,9]}[t.name]||[];
+    const numeric={"객체":[3,4,5,8,9],"레이어":[1,2,3,4,5,6,7],"구조물":[1,2,3,4,5,6,7],"증감":[1,2,3,4,5,6,7,8,9],"순면적":[1,2,3,4,5,6,7,8,9,10,13],"측점":[2,3,4,6,7,8,9,10,11,12,14]}[t.name]||[];
+    if(t.name==="순면적 증감")numeric.push(2,3,4,5,6,7,8,9,10);
     for(const i of numeric){
       const rr=r(col(i)+"7:"+col(i)+end);
       rr.format.horizontalAlignment="right";
-      rr.setNumberFormat(/수$|수량 증감/.test(t.header[i])?"#,##0":"#,##0.00");
+      rr.setNumberFormat(/수$|수량 증감|원구간/.test(t.header[i])?"#,##0":t.name==="순면적"&&[9,10].includes(i)?"0.00##########":t.name==="측점"||t.name.startsWith("순면적")?"#,##0.000":"#,##0.00");
+    }
+    if(t.name==="측점")for(const col of ["F","G","O"])r(col+"7:"+col+end).format.horizontalAlignment="center";
+    if(t.name==="순면적 증감"){
+      t.rows.forEach((row,i)=>{
+        const j=7+i;
+        r("H"+j).formulas=[["=G"+j+"-F"+j]];
+        if(row[9]!=null)r("K"+j).formulas=[["=J"+j+"-I"+j]];
+      });
+      r("K7:L"+end).format.fill="#D7F1EB";
+      r("K7:L"+end).format.font={name:font,bold:true,size:10,color:teal};
+    }
+    if(t.name==="순면적"){
+      t.rows.forEach((row,i)=>{
+        const j=7+i;
+        r("H"+j).formulas=[["=E"+j+"-F"+j]];
+        if(row[9]!=null)r("I"+j).formulas=[["=H"+j+"*K"+j+"*K"+j]];
+        if(row[10]!=null)r("J"+j).formulas=[["=I"+j+"/L"+j]];
+      });
+      r("H7:J"+end).format.fill="#D7F1EB";
+      r("H7:J"+end).format.font={name:font,bold:true,size:10,color:teal};
     }
     if(["레이어","구조물"].includes(t.name)){
       const match=t.name==="레이어"?"B":"H";
@@ -86,7 +110,7 @@ const saved=await SpreadsheetFile.importXlsx(await FileBlob.load("HJ.xlsx"));
 for(const t of tables){
   const sheet=saved.worksheets.getItem(t.name);
   if(!sheet||sheet.getRange("B6").values[0][0]!==t.header[0])throw Error("sheet");
-  if(["레이어","구조물","증감"].includes(t.name)&&t.rows.length){
+  if(["레이어","구조물","증감","순면적","순면적 증감","측점"].includes(t.name)&&t.rows.length){
     const rows=sheet.getRange("B7:"+col(t.header.length-1)+(6+t.rows.length)).values;
     for(let i=0;i<t.rows.length;i++)for(let j=0;j<t.header.length;j++){
       const expected=t.rows[i][j],actual=rows[i][j];

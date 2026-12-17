@@ -15,7 +15,7 @@ assert base.ModelSpace.Count==9 and base.ModelSpace.Item(6).TextString=="HJì¤‘ê³
 digest=hashlib.sha256(f.read_bytes()).digest()
 with Codex("civil_"+m.new_id()[:8]+".jsonl") as x:
     s=x.tool("summary");did=s["drawing_id"]
-    assert s["drawing"]==f.name and len(x.tools)==15
+    assert s["drawing"]==f.name and set(x.tools)==set(m.BY_NAME)
     assert [e["handle"] for e in x.tool("entities",drawing_id=did)["entities"]][:7]==["64","65","66","67","68","69","6A"],"Handle set mismatch"
     def call(name,**kw):return x.tool(name,drawing_id=did,**kw)
     def survey(**kw):

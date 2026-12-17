@@ -39,9 +39,12 @@ def render(c,s,folder,opts,prev):
         pdfmetrics.registerFont(TTFont(alias,str(Path(os.environ["WINDIR"])/"Fonts"/name)))
     hide={k.casefold() for k in opts.get("hide_layers",[])}
     palette={row["layer"].casefold():row["aci"] for row in opts.get("colors",[])}
-    changes={v["handle"]:v["status"] for v in s.get("diff",{}).get("changes",[])}
+    diff=s.get("diff",{})
+    changed=diff.get("changes",[])
     stats=Counter();items=[]
     for src in ([prev,s] if prev else [s]):
+        key="before_handle" if src is prev else "after_handle"
+        changes={v.get(key,v["handle"]):v["status"] for v in changed if v["status"] in STATUS} if prev else {}
         for r in src["rows"]:
             flag=changes.get(r["handle"])
             if prev and src is prev:
@@ -101,6 +104,7 @@ def render(c,s,folder,opts,prev):
             label(0,5,f'{r["Measurement"]:,.2f}'.rstrip("0").rstrip("."),14,color,"MB",max(15,L*.8),"center")
             g.restoreState()
     if prev:
+        if diff.get("method")=="geometry":label(407,26,"형상 기준 · 이동은 삭제/추가 후보",11,MUTE,"MG",180)
         for i,(k,n) in enumerate([("added","추가"),("removed","삭제"),("old","변경 전"),("modified","변경 후")]):
             label(42+i*90,26,n,12,STATUS[k],"MB")
     else:label(42,26,s["drawing"],11,MUTE,"MG",445)

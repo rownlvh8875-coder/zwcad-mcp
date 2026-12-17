@@ -176,7 +176,7 @@
   },
   {
     "name": "zwcad_plan",
-    "description": "작업 도면만 편집. WCS 원단위, arc·rotate 각도는 도, lineweight 1/100 mm, hatch 축 정렬 사각형 또는 원의 ANSI31 배율, style_many 최대 50개. 변경 1건을 검증하고 미리 보기와 5분 유효한 토큰을 발급한다. 단위는 도면 단위. 변경 내용을 사용자에게 보여준다.",
+    "description": "작업 도면만 편집. WCS 원단위, arc·rotate 각도는 도, polyline의 선택 bulges는 구간별 tan(부호 있는 중심각/4), lineweight 1/100 mm, hatch 직선 단순 폐합 다각형 또는 원의 ANSI31 배율, style_many 최대 50개. 변경 1건을 검증하고 미리 보기와 5분 유효한 토큰을 발급한다. 변경 내용을 사용자에게 보여준다.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -261,6 +261,16 @@
                   "minLength": 1,
                   "maxLength": 255,
                   "pattern": "^[^\\x00-\\x1f]+$"
+                },
+                "bulges": {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": -10,
+                    "maximum": 10
+                  },
+                  "minItems": 1,
+                  "maxItems": 500
                 }
               },
               "required": [
@@ -1089,6 +1099,47 @@
     }
   },
   {
+    "name": "zwcad_inventory",
+    "description": "모형 전체의 유형·레이어별 개수만 집계. 문자 내용·좌표 미수집. complete=false면 resume과 drawing_id만 반복. 이후 inventory_id와 offset으로 페이지 조회. survey와 동시 진행 불가.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "drawing_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{24}$"
+        },
+        "resume": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{24}$"
+        },
+        "inventory_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{24}$"
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        }
+      },
+      "required": [
+        "drawing_id"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
     "name": "zwcad_context",
     "description": "도면 삽입 단위, UCS, 주석 및 치수 축척, 블록 정의와 외부참조 목록. offset으로 끝까지 확인.",
     "inputSchema": {
@@ -1329,8 +1380,129 @@
     }
   },
   {
+    "name": "zwcad_net_area",
+    "description": "완료된 survey에서 명시한 같은 고도 XY 직선 폐합 경량 폴리선의 합집합에서 공제 경계 합집합을 차감. 계수는 survey에서 확인된 경우만 사용. 계산명별로 Excel·CSV에 추가.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "drawing_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{24}$"
+        },
+        "snapshot": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{24}$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 50,
+          "pattern": "^[^\\x00-\\x1f]+$"
+        },
+        "include": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9A-Fa-f]{1,16}$"
+          },
+          "minItems": 1,
+          "maxItems": 100
+        },
+        "exclude": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9A-Fa-f]{1,16}$"
+          },
+          "minItems": 1,
+          "maxItems": 100
+        }
+      },
+      "required": [
+        "drawing_id",
+        "snapshot",
+        "name",
+        "include"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "zwcad_chainage",
+    "description": "완료된 survey의 선·호·경량 폴리선 측점표. 최초 handle과 interval 필수. origin 시작 측점, reverse 역방향, lateral 좌측 양수 이격. 모두 도면 원단위. 다음 페이지는 snapshot, name, offset으로 조회. Excel·CSV에 추가.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "drawing_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{24}$"
+        },
+        "snapshot": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{24}$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 50,
+          "pattern": "^[^\\x00-\\x1f]+$"
+        },
+        "handle": {
+          "type": "string",
+          "pattern": "^[0-9A-Fa-f]{1,16}$"
+        },
+        "interval": {
+          "type": "number",
+          "minimum": 1e-09,
+          "maximum": 10000000000.0
+        },
+        "origin": {
+          "type": "number",
+          "minimum": -10000000000.0,
+          "maximum": 10000000000.0
+        },
+        "reverse": {
+          "type": "boolean"
+        },
+        "lateral": {
+          "type": "number",
+          "minimum": -10000000000.0,
+          "maximum": 10000000000.0
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        }
+      },
+      "required": [
+        "drawing_id",
+        "snapshot",
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
     "name": "zwcad_compare",
-    "description": "먼저 변경 전후 도면에서 각각 survey를 완료한다. 같은 계보·단위·축척을 확인한 경우만 confirmed_same_basis=true. after에 비교 결과 저장.",
+    "description": "먼저 전후 도면에서 각각 survey 완료. 단위·좌표·축척 확인 시만 confirmed_same_basis=true. 동일 계보는 handle 기본값, 핸들 재부여 시 geometry로 유일한 동일 형상만 비교. 이동·형상 변화는 삭제 및 추가 후보. 순면적은 전후 net_area 계산명을 명시한 area_pairs만 연결.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1345,6 +1517,40 @@
         "after": {
           "type": "string",
           "pattern": "^[0-9a-f]{24}$"
+        },
+        "method": {
+          "type": "string",
+          "enum": [
+            "handle",
+            "geometry"
+          ]
+        },
+        "area_pairs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "before_name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 50,
+                "pattern": "^[^\\x00-\\x1f]+$"
+              },
+              "after_name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 50,
+                "pattern": "^[^\\x00-\\x1f]+$"
+              }
+            },
+            "required": [
+              "before_name",
+              "after_name"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 20
         },
         "confirmed_same_basis": {
           "const": true,
@@ -1368,7 +1574,7 @@
   },
   {
     "name": "zwcad_export",
-    "description": "요청한 로컬 결과 파일만 생성. xlsx·csv에는 객체와 문자 포함. plan은 2D 개략도 PNG·PDF, changes는 변경 강조도. 원본 플롯과 다름. 현재 도면의 완료된 survey 필요.",
+    "description": "요청한 로컬 파일만 생성. xlsx·csv에는 객체와 문자 포함. plan은 2D 개략도, changes는 변경 강조도. takeoff는 area_name의 순면적 검토도와 선택한 route_name의 중심선만 표현. 개략도는 PNG·PDF, 원본 플롯과 다름. 현재 도면의 완료된 survey 필요.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1388,11 +1594,24 @@
               "xlsx",
               "csv",
               "plan",
-              "changes"
+              "changes",
+              "takeoff"
             ]
           },
           "minItems": 1,
-          "maxItems": 4
+          "maxItems": 5
+        },
+        "area_name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 50,
+          "pattern": "^[^\\x00-\\x1f]+$"
+        },
+        "route_name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 50,
+          "pattern": "^[^\\x00-\\x1f]+$"
         },
         "confirmed": {
           "type": "boolean",
