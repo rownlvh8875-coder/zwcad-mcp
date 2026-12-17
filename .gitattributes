@@ -1,0 +1,7 @@
+# Preserve byte identity for the installer, checksums and Windows clients.
+* -text
+*.dwg binary
+*.png binary
+*.xlsx binary
+*.pdf binary
+*.zip binary

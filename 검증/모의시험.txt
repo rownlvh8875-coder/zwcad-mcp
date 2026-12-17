@@ -1,0 +1,8 @@
+PASS empty model, original guard, unsaved-copy guard
+PASS known geometry, open polyline area excluded, partial/failed flags
+PASS separate target, preview, confirmation and single-use plan
+PASS nine edit operations on simulated CAD objects
+PASS invalid commands, locked layers, stale previews, drawing switch, arbitrary path blocked
+PASS exclusive separate work copy, save-as without altering input
+PASS mixed arc stationing, bad lengths rejected, formula injection guard, deletion detection
+PASS isolated install, repeat, byte-identical restore and conflict guard

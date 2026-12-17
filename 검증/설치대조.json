@@ -1,0 +1,15 @@
+{
+  "restores_original_in_memory": true,
+  "enabled": true,
+  "mode": "writes",
+  "digests": {
+    "hj_civil_tools.py": "cf83269936e300fd8d4e38260d46c4842e05860807cb17ee0bc927cee6e25827",
+    "hj_edit.py": "cac39cbe340bb7c0b58563f4c8a01932b9be33815552f06f54b8dc4349700401",
+    "hj_fast.py": "2d546366d5c53ce57fbe8b4efe896e7831987101d686a7cfd49d220559787ff9",
+    "hj_map.py": "bdfab2862f0fc8bfe5d9d48718d2c9f5f4081d3a7b32578d333e293f98989eab",
+    "hj_quantity.py": "0e96c650e826a98827d20afa2598153639ded26ef71a5d6f7df7228f70909fce",
+    "hj_reports.py": "d3648347ec12c194f5528dfb5df5cc41dfce029e9f1d4a1d008e8b826f50d990",
+    "ZWCAD_MCP_2026.py": "52db2705c653e7b207f466ae61cb003ed08a804c0c0596da92f4d2c57e231fa3",
+    "hj_excel.mjs": "997835d1317ec4c024ff1bc02c88f863acc5938ea7d0632953e36ef847b155af"
+  }
+}

@@ -1,0 +1,108 @@
+// Fixed local export. The client passes UTF-8 data over stdin, never executable source.
+import fs from "node:fs/promises";
+import { Workbook, FileBlob, SpreadsheetFile } from "@oai/artifact-tool";
+let input="";
+for await(const part of process.stdin) input+=part.toString("ascii");
+const d=JSON.parse(input);
+const wb=Workbook.create({defaultFont:"Helvetica Neue"});
+const font="Helvetica Neue",navy="#163851",teal="#006A73";
+const tables=[...d.tables.slice(1),d.tables[0]];
+const sheets=new Map(tables.map(t=>[t.name,wb.worksheets.add(t.name)]));
+const col=i=>String.fromCharCode(66+i);
+const n=d.tables[0].rows.length+6;
+const ranges=[];
+for(const t of [d.tables[0],...tables.slice(0,-1)]){
+  const ws=sheets.get(t.name),end=6+t.rows.length,last=col(t.header.length-1);
+  const r=a=>ws.getRange(a);
+  ws.showGridLines=false;
+  r("A1:A"+end).format.columnWidth=2;
+  const all=r("B2:"+last+end);
+  all.format.font={name:font,size:10,color:"#20384B"};
+  all.format.verticalAlignment="center";
+  all.format.rowHeight=21;
+  r("B2").values=[[t.name==="객체"?"도면 객체별 측정값": t.name==="증감"||t.name==="변경"?"설계 변경 비교":"도면 물량 집계"]];
+  r("B2").format.font={name:font,size:14,bold:true,color:navy};
+  r("B2:"+last+"2").format.borders={bottom:{style:"thin",color:"#ACC8CF"}};
+  r("B2").format.rowHeight=28;
+  r("B3").values=[[t.name]];
+  r("B3").format.font={name:font,size:10,bold:true,color:teal};
+  const note=t.name==="객체"?"출처  "+d.source+"   /   "+d.time+"   /   기준점은 객체별 시작점, 중심점, 삽입점 또는 문자 위치":
+    ["증감","변경"].includes(t.name)?"변경 전  "+d.previous+"    변경 후  "+d.source:
+    "삽입 단위 "+d.unit+"   /   도면 원단위 단순합. 중복 및 겹침 미공제. 블록과 외부참조 내부 제외. 빈칸은 측정값 없음.";
+  r("B5").values=[[note+(d.filtered?"   /   범위 제한":"")+(d.scope==="preselected"?"   /   사전 선택":"")]];
+  r("B5").format.font={name:font,size:10,color:"#475D6F",italic:true};
+  r("B6:"+last+"6").values=[t.header];
+  if(t.rows.length)r("B7:"+last+end).values=t.rows;
+  const widths=t.header.map((h,i)=>{
+    const w=Math.max(...[h,...t.rows.map(row=>row[i])].map(v=>typeof v==="string"?v.replace(/[^\x00-\x7F]/g,"aa").length:0));
+    return Math.max(i===0?26:16,Math.min(56,w+6));
+  });
+  widths.forEach((w,i)=>{r(col(i)+"6").format.columnWidth=w});
+  if(t.rows.length){
+    const tab=ws.tables.add("B6:"+last+end,true,"HJData"+tables.indexOf(t));
+    tab.showFilterButton=true;
+    if(end>26)ws.freezePanes.freezeRows(6);
+    for(let i=0;i<t.rows.length;i++){
+      const cells=t.rows[i],height=Math.max(...cells.map((v,j)=>typeof v==="string"?Math.ceil(v.replace(/[^\x00-\x7F]/g,"aa").length/(widths[j]-3)):1));
+      if(height>1){const rr=r("B"+(i+7)+":"+last+(i+7));rr.format.wrapText=true;rr.format.rowHeight=Math.min(400,20*height)}
+    }
+    const numeric={"객체":[3,4,5,8,9],"레이어":[1,2,3,4,5,6,7],"구조물":[1,2,3,4,5,6,7],"증감":[1,2,3,4,5,6,7,8,9]}[t.name]||[];
+    for(const i of numeric){
+      const rr=r(col(i)+"7:"+col(i)+end);
+      rr.format.horizontalAlignment="right";
+      rr.setNumberFormat(/수$|수량 증감/.test(t.header[i])?"#,##0":"#,##0.00");
+    }
+    if(["레이어","구조물"].includes(t.name)){
+      const match=t.name==="레이어"?"B":"H";
+      const keys="'객체'!$"+match+"$7:$"+match+"$"+n;
+      for(let i=7;i<=end;i++){
+        const k="$B"+i;
+        r("C"+i).formulas=[["=COUNTIFS("+keys+","+k+")"]];
+        for(const [to,from,cnt] of [["D","E","F"],["E","F","G"]]){
+          const vals="'객체'!$"+from+"$7:$"+from+"$"+n;
+          r(cnt+i).formulas=[['=COUNTIFS('+keys+','+k+','+vals+',">=0",'+vals+',"<>" )']];
+          r(to+i).formulas=[['=IF('+cnt+i+'=0,"",SUMIFS('+vals+','+keys+','+k+'))']];
+        }
+        r("H"+i).formulas=[['=COUNTIFS('+keys+','+k+',\'객체\'!$E$7:$E$'+n+',"",\'객체\'!$F$7:$F$'+n+',"")']];
+      }
+    }
+    if(t.name==="증감"){
+      t.rows.forEach((row,i)=>{for(const [j,b,a] of [[3,"C","D"],[6,"F","G"],[9,"I","J"]]){
+        if(row[j]!=null)r(col(j)+(i+7)).formulas=[["="+a+(i+7)+"-"+b+(i+7)]];
+      }});
+    }
+  }
+  const hdr=r("B6:"+last+"6");
+  hdr.format.fill=navy;
+  hdr.format.font={name:font,size:10,bold:true,color:"#FFFFFF"};
+  hdr.format.horizontalAlignment="center";
+  hdr.format.rowHeight=26;
+  ranges.push([t.name,"A1:"+last+Math.min(end,24)]);
+}
+wb.recalculate();
+const file=await SpreadsheetFile.exportXlsx(wb);
+await file.save("HJ.xlsx");
+const saved=await SpreadsheetFile.importXlsx(await FileBlob.load("HJ.xlsx"));
+for(const t of tables){
+  const sheet=saved.worksheets.getItem(t.name);
+  if(!sheet||sheet.getRange("B6").values[0][0]!==t.header[0])throw Error("sheet");
+  if(["레이어","구조물","증감"].includes(t.name)&&t.rows.length){
+    const rows=sheet.getRange("B7:"+col(t.header.length-1)+(6+t.rows.length)).values;
+    for(let i=0;i<t.rows.length;i++)for(let j=0;j<t.header.length;j++){
+      const expected=t.rows[i][j],actual=rows[i][j];
+      if(typeof expected==="number"&&(typeof actual!=="number"||Math.abs(actual-expected)>1e-7*Math.max(1,Math.abs(expected))))throw Error(JSON.stringify([t.name,i,j,actual,expected]));
+    }
+  }
+}
+if(process.argv[2]==="--qa"){
+  console.log((await saved.inspect({kind:"table",range:"레이어!B6:I16",include:"values,formulas",tableMaxRows:12,tableMaxCols:8})).ndjson);
+  console.log((await saved.inspect({kind:"match",searchTerm:"#REF!|#DIV/0!|#VALUE!|#NAME\\?|#N/A|#NUM!|#NULL!|#SPILL!|#CALC!",options:{useRegex:true,maxResults:20}})).ndjson);
+  for(const [sheetName,range] of ranges){
+    const view=await saved.render({sheetName,range,scale:1,format:"png"});
+    await fs.writeFile(sheetName+".png",new Uint8Array(await view.arrayBuffer()));
+  }
+  const original=saved.worksheets.getItem("객체").getRange("E7"),test=saved.worksheets.getItem("레이어").getRange("D7");
+  if(original.values[0][0]===3000){
+    for(const v of [3025,0,null]){original.values=[[v]];saved.recalculate();console.log("E7",v,"D7",test.values[0][0])}
+  }
+}

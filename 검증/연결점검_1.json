@@ -1,0 +1,73 @@
+{
+  "time": "2026-12-18T07:53:32+09:00",
+  "ok": true,
+  "version": "2.2.0",
+  "registered": true,
+  "stdio": {
+    "mcp": true,
+    "tools": 15,
+    "checked_at": "2026-12-18T07:53:33+09:00",
+    "summary": {
+      "ok": true,
+      "drawing": "Work_20261218_074955_a8d36a5d5213.dwg",
+      "version": "2026",
+      "documents": 3,
+      "layers": 7,
+      "model_entities": 15,
+      "editable_work": false,
+      "insunits": 4,
+      "unit": "mm",
+      "basis": "도면 원단위와 그 제곱. INSUNITS는 삽입 단위 설정이며 실제 축척은 별도 확인."
+    },
+    "layers": {
+      "ok": true,
+      "sampled": 1
+    },
+    "entities": {
+      "ok": true,
+      "sampled": 1
+    },
+    "measure": {
+      "ok": true,
+      "sampled": 1
+    }
+  },
+  "codex": {
+    "ok": true,
+    "drawing": "Work_20261218_074955_a8d36a5d5213.dwg",
+    "version": "2026",
+    "documents": 3,
+    "layers": 7,
+    "model_entities": 15,
+    "editable_work": false,
+    "insunits": 4,
+    "unit": "mm",
+    "basis": "도면 원단위와 그 제곱. INSUNITS는 삽입 단위 설정이며 실제 축척은 별도 확인."
+  },
+  "tools": [
+    "zwcad_apply",
+    "zwcad_compare",
+    "zwcad_context",
+    "zwcad_entities",
+    "zwcad_export",
+    "zwcad_forget",
+    "zwcad_layers",
+    "zwcad_measure",
+    "zwcad_plan",
+    "zwcad_results",
+    "zwcad_save",
+    "zwcad_stations",
+    "zwcad_summary",
+    "zwcad_survey",
+    "zwcad_work"
+  ],
+  "server": {
+    "name": "zwcad",
+    "title": null,
+    "version": "2.2.0",
+    "description": null,
+    "icons": null,
+    "websiteUrl": null
+  },
+  "layer_sample_count": 1
+}

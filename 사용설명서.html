@@ -1,0 +1,71 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HJ중공업 토목영업팀 | ZWCAD 2026 사용설명서</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef3f5;color:#1a3041;font:16px/1.72 "Malgun Gothic",sans-serif;word-break:keep-all}main{max-width:1040px;margin:28px auto;background:white;padding:48px 6%;border-top:6px solid #007977}header{font-weight:700;color:#007977;letter-spacing:.06em}h1{font-size:34px;line-height:1.3;margin:12px 0}h2{font-size:23px;margin:44px 0 14px;border-top:1px solid #ccdbe0;padding-top:18px}h3{font-size:18px;color:#006967}a{color:#006667;text-underline-offset:4px}nav{display:flex;flex-wrap:wrap;gap:10px 24px;margin:20px 0;font-weight:700}code,pre{font:14px/1.6 Consolas,monospace;overflow-wrap:anywhere}pre,blockquote{margin:12px 0;padding:16px 20px;border-left:3px solid #007977;background:#eef7f7;white-space:pre-wrap}table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-bottom:1px solid #d7e0e5;text-align:left;padding:10px 9px;vertical-align:top}th{background:#153853;color:white}td:first-child{font-weight:bold;color:#174662}small{color:#536773}img{width:100%;display:block;margin:15px 0}li{margin:6px 0}.caution{background:#fff6df;border-color:#c3851f}section{break-inside:avoid}tr{break-inside:avoid}@media print{body{background:white;font-size:10pt}main{margin:0;padding:0}nav{display:none}h2,h3{break-after:avoid}table{font-size:9.5pt}pre{font-size:9pt}img{max-height:12cm;object-fit:contain}}@media(max-width:660px){main{margin:0;padding:20px}h1{font-size:25px}td,th{padding:6px 4px;overflow-wrap:anywhere}table{font-size:13px}}
+</style><main><header>HJ중공업 토목영업팀　/　ZWCAD 2026　/　v2.2.0</header>
+<h1>Codex 도면 분석과 안전한 편집</h1><small>Windows 11 x64　　한국어 전문가용 26.30.0.20272　　2026년 12월 18일 검증</small>
+<nav><a href="#start">시작</a><a href="#tools">도구 15개</a><a href="#edit">편집 21종</a><a href="#qty">물량과 비교</a><a href="#safety">정보 보호</a><a href="#recovery">설치와 복구</a><a href="검증결과.html">시험 결과</a></nav>
+<h2 id="start">첫 작업</h2>
+<p>첫 사용 시 아래 설치 절차로 등록합니다. ZWCAD에서 작업할 탭을 선택하고 명령이나 대화상자를 끝냅니다. Codex의 새 대화에서 아래 문장을 입력합니다. 기존 대화에 새 도구가 보이지 않으면 새 대화에서 확인하고, 필요할 때만 작업을 보존한 후 Codex 앱을 다시 시작합니다.</p>
+<blockquote>zwcad_summary로 현재 도면 이름과 단위, 레이어 수, 객체 수만 확인해 줘. 도면은 변경하지 마.</blockquote>
+<p>도면명이 맞으면 다음처럼 요청합니다. 도면의 실제 레이어명과 사용자가 확인한 범위를 지정할수록 결과가 명확해집니다.</p>
+<blockquote>지금 화면에서 선택한 폐합선만 조사해 줘. 중복 후보와 미폐합선을 먼저 알려 주고, 각 구역의 면적과 둘레를 도면 원단위로 정리해 줘. 문자와 좌표는 대화에 표시하지 마.</blockquote>
+<blockquote>현재 도면의 외부참조와 좌표 설정을 확인해 줘. 내가 지정한 노선 레이어만 대상으로 직선과 곡선 구간별 연장, 꼭짓점 누적거리를 구해 줘. 터널·교량·토공 구분이 불명확하면 미분류로 남겨 줘.</blockquote>
+<blockquote>저장된 도면의 작업 복사본을 만들고 선택한 부지 경계선만 빨간색으로 바꾸는 계획을 보여 줘. 적용 후에도 원본은 그대로 두고 새 이름으로 저장해 줘.</blockquote>
+<blockquote>시험 도면과 변경본을 차례로 분석해 동일 도면 계보에서 바뀐 객체와 레이어별 증감을 Excel로 정리해 줘. 변경 전후를 색으로 구분한 PPT용 PNG도 만들어 줘.</blockquote>
+<p>사전선택은 도면별 상태입니다. 복사본을 열면 대상 탭의 레이어와 핸들을 다시 확인합니다. 다른 도면으로 전환할 때는 먼저 직전 도면의 분석을 끝냅니다. 기준 도면과 변경 도면은 같은 MCP 세션에서 비교합니다.</p>
+<h2 id="tools">MCP 도구 15개</h2>
+<table><tr><th>도구</th><th>입력과 결과</th></tr>
+<tr><td>zwcad_summary</td><td>활성 도면명, 문서·레이어·모형 객체 수, 삽입 단위, 편집 가능 여부 및 drawing_id를 받습니다. 재시작·도면 전환·새 이름 저장 후 다시 호출합니다.</td></tr>
+<tr><td>zwcad_context</td><td>UCS 원점과 축, WORLDUCS, 주석·치수 축척, 블록 정의와 외부참조 여부를 확인합니다. EPSG는 자동 판별하지 않습니다.</td></tr>
+<tr><td>zwcad_layers</td><td>이름, 켜짐, 동결, 잠금, ACI 색, 선종류, 선가중치, 출력 가능 여부를 200개 이하로 읽습니다.</td></tr>
+<tr><td>zwcad_entities</td><td>모형 또는 사전선택 객체를 최대 100개씩 조회합니다. details=true를 지정할 때 문자·좌표·치수·블록 등 상세값을 반환합니다. 긴 문자는 400자, 폴리선 좌표는 120개 숫자에서 미리보기가 잘립니다.</td></tr>
+<tr><td>zwcad_measure</td><td>최대 2,000개씩 빠르게 원단위 합계를 봅니다. partial_page, next_offset, failed와 unmeasured를 확인합니다. 전체 물량표는 survey를 사용합니다.</td></tr>
+<tr><td>zwcad_survey</td><td>범위를 로컬 메모리에 분석합니다. scope는 model 또는 preselected, layers는 레이어명 배열, box는 WCS XY 두 대각점입니다. 외접상자가 완전히 들어오는 객체만 포함합니다.</td></tr>
+<tr><td>zwcad_results</td><td>snapshot과 section을 지정합니다. layers, structures, problems, objects, texts, dimensions, blocks, changes, delta를 페이지로 확인합니다.</td></tr>
+<tr><td>zwcad_stations</td><td>handle과 선택 사항인 origin으로 LINE, ARC, 경량 폴리선의 구간별 직선·곡선, 좌표, 길이와 누적거리를 냅니다. 도면상 공식 측점은 별도로 확인합니다.</td></tr>
+<tr><td>zwcad_compare</td><td>before와 after는 앞뒤 분석 ID입니다. 같은 도면 계보·단위·축척을 확인한 경우에만 confirmed_same_basis=true를 사용합니다.</td></tr>
+<tr><td>zwcad_export</td><td>완료된 snapshot에서 xlsx, csv, plan, changes를 선택합니다. plan과 changes는 3,840×2,160 PNG와 벡터 PDF를 만듭니다. title, hide_layers, colors로 제목·숨김 레이어·공구 색을 지정합니다.</td></tr>
+<tr><td>zwcad_forget</td><td>진행 중인 분석과 완료된 두 분석을 메모리에서 비웁니다. 이미 저장된 파일과 대화 기록은 그대로 남습니다.</td></tr>
+<tr><td>zwcad_work</td><td>blank는 새 도면, copy는 저장된 DWG의 독립 복사본입니다. 저장되지 않은 원본은 복사할 수 없습니다. 참조 파일은 복사되지 않아 상대경로를 확인해야 합니다.</td></tr>
+<tr><td>zwcad_plan</td><td>작업 도면에서 1건의 변경 전 상태와 작업 내용을 확인합니다. 승인 전에 도면명·위치·레이어·수치를 확인합니다.</td></tr>
+<tr><td>zwcad_apply</td><td>승인된 plan_id와 confirmed=true로 적용합니다. 토큰은 5분간 1회 유효하며 도면 전환 또는 변경 감지 시 폐기합니다. 자동 저장하지 않습니다.</td></tr>
+<tr><td>zwcad_save</td><td>대상 확인 후 confirmed=true로 별도 DWG를 만듭니다. 임의 경로를 받지 않습니다. 시험 전용 test_name은 HJ_ZWCAD_MCP_TEST만 허용합니다.</td></tr></table>
+<h2 id="edit">도면 작성과 수정 21종</h2>
+<p>작업 순서는 summary, work, plan, apply, 결과 조회, save입니다. 작업 권한은 해당 MCP 프로세스가 만든 최신 작업 도면 1개에만 부여합니다. 재시작 후 기존 파일을 계속 편집하려면 저장 상태를 확인하고 새 복사본을 만듭니다.</p>
+<table><tr><th>작업</th><th>plan의 action.op</th><th>기준</th></tr>
+<tr><td>도형 5종</td><td>line, rectangle, circle, arc, polyline</td><td>직선·원호는 WCS, 경량 폴리선은 XY 좌표입니다. 호는 도 단위로 시작각·끝각을 지정합니다. 폐합선은 첫 점을 끝에 반복하지 않습니다.</td></tr>
+<tr><td>문자·치수 5종</td><td>text, mtext, replace_text, aligned_dim, length_label</td><td>한글은 korean=true로 맑은 고딕을 지정합니다. 필드 코드 입력은 차단합니다. 연장 표기는 작업 당시의 수치이므로 형상을 바꾼 뒤 갱신합니다.</td></tr>
+<tr><td>레이어·강조 6종</td><td>new_layer, set_layer, set_color, style_many, layer_visibility, hatch</td><td>일괄 작업은 50개까지, 선가중치는 1/100 mm 코드입니다. 선종류는 도면에 로드된 이름을 사용합니다. 해치는 XY 평면 원과 축에 평행한 사각형의 ANSI31만 지원합니다.</td></tr>
+<tr><td>변환 4종</td><td>move, copy, rotate, scale</td><td>이동 벡터, 회전 중심·각도(도), 양의 축척배수를 사용합니다.</td></tr>
+<tr><td>화면 1종</td><td>fit</td><td>작업 도면의 전체 객체를 화면에 맞춥니다.</td></tr></table>
+<h2 id="qty">물량과 변경 비교를 읽는 법</h2>
+<ul><li>페이지 조회는 next_offset이 없어질 때까지 반복합니다. 대형 도면은 선택 객체나 레이어로 먼저 제한합니다. survey는 약 15초마다 중간 결과를 반환할 수 있습니다. complete=false일 때 drawing_id와 resume만 다시 전달합니다. 완료 전에는 전체 합계가 없습니다. 5분간 이어가지 않으면 중간 분석을 폐기합니다.</li>
+<li>읽는 범위는 모형 공간의 최상위 객체입니다. 꺼지거나 동결된 레이어도 물량에 포함될 수 있습니다. 길이는 직선·호·원·지원 폴리선의 CAD 값을 사용합니다. 면적은 원과 닫힌 2D 폴리선만 합산합니다. 해치, 외부참조·블록 내부, 배치, 공제, 자기교차 보정, 중첩 면적 제거는 제외합니다. 치수값은 별도 열에 둡니다.</li>
+<li>OPEN은 미폐합, DUPLICATE_CANDIDATE는 중복 후보입니다. 선은 역방향도 검사합니다. 원·호는 기하 정보, 경량 폴리선은 동일한 꼭짓점 순서와 곡률을 비교합니다. 가까운 위치, 시작점이 다른 폐합선, 일부만 겹친 형상은 놓칠 수 있습니다. 후보는 자동 차감하지 않습니다.</li>
+<li>INSUNITS는 삽입 단위입니다. 공간좌표 또는 축척의 근거를 확인하지 못했다면 원단위로만 보고합니다. 실측 환산 시 conversion에 verified=true, metres_per_unit을 입력하고 평 환산은 확인된 sqm_per_pyeong도 명시합니다. 환산 결과는 results의 layers와 structures에서 확인합니다. Excel·CSV는 원단위를 유지합니다.</li>
+<li>mapping에 layer와 structure의 명시적인 대응표를 넣습니다. 미지정 객체는 미분류입니다. 라인 좌표는 WCS, 경량 폴리선은 OCS와 고도·법선 기준입니다. 측점은 객체의 작성 방향에 따르며 경량 폴리선의 호 구간은 bulge로 계산해 CAD 전체 길이와 대조합니다.</li>
+<li>분석 ID는 시점별 자료입니다. 도면을 수정했다면 다시 분석합니다. 최근 2개만 보존합니다. 변경 비교는 같은 계보의 전체 모형과 동일한 레이어 필터를 사용합니다. 핸들 재발급, 다른 도면끼리의 핸들 중복, 블록 내부 변경, 지원하지 않는 속성은 오판 원인이 됩니다. 증감표는 측정 가능한 형상의 단순합 차이입니다.</li>
+<li>plan·changes 그림은 WCS XY 개략도입니다. 보고용으로 색, 문자, 치수와 곡선을 단순화합니다. 블록·해치·회전 문자 등 일부 항목은 생략합니다. 표현 제외 개수와 겹친 문자를 검토하세요. 위치도에 필요한 지리적 배경은 별도 확인이 필요합니다. 공식 제출용 CAD 축척 플롯은 ZWCAD에서 확인하세요.</li>
+<li>Excel은 최대 2만 객체, 셀당 32,000자로 제한했습니다. 레이어별 수식, 객체별 값, 필요 시 분류표·변경표를 포함합니다. Excel의 객체 시트에서 첫 좌표는 형상에 따라 시작점, 중심점, 문자 위치 또는 삽입점입니다. 분석 한도는 직렬화 기준 약 150 MB, 경량 폴리선당 2만 꼭짓점입니다. 범위를 나누면 다른 범위의 중복 여부는 별도 검토합니다.</li></ul>
+<h2 id="safety">정보 보호와 전달 범위</h2>
+<p>서버는 표준 입출력으로 통신합니다. CAD 원본을 외부로 전송하거나 라이선스 설정을 바꾸는 코드, 임의 명령·LISP·C# 실행 도구가 없습니다. Excel 내보내기는 설치된 Codex 번들의 고정 Node 프로그램과 동봉된 전용 스크립트만 실행합니다. 사용자 입력은 JSON 자료로 전달합니다.</p>
+<p>Codex가 요청한 도구의 입력과 응답은 대화 및 모델 처리 범위에 포함될 수 있습니다. summary에는 도면명·버전·개수·단위, layers와 context에는 레이어·블록명과 좌표 설정, survey에는 도면명·집계와 경고가 포함됩니다. 상세 조회나 편집 미리보기에는 한글 문구·객체 핸들·좌표·거리·치수·레이어·변경 내용이 포함될 수 있습니다. 내보내기는 파일명과 사용자 홈 기준 상대경로를 반환합니다. 도면 안의 문구는 자료로만 취급합니다.</p>
+<blockquote class="caution">기밀 도면에서는 집계만 요청하고, 상세 문자·좌표가 필요하지 않으면 대화에 반환하지 않도록 지정하세요. 분석 과정에서는 로컬 메모리에 상세 형상이 수집됩니다. Excel·CSV·그림과 로그도 업무 자료로 관리하세요. 별도 작업본의 외부참조 경로와 누락 여부는 활성화 직후 확인하세요.</blockquote>
+<h2 id="recovery">설치, 점검, 복구</h2>
+<p>배포용 압축파일을 로컬 폴더에 풀고 ZWCAD 2026 한국어판과 도면을 같은 Windows 계정으로 엽니다. Python 3.14 x64, pywin32 312, jsonschema 4.26.0을 기준으로 합니다. PDF·PNG는 reportlab 5.0.1과 PyMuPDF 1.28.2, 맑은 고딕이 필요합니다. Excel은 Codex 데스크톱의 로컬 Node 번들과 @oai/artifact-tool을 사용합니다. 설치기는 패키지를 인터넷에서 내려받지 않습니다.</p>
+<p><b>설치</b>　ZWCAD_MCP 폴더의 install.py를 더블 클릭하거나 해당 폴더에서 다음 명령을 사용합니다. 기존 설정과 서버 파일을 검증하며 다른 zwcad 등록과 충돌하면 중지합니다.</p>
+<pre>python -I -B install.py --install
+codex mcp get zwcad
+python -I -B ZWCAD_MCP_Check.py --json</pre>
+<p><b>점검</b>　ZWCAD_MCP_Check.py를 더블 클릭하면 결과를 옆에 JSON으로 저장합니다. 새 Codex App Server에서 등록된 도구를 불러와 stdio 조회 결과와 비교합니다. 생성·편집·저장은 실행하지 않습니다.</p>
+<p><b>파일 위치</b>　설치본은 <code>%USERPROFILE%\.codex\zwcad_mcp\v2_…</code>, DWG는 <code>%USERPROFILE%\Documents\ZWCAD_MCP\Drawings</code>, 내보내기는 <code>%USERPROFILE%\Documents\ZWCAD_MCP\Reports</code>에 있습니다. 설치본의 node_modules는 Codex 런타임으로 연결되는 정션입니다. 연결 대상의 파일을 지우지 마세요.</p>
+<p><b>등록 해제</b>　동일 버전 폴더에서 <code>python -I -B install.py --remove</code>를 실행합니다. 설정에서 관리 중인 zwcad 블록만 제거합니다. 수동으로 설정을 바꿨을 때는 <code>codex mcp get zwcad</code>로 대상 확인 후 <code>codex mcp remove zwcad</code>를 사용합니다. 도면·백업·기존 프로그램은 유지합니다.</p>
+<p><b>복구</b>　등록 전 백업의 이름 형식은 <code>%USERPROFILE%\.codex\config.toml.zwcad-YYYYMMDD_HHMMSS_ffffff.bak</code>입니다. 이후 변경이 있으면 전체 파일을 덮어쓰지 말고 zwcad 구역만 대조합니다. 정상 등록을 복원하려면 같은 배포본으로 재설치합니다. 백업에는 다른 서비스 설정이 있으므로 공유하지 마세요.</p>
+<table><tr><th>상태</th><th>대응</th></tr>
+<tr><td>0x800401E3</td><td>실행 중인 ZWCAD를 같은 Windows 로그인 세션에서 찾지 못했습니다. ZWCAD 일반 실행, 활성 도면, 실행 계정과 권한 일치를 확인한 뒤 점검합니다. 관리자 권한 전환이나 보안 우회는 필요하지 않습니다.</td></tr>
+<tr><td>BUSY / 0x80010001</td><td>열린 대화상자나 진행 중인 명령을 확인합니다. 쓰기 작업은 성공 여부 확인 전 반복하지 않습니다.</td></tr>
+<tr><td>ORIGINAL_PROTECTED / UNSAVED</td><td>기존 파일에는 쓰기가 금지됩니다. 변경분이 있다면 사용자가 직접 저장 여부를 결정하거나 새 빈 도면으로 시작합니다.</td></tr>
+<tr><td>STALE / TARGET / CHANGED</td><td>대상 탭을 확인하고 summary부터 다시 조회합니다. 이전 계획과 토큰은 재사용하지 않습니다.</td></tr>
+<tr><td>CHECK_WORK</td><td>작업본에 일부 변경이 남을 수 있습니다. 해당 도면을 확인하고 필요한 경우 ZWCAD의 실행 취소를 사용합니다. 자동 재시도하지 않습니다.</td></tr>
+<tr><td>SELECTION / SNAPSHOT</td><td>화면에서 객체를 다시 선택하거나 WCS 영역을 지정합니다. 분석 ID가 사라졌다면 동일 세션에서 다시 분석합니다.</td></tr></table>
+<p>공식 문서　<a href="https://developers.openai.com/codex/mcp/">Codex MCP 설정</a>　<a href="https://developers.openai.com/codex/app-server/">Codex App Server</a>　<a href="검증결과.html">시험 결과 보기</a></p></main></html>

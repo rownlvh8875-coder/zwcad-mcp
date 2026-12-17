@@ -1,0 +1,5984 @@
+[
+  {
+    "test": "draw",
+    "time": "2026-12-18T07:43:13.542+09:00",
+    "method": "zwcad_work",
+    "args": {
+      "mode": "blank"
+    },
+    "result": {
+      "ok": true,
+      "drawing": "Drawing2.dwg",
+      "version": "2026",
+      "layers": 1,
+      "model_entities": 0,
+      "editable_work": true,
+      "insunits": 4,
+      "unit": "mm",
+      "basis": "도면 원단위와 그 제곱. INSUNITS는 삽입 단위 설정이며 실제 축척은 별도 확인."
+    }
+  },
+  {
+    "test": "draw",
+    "time": "2026-12-18T07:43:13.783+09:00",
+    "method": "zwcad_plan",
+    "args": {
+      "action": {
+        "op": "new_layer",
+        "name": "HJ_BOUNDARY",
+        "color": 1
+      }
+    },
+    "result": {
+      "ok": true,
+      "drawing": "Drawing2.dwg",
+      "expires_in_seconds": 300,
+      "preview": {
+        "action": {
+          "op": "new_layer",
+          "name": "HJ_BOUNDARY",
+          "color": 1
+        },
+        "before": null
+      },
+      "insunits": 4,
+      "unit": "mm",
+      "basis": "도면 원단위와 그 제곱. INSUNITS는 삽입 단위 설정이며 실제 축척은 별도 확인."
+    }
+  },
+  {
+    "test": "draw",
+    "time": "2026-12-18T07:43:14.091+09:00",
+    "method": "zwcad_apply",
+    "args": {
+      "confirmed": true
+    },
+    "result": {
+      "ok": true,
+      "applied": {
+        "layer": "HJ_BOUNDARY",
+        "color": 1
+      },
+      "saved": false
+    }
+  },
+  {
+    "test": "draw",
+    "time": "2026-12-18T07:43:14.361+09:00",
+    "method": "zwcad_plan",
+    "args": {
+      "action": {
+        "op": "new_layer",
+        "name": "HJ_CENTER",
+        "color": 2
+      }
+    },
+    "result": {
+      "ok": true,
+      "drawing": "Drawing2.dwg",
+      "expires_in_seconds": 300,
+      "preview": {
+        "action": {
+          "op": "new_layer",
+          "name": "HJ_CENTER",
+          "color": 2
+        },
+        "before": null
+      },
+      "insunits": 4,
+      "unit": "mm",
+      "basis": "도면 원단위와 그 제곱. INSUNITS는 삽입 단위 설정이며 실제 축척은 별도 확인."
+    }
+  },
+  {
+    "test": "draw",
+    "time": "2026-12-18T07:43:14.671+09:00",
+    "method": "zwcad_apply",
+    "args": {
+      "confirmed": true
+    },
+    "result": {
+      "ok": true,
+      "applied": {
+        "layer": "HJ_CENTER",
+        "color": 2
+      },
+      "saved": false
+    }
+  },
+  {
+    "test": "draw",
+    "time": "2026-12-18T07:43:14.956+09:00",
+    "method": "zwcad_plan",
+    "args": {
+      "action": {
+        "op": "new_layer",
+        "name": "HJ_STRUCTURE",
+        "color": 3
+      }
+    },
+    "result": {
+      "ok": true,
+      "drawing": "Drawing2.dwg",
+      "expires_in_seconds": 300,
+      "preview": {
+        "action": {
+          "op": "new_layer",
+          "name": "HJ_STRUCTURE",
+          "color": 3
+        },
+        "before": null
+      },
+      "insunits": 4,
+      "unit": "mm",
+      "basis": "도면 원단위와 그 제곱. INSUNITS는 삽입 단위 설정이며 실제 축척은 별도 확인."
+    }
+  },
+  {
+    "test": "draw",
+    "time": "2026-12-18T07:43:15.318+09:00",
+    "method": "zwcad_apply",
+    "args": {
+      "confirmed": true
+    },
+    "result": {
+      "ok": true,
+      "applied": {
+        "layer": "HJ_STRUCTURE",
+        "color": 3
+      },
+      "saved": false
+    }
+  },
+  {
+    "test": "draw",
+    "time": "2026-12-18T07:43:15.625+09:00",
+    "method": "zwcad_plan",
+    "args": {
+      "action": {
+        "op": "new_layer",
+        "name": "HJ_TEXT",
+        "color": 7
+      }
+    },
+    "result": {
+      "ok": true,
+      "drawing": "Drawing2.dwg",
+      "expires_in_seconds": 300,
+      "preview": {
+        "action": {
+          "op": "new_layer",
+          "name": "HJ_TEXT",
+          "color": 7
+        },
+        "before": null
+      },
+      "insunits": 4,
+      "unit": "mm",
+      "basis": "도면 원단위와 그 제곱. INSUNITS는 삽입 단위 설정이며 실제 축척은 별도 확인."
+    }
+  },
+  {
+    "test": "draw",
+    "time": "2026-12-18T07:43:16.019+09:00",
+    "method": "zwcad_apply",
+    "args": {
+      "confirmed": true
+    },
+    "result": {
+      "ok": true,
+      "applied": {
+        "layer": "HJ_TEXT",
+        "color": 7
+      },
+      "saved": false
+    }
+  },
+  {
+    "test": "draw",
+    "time": "2026-12-18T07:43:16.346+09:00",
+    "method": "zwcad_plan",
+    "args": {
+      "action": {
+        "op": "new_layer",
+        "name": "HJ_DIM",
+        "color": 4
+      }
+    },
+    "result": {
+      "ok": true,
+      "drawing": "Drawing2.dwg",
+      "expires_in_seconds": 300,
+      "preview": {
+        "action": {
+          "op": "new_layer",
+          "name": "HJ_DIM",
+          "color": 4
+        },
+        "before": null
+      },
+      "insunits": 4,
+      "unit": "mm",
+      "basis": "도면 원단위와 그 제곱. INSUNITS는 삽입 단위 설정이며 실제 축척은 별도 확인."
+    }
+  },
+  {
+    "test": "draw",
+    "time": "2026-12-18T07:43:16.766+09:00",
+    "method": "zwcad_apply",
+    "args": {
+      "confirmed": true
+    },
+    "result": {
+      "ok": true,
+      "applied": {
+        "layer": "HJ_DIM",
+        "color": 4
+      },
+      "saved": false
+    }
+  },
+  {
+    "test": "draw",
+    "time": "2026-12-18T07:43:17.067+09:00",
+    "method": "zwcad_plan",
+    "args": {
+      "action": {
+        "op": "rectangle",
+        "p1": [
+          0,
+          0
+        ],
+        "p2": [
+          1000,
+          500
+        ],
+        "layer": "HJ_BOUNDARY"
+      }
+    },
+    "result": {
+      "ok": true,
+      "drawing": "Drawing2.dwg",
+      "expires_in_seconds": 300,
+      "preview": {
+        "action": {
+          "op": "rectangle",
+          "p1": [
+            0,
+            0
+          ],
+          "p2": [
+            1000,
+            500
+          ],
+          "layer": "HJ_BOUNDARY"
+        },
+        "before": null,
+        "active_layer": "0"
+      },
+      "insunits": 4,
+      "unit": "mm",
+      "basis": "도면 원단위와 그 제곱. INSUNITS는 삽입 단위 설정이며 실제 축척은 별도 확인."
+    }
+  },
+  {
+    "test": "draw",
+    "time": "2026-12-18T07:43:17.527+09:00",
+    "method": "zwcad_apply",
+    "args": {
+      "confirmed": true
+    },
+    "result": {
+      "ok": true,
+      "applied": {
+        "handle": "64",
+        "type": "AcDbPolyline",
+        "layer": "HJ_BOUNDARY",
+        "length": 3000.0,
+        "area": 500000.0,
+        "closed": true,
+        "coordinates": [
+          0.0,
+          0.0,
+          1000.0,
+          0.0,
+          1000.0,
+          500.0,
+          0.0,
+          500.0
+        ],
+        "coordinates_truncated": false,
+        "coordinate_note": "CAD API 원좌표. 2D 폴리선의 OCS 및 고도를 확인하세요.",
+        "elevation": 0.0,
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "color": 256,
+        "Linetype": "ByLayer",
+        "Lineweight": -1
+      },
+      "saved": false
+    }
+  },
+  {
+    "test": "draw",
+    "time": "2026-12-18T07:43:17.805+09:00",
+    "method": "zwcad_plan",
+    "args": {
+      "action": {
+        "op": "line",
+        "start": [
+          -25,
+          200
+        ],
+        "end": [
+          1025,
+          200
+        ],
+        "layer": "HJ_STRUCTURE"
+      }
+    },
+    "result": {
+      "ok": true,
+      "drawing": "Drawing2.dwg",
+      "expires_in_seconds": 300,
+      "preview": {
+        "action": {
+          "op": "line",
+          "start": [
+            -25,
+            200
+          ],
+          "end": [
+            1025,
+            200
+          ],
+          "layer": "HJ_STRUCTURE"
+        },
+        "before": null,
+        "active_layer": "0"
+      },
+      "insunits": 4,
+      "unit": "mm",
+      "basis": "도면 원단위와 그 제곱. INSUNITS는 삽입 단위 설정이며 실제 축척은 별도 확인."
+    }
+  },
+  {
+    "test": "draw",
+    "time": "2026-12-18T07:43:18.256+09:00",
+    "method": "zwcad_apply",
+    "args": {
+      "confirmed": true
+    },
+    "result": {
+      "ok": true,
+      "applied": {
+        "handle": "65",
+        "type": "AcDbLine",
+        "layer": "HJ_STRUCTURE",
+        "length": 1050.0,
+        "StartPoint": [
+          -25.0,
+          200.0,
+          0.0
+        ],
+        "EndPoint": [
+          1025.0,
+          200.0,
+          0.0
+        ],
+        "color": 256,
+        "Linetype": "ByLayer",
+        "Lineweight": -1
+      },
+      "saved": false
+    }
+  },
+  {
+    "test": "draw",
+    "time": "2026-12-18T07:43:18.691+09:00",
+    "method": "zwcad_plan",
+    "args": {
+      "action": {
+        "op": "set_layer",
+        "handle": "65",
+        "layer": "HJ_CENTER"
+      }
+    },
+    "result": {
+      "ok": true,
+      "drawing": "Drawing2.dwg",
+      "expires_in_seconds": 300,
+      "preview": {
+        "action": {
+          "op": "set_layer",
+          "handle": "65",
+          "layer": "HJ_CENTER"
+        },
+        "before": {
+          "handle": "65",
+          "type": "AcDbLine",
+          "layer": "HJ_STRUCTURE",
+          "length": 1050.0,
+          "StartPoint": [
+            -25.0,
+            200.0,
+            0.0
+          ],
+          "EndPoint": [
+            1025.0,
+            200.0,
+            0.0
+          ],
+          "color": 256,
+          "Linetype": "ByLayer",
+          "Lineweight": -1
+        }
+      },
+      "insunits": 4,
+      "unit": "mm",
+      "basis": "도면 원단위와 그 제곱. INSUNITS는 삽입 단위 설정이며 실제 축척은 별도 확인."
+    }
+  },
+  {
+    "test": "draw",
+    "time": "2026-12-18T07:43:19.328+09:00",
+    "method": "zwcad_apply",
+    "args": {
+      "confirmed": true
+    },
+    "result": {
+      "ok": true,
+      "applied": {
+        "handle": "65",
+        "type": "AcDbLine",
+        "layer": "HJ_CENTER",
+        "length": 1050.0,
+        "StartPoint": [
+          -25.0,
+          200.0,
+          0.0
+        ],
+        "EndPoint": [
+          1025.0,
+          200.0,
+          0.0
+        ],
+        "color": 256,
+        "Linetype": "ByLayer",
+        "Lineweight": -1
+      },
+      "saved": false
+    }
+  },
+  {
+    "test": "draw",
+    "time": "2026-12-18T07:43:19.697+09:00",
+    "method": "zwcad_plan",
+    "args": {
+      "action": {
+        "op": "set_color",
+        "handle": "65",
+        "color": 2
+      }
+    },
+    "result": {
+      "ok": true,
+      "drawing": "Drawing2.dwg",
+      "expires_in_seconds": 300,
+      "preview": {
+        "action": {
+          "op": "set_color",
+          "handle": "65",
+          "color": 2
+        },
+        "before": {
+          "handle": "65",
+          "type": "AcDbLine",
+          "layer": "HJ_CENTER",
+          "length": 1050.0,
+          "StartPoint": [
+            -25.0,
+            200.0,
+            0.0
+          ],
+          "EndPoint": [
+            1025.0,
+            200.0,
+            0.0
+          ],
+          "color": 256,
+          "Linetype": "ByLayer",
+          "Lineweight": -1
+        }
+      },
+      "insunits": 4,
+      "unit": "mm",
+      "basis": "도면 원단위와 그 제곱. INSUNITS는 삽입 단위 설정이며 실제 축척은 별도 확인."
+    }
+  },
+  {
+    "test": "draw",
+    "time": "2026-12-18T07:43:20.258+09:00",
+    "method": "zwcad_apply",
+    "args": {
+      "confirmed": true
+    },
+    "result": {
+      "ok": true,
+      "applied": {
+        "handle": "65",
+        "type": "AcDbLine",
+        "layer": "HJ_CENTER",
+        "length": 1050.0,
+        "StartPoint": [
+          -25.0,
+          200.0,
+          0.0
+        ],
+        "EndPoint": [
+          1025.0,
+          200.0,
+          0.0
+        ],
+        "color": 2,
+        "Linetype": "ByLayer",
+        "Lineweight": -1
+      },
+      "saved": false
+    }
+  },
+  {
+    "test": "draw",
+    "time": "2026-12-18T07:43:20.618+09:00",
+    "method": "zwcad_plan",
+    "args": {
+      "action": {
+        "op": "move",
+        "handle": "65",
+        "delta": [
+          0,
+          50
+        ]
+      }
+    },
+    "result": {
+      "ok": true,
+      "drawing": "Drawing2.dwg",
+      "expires_in_seconds": 300,
+      "preview": {
+        "action": {
+          "op": "move",
+          "handle": "65",
+          "delta": [
+            0,
+            50
+          ]
+        },
+        "before": {
+          "handle": "65",
+          "type": "AcDbLine",
+          "layer": "HJ_CENTER",
+          "length": 1050.0,
+          "StartPoint": [
+            -25.0,
+            200.0,
+            0.0
+          ],
+          "EndPoint": [
+            1025.0,
+            200.0,
+            0.0
+          ],
+          "color": 2,
+          "Linetype": "ByLayer",
+          "Lineweight": -1
+        }
+      },
+      "insunits": 4,
+      "unit": "mm",
+      "basis": "도면 원단위와 그 제곱. INSUNITS는 삽입 단위 설정이며 실제 축척은 별도 확인."
+    }
+  },
+  {
+    "test": "draw",
+    "time": "2026-12-18T07:43:21.191+09:00",
+    "method": "zwcad_apply",
+    "args": {
+      "confirmed": true
+    },
+    "result": {
+      "ok": true,
+      "applied": {
+        "handle": "65",
+        "type": "AcDbLine",
+        "layer": "HJ_CENTER",
+        "length": 1050.0,
+        "StartPoint": [
+          -25.0,
+          250.0,
+          0.0
+        ],
+        "EndPoint": [
+          1025.0,
+          250.0,
+          0.0
+        ],
+        "color": 2,
+        "Linetype": "ByLayer",
+        "Lineweight": -1
+      },
+      "saved": false
+    }
+  },
+  {
+    "test": "draw",
+    "time": "2026-12-18T07:43:21.468+09:00",
+    "method": "zwcad_plan",
+    "args": {
+      "action": {
+        "op": "line",
+        "start": [
+          500,
+          -25
+        ],
+        "end": [
+          500,
+          525
+        ],
+        "layer": "HJ_CENTER"
+      }
+    },
+    "result": {
+      "ok": true,
+      "drawing": "Drawing2.dwg",
+      "expires_in_seconds": 300,
+      "preview": {
+        "action": {
+          "op": "line",
+          "start": [
+            500,
+            -25
+          ],
+          "end": [
+            500,
+            525
+          ],
+          "layer": "HJ_CENTER"
+        },
+        "before": null,
+        "active_layer": "0"
+      },
+      "insunits": 4,
+      "unit": "mm",
+      "basis": "도면 원단위와 그 제곱. INSUNITS는 삽입 단위 설정이며 실제 축척은 별도 확인."
+    }
+  },
+  {
+    "test": "draw",
+    "time": "2026-12-18T07:43:21.888+09:00",
+    "method": "zwcad_apply",
+    "args": {
+      "confirmed": true
+    },
+    "result": {
+      "ok": true,
+      "applied": {
+        "handle": "66",
+        "type": "AcDbLine",
+        "layer": "HJ_CENTER",
+        "length": 550.0,
+        "StartPoint": [
+          500.0,
+          -25.0,
+          0.0
+        ],
+        "EndPoint": [
+          500.0,
+          525.0,
+          0.0
+        ],
+        "color": 256,
+        "Linetype": "ByLayer",
+        "Lineweight": -1
+      },
+      "saved": false
+    }
+  },
+  {
+    "test": "draw",
+    "time": "2026-12-18T07:43:22.174+09:00",
+    "method": "zwcad_plan",
+    "args": {
+      "action": {
+        "op": "circle",
+        "center": [
+          500,
+          250
+        ],
+        "radius": 100,
+        "layer": "HJ_STRUCTURE"
+      }
+    },
+    "result": {
+      "ok": true,
+      "drawing": "Drawing2.dwg",
+      "expires_in_seconds": 300,
+      "preview": {
+        "action": {
+          "op": "circle",
+          "center": [
+            500,
+            250
+          ],
+          "radius": 100,
+          "layer": "HJ_STRUCTURE"
+        },
+        "before": null,
+        "active_layer": "0"
+      },
+      "insunits": 4,
+      "unit": "mm",
+      "basis": "도면 원단위와 그 제곱. INSUNITS는 삽입 단위 설정이며 실제 축척은 별도 확인."
+    }
+  },
+  {
+    "test": "draw",
+    "time": "2026-12-18T07:43:22.615+09:00",
+    "method": "zwcad_apply",
+    "args": {
+      "confirmed": true
+    },
+    "result": {
+      "ok": true,
+      "applied": {
+        "handle": "67",
+        "type": "AcDbCircle",
+        "layer": "HJ_STRUCTURE",
+        "length": 628.3185307179587,
+        "area": 31415.926535897932,
+        "Center": [
+          500.0,
+          250.0,
+          0.0
+        ],
+        "Radius": 100.0,
+        "color": 256,
+        "Linetype": "ByLayer",
+        "Lineweight": -1
+      },
+      "saved": false
+    }
+  },
+  {
+    "test": "draw",
+    "time": "2026-12-18T07:43:22.905+09:00",
+    "method": "zwcad_plan",
+    "args": {
+      "action": {
+        "op": "line",
+        "start": [
+          75,
+          70
+        ],
+        "end": [
+          175,
+          70
+        ],
+        "layer": "HJ_STRUCTURE"
+      }
+    },
+    "result": {
+      "ok": true,
+      "drawing": "Drawing2.dwg",
+      "expires_in_seconds": 300,
+      "preview": {
+        "action": {
+          "op": "line",
+          "start": [
+            75,
+            70
+          ],
+          "end": [
+            175,
+            70
+          ],
+          "layer": "HJ_STRUCTURE"
+        },
+        "before": null,
+        "active_layer": "0"
+      },
+      "insunits": 4,
+      "unit": "mm",
+      "basis": "도면 원단위와 그 제곱. INSUNITS는 삽입 단위 설정이며 실제 축척은 별도 확인."
+    }
+  },
+  {
+    "test": "draw",
+    "time": "2026-12-18T07:43:23.336+09:00",
+    "method": "zwcad_apply",
+    "args": {
+      "confirmed": true
+    },
+    "result": {
+      "ok": true,
+      "applied": {
+        "handle": "68",
+        "type": "AcDbLine",
+        "layer": "HJ_STRUCTURE",
+        "length": 100.0,
+        "StartPoint": [
+          75.0,
+          70.0,
+          0.0
+        ],
+        "EndPoint": [
+          175.0,
+          70.0,
+          0.0
+        ],
+        "color": 256,
+        "Linetype": "ByLayer",
+        "Lineweight": -1
+      },
+      "saved": false
+    }
+  },
+  {
+    "test": "draw",
+    "time": "2026-12-18T07:43:23.691+09:00",
+    "method": "zwcad_plan",
+    "args": {
+      "action": {
+        "op": "copy",
+        "handle": "68",
+        "delta": [
+          750,
+          0
+        ]
+      }
+    },
+    "result": {
+      "ok": true,
+      "drawing": "Drawing2.dwg",
+      "expires_in_seconds": 300,
+      "preview": {
+        "action": {
+          "op": "copy",
+          "handle": "68",
+          "delta": [
+            750,
+            0
+          ]
+        },
+        "before": {
+          "handle": "68",
+          "type": "AcDbLine",
+          "layer": "HJ_STRUCTURE",
+          "length": 100.0,
+          "StartPoint": [
+            75.0,
+            70.0,
+            0.0
+          ],
+          "EndPoint": [
+            175.0,
+            70.0,
+            0.0
+          ],
+          "color": 256,
+          "Linetype": "ByLayer",
+          "Lineweight": -1
+        }
+      },
+      "insunits": 4,
+      "unit": "mm",
+      "basis": "도면 원단위와 그 제곱. INSUNITS는 삽입 단위 설정이며 실제 축척은 별도 확인."
+    }
+  },
+  {
+    "test": "draw",
+    "time": "2026-12-18T07:43:24.314+09:00",
+    "method": "zwcad_apply",
+    "args": {
+      "confirmed": true
+    },
+    "result": {
+      "ok": true,
+      "applied": {
+        "handle": "69",
+        "type": "AcDbLine",
+        "layer": "HJ_STRUCTURE",
+        "length": 100.0,
+        "StartPoint": [
+          825.0,
+          70.0,
+          0.0
+        ],
+        "EndPoint": [
+          925.0,
+          70.0,
+          0.0
+        ],
+        "color": 256,
+        "Linetype": "ByLayer",
+        "Lineweight": -1
+      },
+      "saved": false
+    }
+  },
+  {
+    "test": "draw",
+    "time": "2026-12-18T07:43:24.598+09:00",
+    "method": "zwcad_plan",
+    "args": {
+      "action": {
+        "op": "text",
+        "point": [
+          5,
+          550
+        ],
+        "value": "HJ중공업 토목영업팀 MCP 테스트",
+        "height": 34,
+        "korean": true,
+        "layer": "HJ_TEXT"
+      }
+    },
+    "result": {
+      "ok": true,
+      "drawing": "Drawing2.dwg",
+      "expires_in_seconds": 300,
+      "preview": {
+        "action": {
+          "op": "text",
+          "point": [
+            5,
+            550
+          ],
+          "value": "HJ중공업 토목영업팀 MCP 테스트",
+          "height": 34,
+          "korean": true,
+          "layer": "HJ_TEXT"
+        },
+        "before": null,
+        "active_layer": "0"
+      },
+      "insunits": 4,
+      "unit": "mm",
+      "basis": "도면 원단위와 그 제곱. INSUNITS는 삽입 단위 설정이며 실제 축척은 별도 확인."
+    }
+  },
+  {
+    "test": "draw",
+    "time": "2026-12-18T07:43:25.156+09:00",
+    "method": "zwcad_apply",
+    "args": {
+      "confirmed": true
+    },
+    "result": {
+      "ok": true,
+      "applied": {
+        "handle": "6A",
+        "type": "AcDbText",
+        "layer": "HJ_TEXT",
+        "TextString": "HJ중공업 토목영업팀 MCP 테스트",
+        "InsertionPoint": [
+          5.0,
+          550.0,
+          0.0
+        ],
+        "color": 256,
+        "Linetype": "ByLayer",
+        "Lineweight": -1,
+        "Height": 34.0,
+        "StyleName": "HJ_Malgun",
+        "Rotation": 0.0
+      },
+      "saved": false
+    }
+  },
+  {
+    "test": "draw",
+    "time": "2026-12-18T07:43:25.443+09:00",
+    "method": "zwcad_plan",
+    "args": {
+      "action": {
+        "op": "aligned_dim",
+        "start": [
+          0,
+          0
+        ],
+        "end": [
+          1000,
+          0
+        ],
+        "location": [
+          500,
+          -80
+        ],
+        "height": 22,
+        "layer": "HJ_DIM"
+      }
+    },
+    "result": {
+      "ok": true,
+      "drawing": "Drawing2.dwg",
+      "expires_in_seconds": 300,
+      "preview": {
+        "action": {
+          "op": "aligned_dim",
+          "start": [
+            0,
+            0
+          ],
+          "end": [
+            1000,
+            0
+          ],
+          "location": [
+            500,
+            -80
+          ],
+          "height": 22,
+          "layer": "HJ_DIM"
+        },
+        "before": null,
+        "active_layer": "0"
+      },
+      "insunits": 4,
+      "unit": "mm",
+      "basis": "도면 원단위와 그 제곱. INSUNITS는 삽입 단위 설정이며 실제 축척은 별도 확인."
+    }
+  },
+  {
+    "test": "draw",
+    "time": "2026-12-18T07:43:25.981+09:00",
+    "method": "zwcad_apply",
+    "args": {
+      "confirmed": true
+    },
+    "result": {
+      "ok": true,
+      "applied": {
+        "handle": "6C",
+        "type": "AcDbAlignedDimension",
+        "layer": "HJ_DIM",
+        "color": 256,
+        "Linetype": "ByLayer",
+        "Lineweight": -1,
+        "Measurement": 1000.0,
+        "TextOverride": "",
+        "TextPosition": [
+          500.0,
+          -63.5,
+          0.0
+        ],
+        "ExtLine1Point": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ExtLine2Point": [
+          1000.0,
+          0.0,
+          0.0
+        ],
+        "StyleName": "ISO-25",
+        "LinearScaleFactor": 1.0
+      },
+      "saved": false
+    }
+  },
+  {
+    "test": "draw",
+    "time": "2026-12-18T07:43:26.254+09:00",
+    "method": "zwcad_plan",
+    "args": {
+      "action": {
+        "op": "aligned_dim",
+        "start": [
+          0,
+          0
+        ],
+        "end": [
+          0,
+          500
+        ],
+        "location": [
+          -80,
+          250
+        ],
+        "height": 22,
+        "layer": "HJ_DIM"
+      }
+    },
+    "result": {
+      "ok": true,
+      "drawing": "Drawing2.dwg",
+      "expires_in_seconds": 300,
+      "preview": {
+        "action": {
+          "op": "aligned_dim",
+          "start": [
+            0,
+            0
+          ],
+          "end": [
+            0,
+            500
+          ],
+          "location": [
+            -80,
+            250
+          ],
+          "height": 22,
+          "layer": "HJ_DIM"
+        },
+        "before": null,
+        "active_layer": "0"
+      },
+      "insunits": 4,
+      "unit": "mm",
+      "basis": "도면 원단위와 그 제곱. INSUNITS는 삽입 단위 설정이며 실제 축척은 별도 확인."
+    }
+  },
+  {
+    "test": "draw",
+    "time": "2026-12-18T07:43:26.794+09:00",
+    "method": "zwcad_apply",
+    "args": {
+      "confirmed": true
+    },
+    "result": {
+      "ok": true,
+      "applied": {
+        "handle": "CB",
+        "type": "AcDbAlignedDimension",
+        "layer": "HJ_DIM",
+        "color": 256,
+        "Linetype": "ByLayer",
+        "Lineweight": -1,
+        "Measurement": 500.0,
+        "TextOverride": "",
+        "TextPosition": [
+          -96.5,
+          250.0,
+          0.0
+        ],
+        "ExtLine1Point": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ExtLine2Point": [
+          0.0,
+          500.0,
+          0.0
+        ],
+        "StyleName": "ISO-25",
+        "LinearScaleFactor": 1.0
+      },
+      "saved": false
+    }
+  },
+  {
+    "test": "draw",
+    "time": "2026-12-18T07:43:27.069+09:00",
+    "method": "zwcad_plan",
+    "args": {
+      "action": {
+        "op": "fit"
+      }
+    },
+    "result": {
+      "ok": true,
+      "drawing": "Drawing2.dwg",
+      "expires_in_seconds": 300,
+      "preview": {
+        "action": {
+          "op": "fit"
+        },
+        "before": null,
+        "active_layer": "0"
+      },
+      "insunits": 4,
+      "unit": "mm",
+      "basis": "도면 원단위와 그 제곱. INSUNITS는 삽입 단위 설정이며 실제 축척은 별도 확인."
+    }
+  },
+  {
+    "test": "draw",
+    "time": "2026-12-18T07:43:27.628+09:00",
+    "method": "zwcad_apply",
+    "args": {
+      "confirmed": true
+    },
+    "result": {
+      "ok": true,
+      "applied": {
+        "zoom": "extents"
+      },
+      "saved": false
+    }
+  },
+  {
+    "test": "draw",
+    "time": "2026-12-18T07:43:28.446+09:00",
+    "method": "zwcad_layers",
+    "args": {},
+    "result": {
+      "ok": true,
+      "drawing": "Drawing2.dwg",
+      "total": 7,
+      "offset": 0,
+      "scanned": 7,
+      "next_offset": null,
+      "partial_page": false,
+      "layers": [
+        {
+          "name": "0",
+          "on": true,
+          "locked": false,
+          "frozen": false,
+          "color": 7,
+          "linetype": "Continuous",
+          "lineweight": -3,
+          "plottable": true
+        },
+        {
+          "name": "HJ_BOUNDARY",
+          "on": true,
+          "locked": false,
+          "frozen": false,
+          "color": 1,
+          "linetype": "Continuous",
+          "lineweight": -3,
+          "plottable": true
+        },
+        {
+          "name": "HJ_CENTER",
+          "on": true,
+          "locked": false,
+          "frozen": false,
+          "color": 2,
+          "linetype": "Continuous",
+          "lineweight": -3,
+          "plottable": true
+        },
+        {
+          "name": "HJ_STRUCTURE",
+          "on": true,
+          "locked": false,
+          "frozen": false,
+          "color": 3,
+          "linetype": "Continuous",
+          "lineweight": -3,
+          "plottable": true
+        },
+        {
+          "name": "HJ_TEXT",
+          "on": true,
+          "locked": false,
+          "frozen": false,
+          "color": 7,
+          "linetype": "Continuous",
+          "lineweight": -3,
+          "plottable": true
+        },
+        {
+          "name": "HJ_DIM",
+          "on": true,
+          "locked": false,
+          "frozen": false,
+          "color": 4,
+          "linetype": "Continuous",
+          "lineweight": -3,
+          "plottable": true
+        },
+        {
+          "name": "Defpoints",
+          "on": true,
+          "locked": false,
+          "frozen": false,
+          "color": 7,
+          "linetype": "Continuous",
+          "lineweight": -3,
+          "plottable": false
+        }
+      ]
+    }
+  },
+  {
+    "test": "draw",
+    "time": "2026-12-18T07:43:29.783+09:00",
+    "method": "zwcad_entities",
+    "args": {
+      "details": true
+    },
+    "result": {
+      "ok": true,
+      "drawing": "Drawing2.dwg",
+      "total": 9,
+      "offset": 0,
+      "scanned": 9,
+      "next_offset": null,
+      "partial_page": false,
+      "scope": "model",
+      "layer_filter": null,
+      "matched": 9,
+      "failed": 0,
+      "failed_indices": [],
+      "insunits": 4,
+      "unit": "mm",
+      "basis": "도면 원단위와 그 제곱. INSUNITS는 삽입 단위 설정이며 실제 축척은 별도 확인.",
+      "types": {
+        "polyline": 1,
+        "line": 4,
+        "circle": 1,
+        "text": 1,
+        "aligneddimension": 2
+      },
+      "complete": true,
+      "entities": [
+        {
+          "handle": "64",
+          "type": "AcDbPolyline",
+          "layer": "HJ_BOUNDARY",
+          "length": 3000.0,
+          "area": 500000.0,
+          "closed": true,
+          "coordinates": [
+            0.0,
+            0.0,
+            1000.0,
+            0.0,
+            1000.0,
+            500.0,
+            0.0,
+            500.0
+          ],
+          "coordinates_truncated": false,
+          "coordinate_note": "CAD API 원좌표. 2D 폴리선의 OCS 및 고도를 확인하세요.",
+          "elevation": 0.0,
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "color": 256,
+          "Linetype": "ByLayer",
+          "Lineweight": -1
+        },
+        {
+          "handle": "65",
+          "type": "AcDbLine",
+          "layer": "HJ_CENTER",
+          "length": 1050.0,
+          "StartPoint": [
+            -25.0,
+            250.0,
+            0.0
+          ],
+          "EndPoint": [
+            1025.0,
+            250.0,
+            0.0
+          ],
+          "color": 2,
+          "Linetype": "ByLayer",
+          "Lineweight": -1
+        },
+        {
+          "handle": "66",
+          "type": "AcDbLine",
+          "layer": "HJ_CENTER",
+          "length": 550.0,
+          "StartPoint": [
+            500.0,
+            -25.0,
+            0.0
+          ],
+          "EndPoint": [
+            500.0,
+            525.0,
+            0.0
+          ],
+          "color": 256,
+          "Linetype": "ByLayer",
+          "Lineweight": -1
+        },
+        {
+          "handle": "67",
+          "type": "AcDbCircle",
+          "layer": "HJ_STRUCTURE",
+          "length": 628.3185307179587,
+          "area": 31415.926535897932,
+          "Center": [
+            500.0,
+            250.0,
+            0.0
+          ],
+          "Radius": 100.0,
+          "color": 256,
+          "Linetype": "ByLayer",
+          "Lineweight": -1
+        },
+        {
+          "handle": "68",
+          "type": "AcDbLine",
+          "layer": "HJ_STRUCTURE",
+          "length": 100.0,
+          "StartPoint": [
+            75.0,
+            70.0,
+            0.0
+          ],
+          "EndPoint": [
+            175.0,
+            70.0,
+            0.0
+          ],
+          "color": 256,
+          "Linetype": "ByLayer",
+          "Lineweight": -1
+        },
+        {
+          "handle": "69",
+          "type": "AcDbLine",
+          "layer": "HJ_STRUCTURE",
+          "length": 100.0,
+          "StartPoint": [
+            825.0,
+            70.0,
+            0.0
+          ],
+          "EndPoint": [
+            925.0,
+            70.0,
+            0.0
+          ],
+          "color": 256,
+          "Linetype": "ByLayer",
+          "Lineweight": -1
+        },
+        {
+          "handle": "6A",
+          "type": "AcDbText",
+          "layer": "HJ_TEXT",
+          "TextString": "HJ중공업 토목영업팀 MCP 테스트",
+          "InsertionPoint": [
+            5.0,
+            550.0,
+            0.0
+          ],
+          "color": 256,
+          "Linetype": "ByLayer",
+          "Lineweight": -1,
+          "Height": 34.0,
+          "StyleName": "HJ_Malgun",
+          "Rotation": 0.0
+        },
+        {
+          "handle": "6C",
+          "type": "AcDbAlignedDimension",
+          "layer": "HJ_DIM",
+          "color": 256,
+          "Linetype": "ByLayer",
+          "Lineweight": -1,
+          "Measurement": 1000.0,
+          "TextOverride": "",
+          "TextPosition": [
+            500.0,
+            -63.5,
+            0.0
+          ],
+          "ExtLine1Point": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ExtLine2Point": [
+            1000.0,
+            0.0,
+            0.0
+          ],
+          "StyleName": "ISO-25",
+          "LinearScaleFactor": 1.0
+        },
+        {
+          "handle": "CB",
+          "type": "AcDbAlignedDimension",
+          "layer": "HJ_DIM",
+          "color": 256,
+          "Linetype": "ByLayer",
+          "Lineweight": -1,
+          "Measurement": 500.0,
+          "TextOverride": "",
+          "TextPosition": [
+            -96.5,
+            250.0,
+            0.0
+          ],
+          "ExtLine1Point": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ExtLine2Point": [
+            0.0,
+            500.0,
+            0.0
+          ],
+          "StyleName": "ISO-25",
+          "LinearScaleFactor": 1.0
+        }
+      ]
+    }
+  },
+  {
+    "test": "draw",
+    "time": "2026-12-18T07:43:30.211+09:00",
+    "method": "zwcad_measure",
+    "args": {},
+    "result": {
+      "ok": true,
+      "drawing": "Drawing2.dwg",
+      "total": 9,
+      "offset": 0,
+      "scanned": 9,
+      "next_offset": null,
+      "partial_page": false,
+      "scope": "model",
+      "layer_filter": null,
+      "matched": 9,
+      "failed": 0,
+      "failed_indices": [],
+      "insunits": 4,
+      "unit": "mm",
+      "basis": "도면 원단위와 그 제곱. INSUNITS는 삽입 단위 설정이며 실제 축척은 별도 확인.",
+      "types": {
+        "polyline": 1,
+        "line": 4,
+        "circle": 1,
+        "text": 1,
+        "aligneddimension": 2
+      },
+      "complete": true,
+      "by_layer": {
+        "HJ_BOUNDARY": {
+          "count": 1,
+          "length_count": 1,
+          "area_count": 1,
+          "length": 3000.0,
+          "area": 500000.0,
+          "unmeasured": 0
+        },
+        "HJ_CENTER": {
+          "count": 2,
+          "length_count": 2,
+          "area_count": 0,
+          "length": 1600.0,
+          "area": 0.0,
+          "unmeasured": 0
+        },
+        "HJ_STRUCTURE": {
+          "count": 3,
+          "length_count": 3,
+          "area_count": 1,
+          "length": 828.3185307179587,
+          "area": 31415.926535897932,
+          "unmeasured": 0
+        },
+        "HJ_TEXT": {
+          "count": 1,
+          "length_count": 0,
+          "area_count": 0,
+          "length": 0.0,
+          "area": 0.0,
+          "unmeasured": 1
+        },
+        "HJ_DIM": {
+          "count": 2,
+          "length_count": 0,
+          "area_count": 0,
+          "length": 0.0,
+          "area": 0.0,
+          "unmeasured": 2
+        }
+      },
+      "totals": {
+        "length": 5428.318530717958,
+        "area": 531415.9265358979
+      },
+      "scope_note": "이 페이지의 단순 합계. 선·호·원·폴리선 길이, 원과 닫힌 2D 폴리선 면적. 중복·겹침·공제 미반영. 블록·외부참조 내부 제외."
+    }
+  },
+  {
+    "test": "draw",
+    "time": "2026-12-18T07:43:30.395+09:00",
+    "method": "zwcad_summary",
+    "args": {},
+    "result": {
+      "ok": true,
+      "drawing": "Drawing2.dwg",
+      "version": "2026",
+      "layers": 7,
+      "model_entities": 9,
+      "editable_work": true,
+      "insunits": 4,
+      "unit": "mm",
+      "basis": "도면 원단위와 그 제곱. INSUNITS는 삽입 단위 설정이며 실제 축척은 별도 확인."
+    }
+  },
+  {
+    "test": "draw",
+    "time": "2026-12-18T07:43:30.853+09:00",
+    "method": "zwcad_save",
+    "args": {
+      "test_name": "HJ_ZWCAD_MCP_TEST",
+      "confirmed": true
+    },
+    "result": {
+      "ok": true,
+      "drawing": "HJ_ZWCAD_MCP_TEST.dwg",
+      "version": "2026",
+      "layers": 7,
+      "model_entities": 9,
+      "editable_work": true,
+      "insunits": 4,
+      "unit": "mm",
+      "basis": "도면 원단위와 그 제곱. INSUNITS는 삽입 단위 설정이며 실제 축척은 별도 확인."
+    }
+  },
+  {
+    "test": "draw",
+    "time": "2026-12-18T07:43:31.663+09:00",
+    "method": "zwcad_layers",
+    "args": {},
+    "result": {
+      "ok": true,
+      "drawing": "HJ_ZWCAD_MCP_TEST.dwg",
+      "total": 7,
+      "offset": 0,
+      "scanned": 7,
+      "next_offset": null,
+      "partial_page": false,
+      "layers": [
+        {
+          "name": "0",
+          "on": true,
+          "locked": false,
+          "frozen": false,
+          "color": 7,
+          "linetype": "Continuous",
+          "lineweight": -3,
+          "plottable": true
+        },
+        {
+          "name": "HJ_BOUNDARY",
+          "on": true,
+          "locked": false,
+          "frozen": false,
+          "color": 1,
+          "linetype": "Continuous",
+          "lineweight": -3,
+          "plottable": true
+        },
+        {
+          "name": "HJ_CENTER",
+          "on": true,
+          "locked": false,
+          "frozen": false,
+          "color": 2,
+          "linetype": "Continuous",
+          "lineweight": -3,
+          "plottable": true
+        },
+        {
+          "name": "HJ_STRUCTURE",
+          "on": true,
+          "locked": false,
+          "frozen": false,
+          "color": 3,
+          "linetype": "Continuous",
+          "lineweight": -3,
+          "plottable": true
+        },
+        {
+          "name": "HJ_TEXT",
+          "on": true,
+          "locked": false,
+          "frozen": false,
+          "color": 7,
+          "linetype": "Continuous",
+          "lineweight": -3,
+          "plottable": true
+        },
+        {
+          "name": "HJ_DIM",
+          "on": true,
+          "locked": false,
+          "frozen": false,
+          "color": 4,
+          "linetype": "Continuous",
+          "lineweight": -3,
+          "plottable": true
+        },
+        {
+          "name": "Defpoints",
+          "on": true,
+          "locked": false,
+          "frozen": false,
+          "color": 7,
+          "linetype": "Continuous",
+          "lineweight": -3,
+          "plottable": false
+        }
+      ]
+    }
+  },
+  {
+    "test": "draw",
+    "time": "2026-12-18T07:43:32.980+09:00",
+    "method": "zwcad_entities",
+    "args": {
+      "details": true
+    },
+    "result": {
+      "ok": true,
+      "drawing": "HJ_ZWCAD_MCP_TEST.dwg",
+      "total": 9,
+      "offset": 0,
+      "scanned": 9,
+      "next_offset": null,
+      "partial_page": false,
+      "scope": "model",
+      "layer_filter": null,
+      "matched": 9,
+      "failed": 0,
+      "failed_indices": [],
+      "insunits": 4,
+      "unit": "mm",
+      "basis": "도면 원단위와 그 제곱. INSUNITS는 삽입 단위 설정이며 실제 축척은 별도 확인.",
+      "types": {
+        "polyline": 1,
+        "line": 4,
+        "circle": 1,
+        "text": 1,
+        "aligneddimension": 2
+      },
+      "complete": true,
+      "entities": [
+        {
+          "handle": "64",
+          "type": "AcDbPolyline",
+          "layer": "HJ_BOUNDARY",
+          "length": 3000.0,
+          "area": 500000.0,
+          "closed": true,
+          "coordinates": [
+            0.0,
+            0.0,
+            1000.0,
+            0.0,
+            1000.0,
+            500.0,
+            0.0,
+            500.0
+          ],
+          "coordinates_truncated": false,
+          "coordinate_note": "CAD API 원좌표. 2D 폴리선의 OCS 및 고도를 확인하세요.",
+          "elevation": 0.0,
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "color": 256,
+          "Linetype": "ByLayer",
+          "Lineweight": -1
+        },
+        {
+          "handle": "65",
+          "type": "AcDbLine",
+          "layer": "HJ_CENTER",
+          "length": 1050.0,
+          "StartPoint": [
+            -25.0,
+            250.0,
+            0.0
+          ],
+          "EndPoint": [
+            1025.0,
+            250.0,
+            0.0
+          ],
+          "color": 2,
+          "Linetype": "ByLayer",
+          "Lineweight": -1
+        },
+        {
+          "handle": "66",
+          "type": "AcDbLine",
+          "layer": "HJ_CENTER",
+          "length": 550.0,
+          "StartPoint": [
+            500.0,
+            -25.0,
+            0.0
+          ],
+          "EndPoint": [
+            500.0,
+            525.0,
+            0.0
+          ],
+          "color": 256,
+          "Linetype": "ByLayer",
+          "Lineweight": -1
+        },
+        {
+          "handle": "67",
+          "type": "AcDbCircle",
+          "layer": "HJ_STRUCTURE",
+          "length": 628.3185307179587,
+          "area": 31415.926535897932,
+          "Center": [
+            500.0,
+            250.0,
+            0.0
+          ],
+          "Radius": 100.0,
+          "color": 256,
+          "Linetype": "ByLayer",
+          "Lineweight": -1
+        },
+        {
+          "handle": "68",
+          "type": "AcDbLine",
+          "layer": "HJ_STRUCTURE",
+          "length": 100.0,
+          "StartPoint": [
+            75.0,
+            70.0,
+            0.0
+          ],
+          "EndPoint": [
+            175.0,
+            70.0,
+            0.0
+          ],
+          "color": 256,
+          "Linetype": "ByLayer",
+          "Lineweight": -1
+        },
+        {
+          "handle": "69",
+          "type": "AcDbLine",
+          "layer": "HJ_STRUCTURE",
+          "length": 100.0,
+          "StartPoint": [
+            825.0,
+            70.0,
+            0.0
+          ],
+          "EndPoint": [
+            925.0,
+            70.0,
+            0.0
+          ],
+          "color": 256,
+          "Linetype": "ByLayer",
+          "Lineweight": -1
+        },
+        {
+          "handle": "6A",
+          "type": "AcDbText",
+          "layer": "HJ_TEXT",
+          "TextString": "HJ중공업 토목영업팀 MCP 테스트",
+          "InsertionPoint": [
+            5.0,
+            550.0,
+            0.0
+          ],
+          "color": 256,
+          "Linetype": "ByLayer",
+          "Lineweight": -1,
+          "Height": 34.0,
+          "StyleName": "HJ_Malgun",
+          "Rotation": 0.0
+        },
+        {
+          "handle": "6C",
+          "type": "AcDbAlignedDimension",
+          "layer": "HJ_DIM",
+          "color": 256,
+          "Linetype": "ByLayer",
+          "Lineweight": -1,
+          "Measurement": 1000.0,
+          "TextOverride": "",
+          "TextPosition": [
+            500.0,
+            -63.5,
+            0.0
+          ],
+          "ExtLine1Point": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ExtLine2Point": [
+            1000.0,
+            0.0,
+            0.0
+          ],
+          "StyleName": "ISO-25",
+          "LinearScaleFactor": 1.0
+        },
+        {
+          "handle": "CB",
+          "type": "AcDbAlignedDimension",
+          "layer": "HJ_DIM",
+          "color": 256,
+          "Linetype": "ByLayer",
+          "Lineweight": -1,
+          "Measurement": 500.0,
+          "TextOverride": "",
+          "TextPosition": [
+            -96.5,
+            250.0,
+            0.0
+          ],
+          "ExtLine1Point": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ExtLine2Point": [
+            0.0,
+            500.0,
+            0.0
+          ],
+          "StyleName": "ISO-25",
+          "LinearScaleFactor": 1.0
+        }
+      ]
+    }
+  },
+  {
+    "test": "draw",
+    "time": "2026-12-18T07:43:33.403+09:00",
+    "method": "zwcad_measure",
+    "args": {},
+    "result": {
+      "ok": true,
+      "drawing": "HJ_ZWCAD_MCP_TEST.dwg",
+      "total": 9,
+      "offset": 0,
+      "scanned": 9,
+      "next_offset": null,
+      "partial_page": false,
+      "scope": "model",
+      "layer_filter": null,
+      "matched": 9,
+      "failed": 0,
+      "failed_indices": [],
+      "insunits": 4,
+      "unit": "mm",
+      "basis": "도면 원단위와 그 제곱. INSUNITS는 삽입 단위 설정이며 실제 축척은 별도 확인.",
+      "types": {
+        "polyline": 1,
+        "line": 4,
+        "circle": 1,
+        "text": 1,
+        "aligneddimension": 2
+      },
+      "complete": true,
+      "by_layer": {
+        "HJ_BOUNDARY": {
+          "count": 1,
+          "length_count": 1,
+          "area_count": 1,
+          "length": 3000.0,
+          "area": 500000.0,
+          "unmeasured": 0
+        },
+        "HJ_CENTER": {
+          "count": 2,
+          "length_count": 2,
+          "area_count": 0,
+          "length": 1600.0,
+          "area": 0.0,
+          "unmeasured": 0
+        },
+        "HJ_STRUCTURE": {
+          "count": 3,
+          "length_count": 3,
+          "area_count": 1,
+          "length": 828.3185307179587,
+          "area": 31415.926535897932,
+          "unmeasured": 0
+        },
+        "HJ_TEXT": {
+          "count": 1,
+          "length_count": 0,
+          "area_count": 0,
+          "length": 0.0,
+          "area": 0.0,
+          "unmeasured": 1
+        },
+        "HJ_DIM": {
+          "count": 2,
+          "length_count": 0,
+          "area_count": 0,
+          "length": 0.0,
+          "area": 0.0,
+          "unmeasured": 2
+        }
+      },
+      "totals": {
+        "length": 5428.318530717958,
+        "area": 531415.9265358979
+      },
+      "scope_note": "이 페이지의 단순 합계. 선·호·원·폴리선 길이, 원과 닫힌 2D 폴리선 면적. 중복·겹침·공제 미반영. 블록·외부참조 내부 제외."
+    }
+  },
+  {
+    "test": "reopen",
+    "time": "2026-12-18T07:44:14.904+09:00",
+    "method": "mcpServerStatus/list",
+    "args": {},
+    "result": {
+      "tools": [
+        "zwcad_summary",
+        "zwcad_plan",
+        "zwcad_work",
+        "zwcad_layers",
+        "zwcad_save",
+        "zwcad_entities",
+        "zwcad_apply",
+        "zwcad_measure"
+      ]
+    }
+  },
+  {
+    "test": "reopen",
+    "time": "2026-12-18T07:44:15.215+09:00",
+    "method": "zwcad_summary",
+    "args": {},
+    "result": {
+      "ok": true,
+      "drawing": "HJ_ZWCAD_MCP_TEST.dwg",
+      "version": "2026",
+      "layers": 7,
+      "model_entities": 9,
+      "editable_work": false,
+      "insunits": 4,
+      "unit": "mm",
+      "basis": "도면 원단위와 그 제곱. INSUNITS는 삽입 단위 설정이며 실제 축척은 별도 확인."
+    }
+  },
+  {
+    "test": "reopen",
+    "time": "2026-12-18T07:44:16.475+09:00",
+    "method": "zwcad_entities",
+    "args": {
+      "details": true
+    },
+    "result": {
+      "ok": true,
+      "drawing": "HJ_ZWCAD_MCP_TEST.dwg",
+      "total": 9,
+      "offset": 0,
+      "scanned": 9,
+      "next_offset": null,
+      "partial_page": false,
+      "scope": "model",
+      "layer_filter": null,
+      "matched": 9,
+      "failed": 0,
+      "failed_indices": [],
+      "insunits": 4,
+      "unit": "mm",
+      "basis": "도면 원단위와 그 제곱. INSUNITS는 삽입 단위 설정이며 실제 축척은 별도 확인.",
+      "types": {
+        "polyline": 1,
+        "line": 4,
+        "circle": 1,
+        "text": 1,
+        "aligneddimension": 2
+      },
+      "complete": true,
+      "entities": [
+        {
+          "handle": "64",
+          "type": "AcDbPolyline",
+          "layer": "HJ_BOUNDARY",
+          "length": 3000.0,
+          "area": 500000.0,
+          "closed": true,
+          "coordinates": [
+            0.0,
+            0.0,
+            1000.0,
+            0.0,
+            1000.0,
+            500.0,
+            0.0,
+            500.0
+          ],
+          "coordinates_truncated": false,
+          "coordinate_note": "CAD API 원좌표. 2D 폴리선의 OCS 및 고도를 확인하세요.",
+          "elevation": 0.0,
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "color": 256,
+          "Linetype": "ByLayer",
+          "Lineweight": -1
+        },
+        {
+          "handle": "65",
+          "type": "AcDbLine",
+          "layer": "HJ_CENTER",
+          "length": 1050.0,
+          "StartPoint": [
+            -25.0,
+            250.0,
+            0.0
+          ],
+          "EndPoint": [
+            1025.0,
+            250.0,
+            0.0
+          ],
+          "color": 2,
+          "Linetype": "ByLayer",
+          "Lineweight": -1
+        },
+        {
+          "handle": "66",
+          "type": "AcDbLine",
+          "layer": "HJ_CENTER",
+          "length": 550.0,
+          "StartPoint": [
+            500.0,
+            -25.0,
+            0.0
+          ],
+          "EndPoint": [
+            500.0,
+            525.0,
+            0.0
+          ],
+          "color": 256,
+          "Linetype": "ByLayer",
+          "Lineweight": -1
+        },
+        {
+          "handle": "67",
+          "type": "AcDbCircle",
+          "layer": "HJ_STRUCTURE",
+          "length": 628.3185307179587,
+          "area": 31415.926535897932,
+          "Center": [
+            500.0,
+            250.0,
+            0.0
+          ],
+          "Radius": 100.0,
+          "color": 256,
+          "Linetype": "ByLayer",
+          "Lineweight": -1
+        },
+        {
+          "handle": "68",
+          "type": "AcDbLine",
+          "layer": "HJ_STRUCTURE",
+          "length": 100.0,
+          "StartPoint": [
+            75.0,
+            70.0,
+            0.0
+          ],
+          "EndPoint": [
+            175.0,
+            70.0,
+            0.0
+          ],
+          "color": 256,
+          "Linetype": "ByLayer",
+          "Lineweight": -1
+        },
+        {
+          "handle": "69",
+          "type": "AcDbLine",
+          "layer": "HJ_STRUCTURE",
+          "length": 100.0,
+          "StartPoint": [
+            825.0,
+            70.0,
+            0.0
+          ],
+          "EndPoint": [
+            925.0,
+            70.0,
+            0.0
+          ],
+          "color": 256,
+          "Linetype": "ByLayer",
+          "Lineweight": -1
+        },
+        {
+          "handle": "6A",
+          "type": "AcDbText",
+          "layer": "HJ_TEXT",
+          "TextString": "HJ중공업 토목영업팀 MCP 테스트",
+          "InsertionPoint": [
+            5.0,
+            550.0,
+            0.0
+          ],
+          "color": 256,
+          "Linetype": "ByLayer",
+          "Lineweight": -1,
+          "Height": 34.0,
+          "StyleName": "HJ_Malgun",
+          "Rotation": 0.0
+        },
+        {
+          "handle": "6C",
+          "type": "AcDbAlignedDimension",
+          "layer": "HJ_DIM",
+          "color": 256,
+          "Linetype": "ByLayer",
+          "Lineweight": -1,
+          "Measurement": 1000.0,
+          "TextOverride": "",
+          "TextPosition": [
+            500.0,
+            -63.5,
+            0.0
+          ],
+          "ExtLine1Point": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ExtLine2Point": [
+            1000.0,
+            0.0,
+            0.0
+          ],
+          "StyleName": "ISO-25",
+          "LinearScaleFactor": 1.0
+        },
+        {
+          "handle": "CB",
+          "type": "AcDbAlignedDimension",
+          "layer": "HJ_DIM",
+          "color": 256,
+          "Linetype": "ByLayer",
+          "Lineweight": -1,
+          "Measurement": 500.0,
+          "TextOverride": "",
+          "TextPosition": [
+            -96.5,
+            250.0,
+            0.0
+          ],
+          "ExtLine1Point": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ExtLine2Point": [
+            0.0,
+            500.0,
+            0.0
+          ],
+          "StyleName": "ISO-25",
+          "LinearScaleFactor": 1.0
+        }
+      ]
+    }
+  },
+  {
+    "test": "reopen",
+    "time": "2026-12-18T07:44:16.572+09:00",
+    "method": "zwcad_save",
+    "args": {
+      "confirmed": true
+    },
+    "result": {
+      "ok": false,
+      "code": "ORIGINAL_PROTECTED",
+      "message": "기존 도면은 변경·저장할 수 없습니다. 먼저 work로 새 도면 또는 작업 복사본을 만드세요."
+    }
+  },
+  {
+    "test": "stage3",
+    "time": "2026-12-18T07:49:13.042+09:00",
+    "method": "mcpServerStatus/list",
+    "args": {},
+    "result": {
+      "tools": [
+        "zwcad_compare",
+        "zwcad_work",
+        "zwcad_layers",
+        "zwcad_summary",
+        "zwcad_stations",
+        "zwcad_export",
+        "zwcad_results",
+        "zwcad_entities",
+        "zwcad_plan",
+        "zwcad_measure",
+        "zwcad_survey",
+        "zwcad_apply",
+        "zwcad_context",
+        "zwcad_forget",
+        "zwcad_save"
+      ]
+    }
+  },
+  {
+    "test": "stage3",
+    "time": "2026-12-18T07:49:13.767+09:00",
+    "method": "zwcad_summary",
+    "args": {},
+    "result": {
+      "ok": true,
+      "drawing": "HJ_ZWCAD_MCP_TEST.dwg",
+      "version": "2026",
+      "layers": 7,
+      "model_entities": 9,
+      "editable_work": false,
+      "insunits": 4,
+      "unit": "mm",
+      "basis": "도면 원단위와 그 제곱. INSUNITS는 삽입 단위 설정이며 실제 축척은 별도 확인."
+    }
+  },
+  {
+    "test": "stage3",
+    "time": "2026-12-18T07:49:14.135+09:00",
+    "method": "zwcad_context",
+    "args": {},
+    "result": {
+      "ok": true,
+      "drawing": "HJ_ZWCAD_MCP_TEST.dwg",
+      "insunits": 4,
+      "unit": "mm",
+      "basis": "도면 원단위와 그 제곱. INSUNITS는 삽입 단위 설정이며 실제 축척은 별도 확인.",
+      "total": 5,
+      "offset": 0,
+      "scanned": 5,
+      "next_offset": null,
+      "partial_page": false,
+      "variables": {
+        "WORLDUCS": 1,
+        "UCSNAME": "",
+        "UCSORG": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "UCSXDIR": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "UCSYDIR": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "CANNOSCALE": "1:1",
+        "DIMSCALE": 1.0,
+        "MEASUREMENT": 1,
+        "DWGCODEPAGE": "ansi_949",
+        "DBMOD": 0
+      },
+      "blocks": [
+        {
+          "name": "*Model_Space",
+          "xref": false,
+          "layout": true,
+          "units": 0
+        },
+        {
+          "name": "*Paper_Space",
+          "xref": false,
+          "layout": true,
+          "units": 0
+        },
+        {
+          "name": "*Paper_Space0",
+          "xref": false,
+          "layout": true,
+          "units": 0
+        },
+        {
+          "name": "*D1",
+          "xref": false,
+          "layout": false,
+          "units": 0
+        },
+        {
+          "name": "*D2",
+          "xref": false,
+          "layout": false,
+          "units": 0
+        }
+      ],
+      "note": "UCS는 지리좌표계 식별자가 아닙니다. EPSG 및 실제 축척 미확인. 외부참조는 정의만 조회."
+    }
+  },
+  {
+    "test": "stage3",
+    "time": "2026-12-18T07:49:14.679+09:00",
+    "method": "zwcad_survey",
+    "args": {
+      "box": [
+        [
+          350,
+          100
+        ],
+        [
+          650,
+          400
+        ]
+      ]
+    },
+    "result": {
+      "ok": true,
+      "drawing": "HJ_ZWCAD_MCP_TEST.dwg",
+      "complete": true,
+      "scanned": 9,
+      "summary": {
+        "count": 1,
+        "types": {
+          "circle": 1
+        },
+        "issue_counts": {},
+        "layers": 1,
+        "unmapped": 1,
+        "basis": "도면 원단위 단순합. 중복·겹침·공제 미반영. 블록 및 외부참조 내부, 배치 제외. 실제 축척과 분류는 별도 확인.",
+        "duplicate_test": "동일 좌표의 선(역방향 포함), 원, 호, 같은 순서의 경량 폴리선만 비교. 중복 후보 자동 차감 없음.",
+        "scale_verified": false,
+        "insunits": 4,
+        "unit": "mm",
+        "scope": "model",
+        "drawing": "HJ_ZWCAD_MCP_TEST.dwg",
+        "time": "2026-12-18T07:49:14+09:00"
+      }
+    }
+  },
+  {
+    "test": "stage3",
+    "time": "2026-12-18T07:49:15.077+09:00",
+    "method": "zwcad_stations",
+    "args": {
+      "handle": "64",
+      "origin": 100
+    },
+    "result": {
+      "ok": false,
+      "code": "TypeError",
+      "message": "ZWCAD 응답 또는 입력값을 확인하세요. 쓰기 작업 중이라면 재시도 전에 작업 도면을 확인하세요."
+    }
+  },
+  {
+    "test": "stage3",
+    "time": "2026-12-18T07:49:31.598+09:00",
+    "method": "mcpServerStatus/list",
+    "args": {},
+    "result": {
+      "tools": [
+        "zwcad_layers",
+        "zwcad_plan",
+        "zwcad_apply",
+        "zwcad_forget",
+        "zwcad_context",
+        "zwcad_save",
+        "zwcad_measure",
+        "zwcad_results",
+        "zwcad_export",
+        "zwcad_stations",
+        "zwcad_entities",
+        "zwcad_work",
+        "zwcad_survey",
+        "zwcad_compare",
+        "zwcad_summary"
+      ]
+    }
+  },
+  {
+    "test": "stage3",
+    "time": "2026-12-18T07:49:31.887+09:00",
+    "method": "zwcad_summary",
+    "args": {},
+    "result": {
+      "ok": true,
+      "drawing": "HJ_ZWCAD_MCP_TEST.dwg",
+      "version": "2026",
+      "layers": 7,
+      "model_entities": 9,
+      "editable_work": false,
+      "insunits": 4,
+      "unit": "mm",
+      "basis": "도면 원단위와 그 제곱. INSUNITS는 삽입 단위 설정이며 실제 축척은 별도 확인."
+    }
+  },
+  {
+    "test": "stage3",
+    "time": "2026-12-18T07:49:32.300+09:00",
+    "method": "zwcad_context",
+    "args": {},
+    "result": {
+      "ok": true,
+      "drawing": "HJ_ZWCAD_MCP_TEST.dwg",
+      "insunits": 4,
+      "unit": "mm",
+      "basis": "도면 원단위와 그 제곱. INSUNITS는 삽입 단위 설정이며 실제 축척은 별도 확인.",
+      "total": 5,
+      "offset": 0,
+      "scanned": 5,
+      "next_offset": null,
+      "partial_page": false,
+      "variables": {
+        "WORLDUCS": 1,
+        "UCSNAME": "",
+        "UCSORG": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "UCSXDIR": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "UCSYDIR": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "CANNOSCALE": "1:1",
+        "DIMSCALE": 1.0,
+        "MEASUREMENT": 1,
+        "DWGCODEPAGE": "ansi_949",
+        "DBMOD": 0
+      },
+      "blocks": [
+        {
+          "name": "*Model_Space",
+          "xref": false,
+          "layout": true,
+          "units": 0
+        },
+        {
+          "name": "*Paper_Space",
+          "xref": false,
+          "layout": true,
+          "units": 0
+        },
+        {
+          "name": "*Paper_Space0",
+          "xref": false,
+          "layout": true,
+          "units": 0
+        },
+        {
+          "name": "*D1",
+          "xref": false,
+          "layout": false,
+          "units": 0
+        },
+        {
+          "name": "*D2",
+          "xref": false,
+          "layout": false,
+          "units": 0
+        }
+      ],
+      "note": "UCS는 지리좌표계 식별자가 아닙니다. EPSG 및 실제 축척 미확인. 외부참조는 정의만 조회."
+    }
+  },
+  {
+    "test": "stage3",
+    "time": "2026-12-18T07:49:32.852+09:00",
+    "method": "zwcad_survey",
+    "args": {
+      "box": [
+        [
+          350,
+          100
+        ],
+        [
+          650,
+          400
+        ]
+      ]
+    },
+    "result": {
+      "ok": true,
+      "drawing": "HJ_ZWCAD_MCP_TEST.dwg",
+      "complete": true,
+      "scanned": 9,
+      "summary": {
+        "count": 1,
+        "types": {
+          "circle": 1
+        },
+        "issue_counts": {},
+        "layers": 1,
+        "unmapped": 1,
+        "basis": "도면 원단위 단순합. 중복·겹침·공제 미반영. 블록 및 외부참조 내부, 배치 제외. 실제 축척과 분류는 별도 확인.",
+        "duplicate_test": "동일 좌표의 선(역방향 포함), 원, 호, 같은 순서의 경량 폴리선만 비교. 중복 후보 자동 차감 없음.",
+        "scale_verified": false,
+        "insunits": 4,
+        "unit": "mm",
+        "scope": "model",
+        "drawing": "HJ_ZWCAD_MCP_TEST.dwg",
+        "time": "2026-12-18T07:49:32+09:00"
+      }
+    }
+  },
+  {
+    "test": "stage3",
+    "time": "2026-12-18T07:49:33.252+09:00",
+    "method": "zwcad_stations",
+    "args": {
+      "handle": "64",
+      "origin": 100
+    },
+    "result": {
+      "ok": true,
+      "drawing": "HJ_ZWCAD_MCP_TEST.dwg",
+      "total": 4,
+      "rows": [
+        {
+          "index": 1,
+          "start": [
+            0.0,
+            0.0
+          ],
+          "end": [
+            1000.0,
+            0.0
+          ],
+          "shape": "line",
+          "angle_rad": 0.0,
+          "center": null,
+          "length": 1000.0,
+          "from_station": 100.0,
+          "to_station": 1100.0
+        },
+        {
+          "index": 2,
+          "start": [
+            1000.0,
+            0.0
+          ],
+          "end": [
+            1000.0,
+            500.0
+          ],
+          "shape": "line",
+          "angle_rad": 0.0,
+          "center": null,
+          "length": 500.0,
+          "from_station": 1100.0,
+          "to_station": 1600.0
+        },
+        {
+          "index": 3,
+          "start": [
+            1000.0,
+            500.0
+          ],
+          "end": [
+            0.0,
+            500.0
+          ],
+          "shape": "line",
+          "angle_rad": 0.0,
+          "center": null,
+          "length": 1000.0,
+          "from_station": 1600.0,
+          "to_station": 2600.0
+        },
+        {
+          "index": 4,
+          "start": [
+            0.0,
+            500.0
+          ],
+          "end": [
+            0.0,
+            0.0
+          ],
+          "shape": "line",
+          "angle_rad": 0.0,
+          "center": null,
+          "length": 500.0,
+          "from_station": 2600.0,
+          "to_station": 3100.0
+        }
+      ],
+      "next_offset": null,
+      "length": 3000.0,
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "elevation": 0.0,
+      "note": "입력 기준 측점에서 객체 작성 방향으로 누적. 도면의 공식 측점 및 좌표계와 대조 필요.",
+      "coordinates_basis": "OCS XY",
+      "insunits": 4,
+      "unit": "mm",
+      "basis": "도면 원단위와 그 제곱. INSUNITS는 삽입 단위 설정이며 실제 축척은 별도 확인."
+    }
+  },
+  {
+    "test": "stage3",
+    "time": "2026-12-18T07:49:35.036+09:00",
+    "method": "zwcad_survey",
+    "args": {
+      "mapping": [
+        {
+          "layer": "HJ_BOUNDARY",
+          "structure": "시험 경계"
+        }
+      ]
+    },
+    "result": {
+      "ok": true,
+      "drawing": "HJ_ZWCAD_MCP_TEST.dwg",
+      "complete": true,
+      "scanned": 9,
+      "summary": {
+        "count": 9,
+        "types": {
+          "polyline": 1,
+          "line": 4,
+          "circle": 1,
+          "text": 1,
+          "aligneddimension": 2
+        },
+        "issue_counts": {},
+        "layers": 5,
+        "unmapped": 8,
+        "basis": "도면 원단위 단순합. 중복·겹침·공제 미반영. 블록 및 외부참조 내부, 배치 제외. 실제 축척과 분류는 별도 확인.",
+        "duplicate_test": "동일 좌표의 선(역방향 포함), 원, 호, 같은 순서의 경량 폴리선만 비교. 중복 후보 자동 차감 없음.",
+        "scale_verified": false,
+        "insunits": 4,
+        "unit": "mm",
+        "scope": "model",
+        "drawing": "HJ_ZWCAD_MCP_TEST.dwg",
+        "time": "2026-12-18T07:49:33+09:00"
+      }
+    }
+  },
+  {
+    "test": "stage3",
+    "time": "2026-12-18T07:49:35.140+09:00",
+    "method": "zwcad_results",
+    "args": {
+      "section": "layers"
+    },
+    "result": {
+      "ok": true,
+      "drawing": "HJ_ZWCAD_MCP_TEST.dwg",
+      "section": "layers",
+      "as_of": "2026-12-18T07:49:33+09:00",
+      "total": 5,
+      "rows": [
+        {
+          "layer": "HJ_BOUNDARY",
+          "count": 1,
+          "types": {
+            "polyline": 1
+          },
+          "unmeasured": 0,
+          "measurement_errors": 0,
+          "length": 3000.0,
+          "length_count": 1,
+          "area": 500000.0,
+          "area_count": 1
+        },
+        {
+          "layer": "HJ_CENTER",
+          "count": 2,
+          "types": {
+            "line": 2
+          },
+          "unmeasured": 0,
+          "measurement_errors": 0,
+          "length": 1600.0,
+          "length_count": 2,
+          "area": null,
+          "area_count": 0
+        },
+        {
+          "layer": "HJ_DIM",
+          "count": 2,
+          "types": {
+            "aligneddimension": 2
+          },
+          "unmeasured": 2,
+          "measurement_errors": 0,
+          "length": null,
+          "length_count": 0,
+          "area": null,
+          "area_count": 0
+        },
+        {
+          "layer": "HJ_STRUCTURE",
+          "count": 3,
+          "types": {
+            "circle": 1,
+            "line": 2
+          },
+          "unmeasured": 0,
+          "measurement_errors": 0,
+          "length": 828.3185307179587,
+          "length_count": 3,
+          "area": 31415.926535897932,
+          "area_count": 1
+        },
+        {
+          "layer": "HJ_TEXT",
+          "count": 1,
+          "types": {
+            "text": 1
+          },
+          "unmeasured": 1,
+          "measurement_errors": 0,
+          "length": null,
+          "length_count": 0,
+          "area": null,
+          "area_count": 0
+        }
+      ],
+      "next_offset": null
+    }
+  },
+  {
+    "test": "stage3",
+    "time": "2026-12-18T07:49:35.244+09:00",
+    "method": "zwcad_results",
+    "args": {
+      "section": "structures"
+    },
+    "result": {
+      "ok": true,
+      "drawing": "HJ_ZWCAD_MCP_TEST.dwg",
+      "section": "structures",
+      "as_of": "2026-12-18T07:49:33+09:00",
+      "total": 1,
+      "rows": [
+        {
+          "structure": "시험 경계",
+          "count": 1,
+          "types": {
+            "polyline": 1
+          },
+          "unmeasured": 0,
+          "measurement_errors": 0,
+          "length": 3000.0,
+          "length_count": 1,
+          "area": 500000.0,
+          "area_count": 1
+        }
+      ],
+      "next_offset": null
+    }
+  },
+  {
+    "test": "stage3",
+    "time": "2026-12-18T07:49:35.347+09:00",
+    "method": "zwcad_results",
+    "args": {
+      "section": "texts"
+    },
+    "result": {
+      "ok": true,
+      "drawing": "HJ_ZWCAD_MCP_TEST.dwg",
+      "section": "texts",
+      "as_of": "2026-12-18T07:49:33+09:00",
+      "total": 1,
+      "rows": [
+        {
+          "handle": "6A",
+          "type": "AcDbText",
+          "layer": "HJ_TEXT",
+          "TextString": "HJ중공업 토목영업팀 MCP 테스트",
+          "InsertionPoint": [
+            5.0,
+            550.0,
+            0.0
+          ],
+          "color": 256,
+          "Linetype": "ByLayer",
+          "Lineweight": -1,
+          "Height": 34.0,
+          "StyleName": "HJ_Malgun",
+          "Rotation": 0.0,
+          "kind": "text",
+          "visible": true,
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      ],
+      "next_offset": null
+    }
+  },
+  {
+    "test": "stage3",
+    "time": "2026-12-18T07:49:35.467+09:00",
+    "method": "zwcad_results",
+    "args": {
+      "section": "dimensions"
+    },
+    "result": {
+      "ok": true,
+      "drawing": "HJ_ZWCAD_MCP_TEST.dwg",
+      "section": "dimensions",
+      "as_of": "2026-12-18T07:49:33+09:00",
+      "total": 2,
+      "rows": [
+        {
+          "handle": "6C",
+          "type": "AcDbAlignedDimension",
+          "layer": "HJ_DIM",
+          "color": 256,
+          "Linetype": "ByLayer",
+          "Lineweight": -1,
+          "Measurement": 1000.0,
+          "TextOverride": "",
+          "TextPosition": [
+            500.0,
+            -63.5,
+            0.0
+          ],
+          "ExtLine1Point": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ExtLine2Point": [
+            1000.0,
+            0.0,
+            0.0
+          ],
+          "StyleName": "ISO-25",
+          "LinearScaleFactor": 1.0,
+          "kind": "aligneddimension",
+          "visible": true
+        },
+        {
+          "handle": "CB",
+          "type": "AcDbAlignedDimension",
+          "layer": "HJ_DIM",
+          "color": 256,
+          "Linetype": "ByLayer",
+          "Lineweight": -1,
+          "Measurement": 500.0,
+          "TextOverride": "",
+          "TextPosition": [
+            -96.5,
+            250.0,
+            0.0
+          ],
+          "ExtLine1Point": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ExtLine2Point": [
+            0.0,
+            500.0,
+            0.0
+          ],
+          "StyleName": "ISO-25",
+          "LinearScaleFactor": 1.0,
+          "kind": "aligneddimension",
+          "visible": true
+        }
+      ],
+      "next_offset": null
+    }
+  },
+  {
+    "test": "stage3",
+    "time": "2026-12-18T07:49:35.579+09:00",
+    "method": "zwcad_results",
+    "args": {
+      "section": "problems"
+    },
+    "result": {
+      "ok": true,
+      "drawing": "HJ_ZWCAD_MCP_TEST.dwg",
+      "section": "problems",
+      "as_of": "2026-12-18T07:49:33+09:00",
+      "total": 0,
+      "rows": [],
+      "next_offset": null
+    }
+  },
+  {
+    "test": "stage3",
+    "time": "2026-12-18T07:49:35.698+09:00",
+    "method": "zwcad_results",
+    "args": {
+      "section": "blocks"
+    },
+    "result": {
+      "ok": true,
+      "drawing": "HJ_ZWCAD_MCP_TEST.dwg",
+      "section": "blocks",
+      "as_of": "2026-12-18T07:49:33+09:00",
+      "total": 0,
+      "rows": [],
+      "next_offset": null
+    }
+  },
+  {
+    "test": "stage3",
+    "time": "2026-12-18T07:49:35.804+09:00",
+    "method": "zwcad_results",
+    "args": {
+      "section": "objects"
+    },
+    "result": {
+      "ok": true,
+      "drawing": "HJ_ZWCAD_MCP_TEST.dwg",
+      "section": "objects",
+      "as_of": "2026-12-18T07:49:33+09:00",
+      "total": 9,
+      "rows": [
+        {
+          "handle": "64",
+          "type": "AcDbPolyline",
+          "layer": "HJ_BOUNDARY",
+          "length": 3000.0,
+          "area": 500000.0,
+          "closed": true,
+          "coordinates": [
+            0.0,
+            0.0,
+            1000.0,
+            0.0,
+            1000.0,
+            500.0,
+            0.0,
+            500.0
+          ],
+          "coordinates_truncated": false,
+          "coordinate_note": "CAD API 원좌표. 2D 폴리선의 OCS 및 고도를 확인하세요.",
+          "elevation": 0.0,
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "color": 256,
+          "Linetype": "ByLayer",
+          "Lineweight": -1,
+          "kind": "polyline",
+          "visible": true,
+          "bulges": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "structure": "시험 경계"
+        },
+        {
+          "handle": "65",
+          "type": "AcDbLine",
+          "layer": "HJ_CENTER",
+          "length": 1050.0,
+          "StartPoint": [
+            -25.0,
+            250.0,
+            0.0
+          ],
+          "EndPoint": [
+            1025.0,
+            250.0,
+            0.0
+          ],
+          "color": 2,
+          "Linetype": "ByLayer",
+          "Lineweight": -1,
+          "kind": "line",
+          "visible": true
+        },
+        {
+          "handle": "66",
+          "type": "AcDbLine",
+          "layer": "HJ_CENTER",
+          "length": 550.0,
+          "StartPoint": [
+            500.0,
+            -25.0,
+            0.0
+          ],
+          "EndPoint": [
+            500.0,
+            525.0,
+            0.0
+          ],
+          "color": 256,
+          "Linetype": "ByLayer",
+          "Lineweight": -1,
+          "kind": "line",
+          "visible": true
+        },
+        {
+          "handle": "67",
+          "type": "AcDbCircle",
+          "layer": "HJ_STRUCTURE",
+          "length": 628.3185307179587,
+          "area": 31415.926535897932,
+          "Center": [
+            500.0,
+            250.0,
+            0.0
+          ],
+          "Radius": 100.0,
+          "color": 256,
+          "Linetype": "ByLayer",
+          "Lineweight": -1,
+          "kind": "circle",
+          "visible": true,
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "handle": "68",
+          "type": "AcDbLine",
+          "layer": "HJ_STRUCTURE",
+          "length": 100.0,
+          "StartPoint": [
+            75.0,
+            70.0,
+            0.0
+          ],
+          "EndPoint": [
+            175.0,
+            70.0,
+            0.0
+          ],
+          "color": 256,
+          "Linetype": "ByLayer",
+          "Lineweight": -1,
+          "kind": "line",
+          "visible": true
+        },
+        {
+          "handle": "69",
+          "type": "AcDbLine",
+          "layer": "HJ_STRUCTURE",
+          "length": 100.0,
+          "StartPoint": [
+            825.0,
+            70.0,
+            0.0
+          ],
+          "EndPoint": [
+            925.0,
+            70.0,
+            0.0
+          ],
+          "color": 256,
+          "Linetype": "ByLayer",
+          "Lineweight": -1,
+          "kind": "line",
+          "visible": true
+        },
+        {
+          "handle": "6A",
+          "type": "AcDbText",
+          "layer": "HJ_TEXT",
+          "TextString": "HJ중공업 토목영업팀 MCP 테스트",
+          "InsertionPoint": [
+            5.0,
+            550.0,
+            0.0
+          ],
+          "color": 256,
+          "Linetype": "ByLayer",
+          "Lineweight": -1,
+          "Height": 34.0,
+          "StyleName": "HJ_Malgun",
+          "Rotation": 0.0,
+          "kind": "text",
+          "visible": true,
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "handle": "6C",
+          "type": "AcDbAlignedDimension",
+          "layer": "HJ_DIM",
+          "color": 256,
+          "Linetype": "ByLayer",
+          "Lineweight": -1,
+          "Measurement": 1000.0,
+          "TextOverride": "",
+          "TextPosition": [
+            500.0,
+            -63.5,
+            0.0
+          ],
+          "ExtLine1Point": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ExtLine2Point": [
+            1000.0,
+            0.0,
+            0.0
+          ],
+          "StyleName": "ISO-25",
+          "LinearScaleFactor": 1.0,
+          "kind": "aligneddimension",
+          "visible": true
+        },
+        {
+          "handle": "CB",
+          "type": "AcDbAlignedDimension",
+          "layer": "HJ_DIM",
+          "color": 256,
+          "Linetype": "ByLayer",
+          "Lineweight": -1,
+          "Measurement": 500.0,
+          "TextOverride": "",
+          "TextPosition": [
+            -96.5,
+            250.0,
+            0.0
+          ],
+          "ExtLine1Point": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ExtLine2Point": [
+            0.0,
+            500.0,
+            0.0
+          ],
+          "StyleName": "ISO-25",
+          "LinearScaleFactor": 1.0,
+          "kind": "aligneddimension",
+          "visible": true
+        }
+      ],
+      "next_offset": null
+    }
+  },
+  {
+    "test": "stage3",
+    "time": "2026-12-18T07:49:38.262+09:00",
+    "method": "zwcad_export",
+    "args": {
+      "formats": [
+        "csv",
+        "xlsx",
+        "plan"
+      ],
+      "title": "토목영업팀 MCP 시험 도면",
+      "confirmed": true
+    },
+    "result": {
+      "ok": true,
+      "drawing": "HJ_ZWCAD_MCP_TEST.dwg",
+      "files": [
+        "HJ.xlsx",
+        "plan.pdf",
+        "plan.png",
+        "객체.csv",
+        "구조물.csv",
+        "레이어.csv"
+      ],
+      "snapshot_time": "2026-12-18T07:49:33+09:00",
+      "maps": [
+        {
+          "name": "plan",
+          "counts": {},
+          "note": "XY 개략도. 곡선·문자·치수·색 단순화. 블록·해치 등 제외. 정식 플롯 아님."
+        }
+      ],
+      "note": "도면 원단위 단순합. 중복·겹침·공제 미반영. 블록 및 외부참조 내부, 배치 제외. 실제 축척과 분류는 별도 확인."
+    }
+  },
+  {
+    "test": "stage3",
+    "time": "2026-12-18T07:49:39.149+09:00",
+    "method": "zwcad_work",
+    "args": {
+      "mode": "copy"
+    },
+    "result": {
+      "ok": true,
+      "drawing": "Copy_20261218_074938_c81b160ea37b.dwg",
+      "version": "2026",
+      "layers": 7,
+      "model_entities": 9,
+      "editable_work": true,
+      "insunits": 4,
+      "unit": "mm",
+      "basis": "도면 원단위와 그 제곱. INSUNITS는 삽입 단위 설정이며 실제 축척은 별도 확인."
+    }
+  },
+  {
+    "test": "stage3",
+    "time": "2026-12-18T07:49:39.628+09:00",
+    "method": "zwcad_plan",
+    "args": {
+      "action": {
+        "op": "set_color",
+        "handle": "65",
+        "color": 2
+      }
+    },
+    "result": {
+      "ok": true,
+      "drawing": "Copy_20261218_074938_c81b160ea37b.dwg",
+      "expires_in_seconds": 300,
+      "preview": {
+        "action": {
+          "op": "set_color",
+          "handle": "65",
+          "color": 2
+        },
+        "before": {
+          "handle": "65",
+          "type": "AcDbLine",
+          "layer": "HJ_CENTER",
+          "length": 1050.0,
+          "StartPoint": [
+            -25.0,
+            250.0,
+            0.0
+          ],
+          "EndPoint": [
+            1025.0,
+            250.0,
+            0.0
+          ],
+          "color": 2,
+          "Linetype": "ByLayer",
+          "Lineweight": -1
+        }
+      },
+      "insunits": 4,
+      "unit": "mm",
+      "basis": "도면 원단위와 그 제곱. INSUNITS는 삽입 단위 설정이며 실제 축척은 별도 확인."
+    }
+  },
+  {
+    "test": "stage3",
+    "time": "2026-12-18T07:49:41.227+09:00",
+    "method": "zwcad_apply",
+    "args": {
+      "confirmed": true
+    },
+    "result": {
+      "ok": false,
+      "code": "STALE",
+      "message": "도면 전환 또는 편집이 감지되어 변경 계획이 취소됐습니다."
+    }
+  },
+  {
+    "test": "stage3",
+    "time": "2026-12-18T07:49:41.543+09:00",
+    "method": "zwcad_plan",
+    "args": {
+      "action": {
+        "op": "arc",
+        "center": [
+          260,
+          250
+        ],
+        "radius": 75,
+        "start_deg": 0,
+        "end_deg": 180,
+        "layer": "HJ_STRUCTURE"
+      }
+    },
+    "result": {
+      "ok": true,
+      "drawing": "Copy_20261218_074938_c81b160ea37b.dwg",
+      "expires_in_seconds": 300,
+      "preview": {
+        "action": {
+          "op": "arc",
+          "center": [
+            260,
+            250
+          ],
+          "radius": 75,
+          "start_deg": 0,
+          "end_deg": 180,
+          "layer": "HJ_STRUCTURE"
+        },
+        "before": null,
+        "active_layer": "0"
+      },
+      "insunits": 4,
+      "unit": "mm",
+      "basis": "도면 원단위와 그 제곱. INSUNITS는 삽입 단위 설정이며 실제 축척은 별도 확인."
+    }
+  },
+  {
+    "test": "stage3",
+    "time": "2026-12-18T07:49:42.009+09:00",
+    "method": "zwcad_apply",
+    "args": {
+      "confirmed": true
+    },
+    "result": {
+      "ok": true,
+      "applied": {
+        "handle": "133",
+        "type": "AcDbArc",
+        "layer": "HJ_STRUCTURE",
+        "length": 235.61944901923448,
+        "Center": [
+          260.0,
+          250.0,
+          0.0
+        ],
+        "Radius": 75.0,
+        "StartPoint": [
+          335.0,
+          250.0,
+          0.0
+        ],
+        "EndPoint": [
+          185.0,
+          250.0,
+          0.0
+        ],
+        "color": 256,
+        "Linetype": "ByLayer",
+        "Lineweight": -1
+      },
+      "saved": false
+    }
+  },
+  {
+    "test": "stage3",
+    "time": "2026-12-18T07:49:42.498+09:00",
+    "method": "zwcad_stations",
+    "args": {
+      "handle": "133"
+    },
+    "result": {
+      "ok": true,
+      "drawing": "Copy_20261218_074938_c81b160ea37b.dwg",
+      "total": 1,
+      "rows": [
+        {
+          "index": 1,
+          "start": [
+            335.0,
+            250.0,
+            0.0
+          ],
+          "end": [
+            185.0,
+            250.0,
+            0.0
+          ],
+          "shape": "arc",
+          "angle_rad": 3.141592653589793,
+          "center": [
+            260.0,
+            250.0,
+            0.0
+          ],
+          "length": 235.61944901923448,
+          "from_station": 0.0,
+          "to_station": 235.61944901923448
+        }
+      ],
+      "next_offset": null,
+      "length": 235.61944901923448,
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "elevation": null,
+      "note": "입력 기준 측점에서 객체 작성 방향으로 누적. 도면의 공식 측점 및 좌표계와 대조 필요.",
+      "coordinates_basis": "WCS XYZ",
+      "insunits": 4,
+      "unit": "mm",
+      "basis": "도면 원단위와 그 제곱. INSUNITS는 삽입 단위 설정이며 실제 축척은 별도 확인."
+    }
+  },
+  {
+    "test": "stage3",
+    "time": "2026-12-18T07:49:42.804+09:00",
+    "method": "zwcad_plan",
+    "args": {
+      "action": {
+        "op": "mtext",
+        "point": [
+          690,
+          425
+        ],
+        "width": 220,
+        "height": 18,
+        "value": "구조물 시험",
+        "korean": true,
+        "layer": "HJ_TEXT"
+      }
+    },
+    "result": {
+      "ok": true,
+      "drawing": "Copy_20261218_074938_c81b160ea37b.dwg",
+      "expires_in_seconds": 300,
+      "preview": {
+        "action": {
+          "op": "mtext",
+          "point": [
+            690,
+            425
+          ],
+          "width": 220,
+          "height": 18,
+          "value": "구조물 시험",
+          "korean": true,
+          "layer": "HJ_TEXT"
+        },
+        "before": null,
+        "active_layer": "0"
+      },
+      "insunits": 4,
+      "unit": "mm",
+      "basis": "도면 원단위와 그 제곱. INSUNITS는 삽입 단위 설정이며 실제 축척은 별도 확인."
+    }
+  },
+  {
+    "test": "stage3",
+    "time": "2026-12-18T07:49:43.465+09:00",
+    "method": "zwcad_apply",
+    "args": {
+      "confirmed": true
+    },
+    "result": {
+      "ok": true,
+      "applied": {
+        "handle": "134",
+        "type": "AcDbMText",
+        "layer": "HJ_TEXT",
+        "TextString": "구조물 시험",
+        "InsertionPoint": [
+          690.0,
+          425.0,
+          0.0
+        ],
+        "color": 256,
+        "Linetype": "ByLayer",
+        "Lineweight": -1,
+        "Height": 18.0,
+        "StyleName": "HJ_Malgun",
+        "Rotation": 0.0
+      },
+      "saved": false
+    }
+  },
+  {
+    "test": "stage3",
+    "time": "2026-12-18T07:49:43.912+09:00",
+    "method": "zwcad_plan",
+    "args": {
+      "action": {
+        "op": "replace_text",
+        "handle": "134",
+        "value": "구조물 변경 시험"
+      }
+    },
+    "result": {
+      "ok": true,
+      "drawing": "Copy_20261218_074938_c81b160ea37b.dwg",
+      "expires_in_seconds": 300,
+      "preview": {
+        "action": {
+          "op": "replace_text",
+          "handle": "134",
+          "value": "구조물 변경 시험"
+        },
+        "before": {
+          "handle": "134",
+          "type": "AcDbMText",
+          "layer": "HJ_TEXT",
+          "TextString": "구조물 시험",
+          "InsertionPoint": [
+            690.0,
+            425.0,
+            0.0
+          ],
+          "color": 256,
+          "Linetype": "ByLayer",
+          "Lineweight": -1,
+          "Height": 18.0,
+          "StyleName": "HJ_Malgun",
+          "Rotation": 0.0
+        }
+      },
+      "insunits": 4,
+      "unit": "mm",
+      "basis": "도면 원단위와 그 제곱. INSUNITS는 삽입 단위 설정이며 실제 축척은 별도 확인."
+    }
+  },
+  {
+    "test": "stage3",
+    "time": "2026-12-18T07:49:44.751+09:00",
+    "method": "zwcad_apply",
+    "args": {
+      "confirmed": true
+    },
+    "result": {
+      "ok": true,
+      "applied": {
+        "handle": "134",
+        "type": "AcDbMText",
+        "layer": "HJ_TEXT",
+        "TextString": "구조물 변경 시험",
+        "InsertionPoint": [
+          690.0,
+          425.0,
+          0.0
+        ],
+        "color": 256,
+        "Linetype": "ByLayer",
+        "Lineweight": -1,
+        "Height": 18.0,
+        "StyleName": "HJ_Malgun",
+        "Rotation": 0.0
+      },
+      "saved": false
+    }
+  },
+  {
+    "test": "stage3",
+    "time": "2026-12-18T07:49:45.131+09:00",
+    "method": "zwcad_plan",
+    "args": {
+      "action": {
+        "op": "polyline",
+        "vertices": [
+          [
+            100,
+            120
+          ],
+          [
+            200,
+            120
+          ],
+          [
+            200,
+            180
+          ]
+        ],
+        "closed": false,
+        "layer": "HJ_STRUCTURE"
+      }
+    },
+    "result": {
+      "ok": true,
+      "drawing": "Copy_20261218_074938_c81b160ea37b.dwg",
+      "expires_in_seconds": 300,
+      "preview": {
+        "action": {
+          "op": "polyline",
+          "vertices": [
+            [
+              100,
+              120
+            ],
+            [
+              200,
+              120
+            ],
+            [
+              200,
+              180
+            ]
+          ],
+          "closed": false,
+          "layer": "HJ_STRUCTURE"
+        },
+        "before": null,
+        "active_layer": "0"
+      },
+      "insunits": 4,
+      "unit": "mm",
+      "basis": "도면 원단위와 그 제곱. INSUNITS는 삽입 단위 설정이며 실제 축척은 별도 확인."
+    }
+  },
+  {
+    "test": "stage3",
+    "time": "2026-12-18T07:49:45.711+09:00",
+    "method": "zwcad_apply",
+    "args": {
+      "confirmed": true
+    },
+    "result": {
+      "ok": true,
+      "applied": {
+        "handle": "135",
+        "type": "AcDbPolyline",
+        "layer": "HJ_STRUCTURE",
+        "length": 160.0,
+        "closed": false,
+        "coordinates": [
+          100.0,
+          120.0,
+          200.0,
+          120.0,
+          200.0,
+          180.0
+        ],
+        "coordinates_truncated": false,
+        "coordinate_note": "CAD API 원좌표. 2D 폴리선의 OCS 및 고도를 확인하세요.",
+        "elevation": 0.0,
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "color": 256,
+        "Linetype": "ByLayer",
+        "Lineweight": -1
+      },
+      "saved": false
+    }
+  },
+  {
+    "test": "stage3",
+    "time": "2026-12-18T07:49:46.040+09:00",
+    "method": "zwcad_plan",
+    "args": {
+      "action": {
+        "op": "line",
+        "start": [
+          175,
+          70
+        ],
+        "end": [
+          75,
+          70
+        ],
+        "layer": "HJ_STRUCTURE"
+      }
+    },
+    "result": {
+      "ok": true,
+      "drawing": "Copy_20261218_074938_c81b160ea37b.dwg",
+      "expires_in_seconds": 300,
+      "preview": {
+        "action": {
+          "op": "line",
+          "start": [
+            175,
+            70
+          ],
+          "end": [
+            75,
+            70
+          ],
+          "layer": "HJ_STRUCTURE"
+        },
+        "before": null,
+        "active_layer": "0"
+      },
+      "insunits": 4,
+      "unit": "mm",
+      "basis": "도면 원단위와 그 제곱. INSUNITS는 삽입 단위 설정이며 실제 축척은 별도 확인."
+    }
+  },
+  {
+    "test": "stage3",
+    "time": "2026-12-18T07:49:46.523+09:00",
+    "method": "zwcad_apply",
+    "args": {
+      "confirmed": true
+    },
+    "result": {
+      "ok": true,
+      "applied": {
+        "handle": "136",
+        "type": "AcDbLine",
+        "layer": "HJ_STRUCTURE",
+        "length": 100.0,
+        "StartPoint": [
+          175.0,
+          70.0,
+          0.0
+        ],
+        "EndPoint": [
+          75.0,
+          70.0,
+          0.0
+        ],
+        "color": 256,
+        "Linetype": "ByLayer",
+        "Lineweight": -1
+      },
+      "saved": false
+    }
+  },
+  {
+    "test": "stage3",
+    "time": "2026-12-18T07:49:46.918+09:00",
+    "method": "zwcad_plan",
+    "args": {
+      "action": {
+        "op": "rotate",
+        "base": [
+          825,
+          70
+        ],
+        "degrees": 90,
+        "handle": "69"
+      }
+    },
+    "result": {
+      "ok": true,
+      "drawing": "Copy_20261218_074938_c81b160ea37b.dwg",
+      "expires_in_seconds": 300,
+      "preview": {
+        "action": {
+          "op": "rotate",
+          "base": [
+            825,
+            70
+          ],
+          "degrees": 90,
+          "handle": "69"
+        },
+        "before": {
+          "handle": "69",
+          "type": "AcDbLine",
+          "layer": "HJ_STRUCTURE",
+          "length": 100.0,
+          "StartPoint": [
+            825.0,
+            70.0,
+            0.0
+          ],
+          "EndPoint": [
+            925.0,
+            70.0,
+            0.0
+          ],
+          "color": 256,
+          "Linetype": "ByLayer",
+          "Lineweight": -1
+        }
+      },
+      "insunits": 4,
+      "unit": "mm",
+      "basis": "도면 원단위와 그 제곱. INSUNITS는 삽입 단위 설정이며 실제 축척은 별도 확인."
+    }
+  },
+  {
+    "test": "stage3",
+    "time": "2026-12-18T07:49:47.555+09:00",
+    "method": "zwcad_apply",
+    "args": {
+      "confirmed": true
+    },
+    "result": {
+      "ok": true,
+      "applied": {
+        "handle": "69",
+        "type": "AcDbLine",
+        "layer": "HJ_STRUCTURE",
+        "length": 100.0,
+        "StartPoint": [
+          825.0,
+          70.0,
+          0.0
+        ],
+        "EndPoint": [
+          825.0,
+          170.0,
+          0.0
+        ],
+        "color": 256,
+        "Linetype": "ByLayer",
+        "Lineweight": -1
+      },
+      "saved": false
+    }
+  },
+  {
+    "test": "stage3",
+    "time": "2026-12-18T07:49:47.949+09:00",
+    "method": "zwcad_plan",
+    "args": {
+      "action": {
+        "op": "scale",
+        "factor": 1.2,
+        "base": [
+          825,
+          70
+        ],
+        "handle": "69"
+      }
+    },
+    "result": {
+      "ok": true,
+      "drawing": "Copy_20261218_074938_c81b160ea37b.dwg",
+      "expires_in_seconds": 300,
+      "preview": {
+        "action": {
+          "op": "scale",
+          "factor": 1.2,
+          "base": [
+            825,
+            70
+          ],
+          "handle": "69"
+        },
+        "before": {
+          "handle": "69",
+          "type": "AcDbLine",
+          "layer": "HJ_STRUCTURE",
+          "length": 100.0,
+          "StartPoint": [
+            825.0,
+            70.0,
+            0.0
+          ],
+          "EndPoint": [
+            825.0,
+            170.0,
+            0.0
+          ],
+          "color": 256,
+          "Linetype": "ByLayer",
+          "Lineweight": -1
+        }
+      },
+      "insunits": 4,
+      "unit": "mm",
+      "basis": "도면 원단위와 그 제곱. INSUNITS는 삽입 단위 설정이며 실제 축척은 별도 확인."
+    }
+  },
+  {
+    "test": "stage3",
+    "time": "2026-12-18T07:49:48.591+09:00",
+    "method": "zwcad_apply",
+    "args": {
+      "confirmed": true
+    },
+    "result": {
+      "ok": true,
+      "applied": {
+        "handle": "69",
+        "type": "AcDbLine",
+        "layer": "HJ_STRUCTURE",
+        "length": 120.0,
+        "StartPoint": [
+          825.0,
+          70.0,
+          0.0
+        ],
+        "EndPoint": [
+          825.0,
+          190.0,
+          0.0
+        ],
+        "color": 256,
+        "Linetype": "ByLayer",
+        "Lineweight": -1
+      },
+      "saved": false
+    }
+  },
+  {
+    "test": "stage3",
+    "time": "2026-12-18T07:49:49.379+09:00",
+    "method": "zwcad_plan",
+    "args": {
+      "action": {
+        "op": "style_many",
+        "handles": [
+          "65",
+          "66"
+        ],
+        "layer": "HJ_CENTER",
+        "color": 5,
+        "linetype": "Continuous",
+        "lineweight": 35
+      }
+    },
+    "result": {
+      "ok": true,
+      "drawing": "Copy_20261218_074938_c81b160ea37b.dwg",
+      "expires_in_seconds": 300,
+      "preview": {
+        "action": {
+          "op": "style_many",
+          "handles": [
+            "65",
+            "66"
+          ],
+          "layer": "HJ_CENTER",
+          "color": 5,
+          "linetype": "Continuous",
+          "lineweight": 35
+        },
+        "before": [
+          {
+            "handle": "65",
+            "type": "AcDbLine",
+            "layer": "HJ_CENTER",
+            "length": 1050.0,
+            "StartPoint": [
+              -25.0,
+              250.0,
+              0.0
+            ],
+            "EndPoint": [
+              1025.0,
+              250.0,
+              0.0
+            ],
+            "color": 2,
+            "Linetype": "ByLayer",
+            "Lineweight": -1
+          },
+          {
+            "handle": "66",
+            "type": "AcDbLine",
+            "layer": "HJ_CENTER",
+            "length": 550.0,
+            "StartPoint": [
+              500.0,
+              -25.0,
+              0.0
+            ],
+            "EndPoint": [
+              500.0,
+              525.0,
+              0.0
+            ],
+            "color": 256,
+            "Linetype": "ByLayer",
+            "Lineweight": -1
+          }
+        ],
+        "active_layer": "0"
+      },
+      "insunits": 4,
+      "unit": "mm",
+      "basis": "도면 원단위와 그 제곱. INSUNITS는 삽입 단위 설정이며 실제 축척은 별도 확인."
+    }
+  },
+  {
+    "test": "stage3",
+    "time": "2026-12-18T07:49:50.898+09:00",
+    "method": "zwcad_apply",
+    "args": {
+      "confirmed": true
+    },
+    "result": {
+      "ok": true,
+      "applied": {
+        "objects": [
+          {
+            "handle": "65",
+            "type": "AcDbLine",
+            "layer": "HJ_CENTER",
+            "length": 1050.0,
+            "StartPoint": [
+              -25.0,
+              250.0,
+              0.0
+            ],
+            "EndPoint": [
+              1025.0,
+              250.0,
+              0.0
+            ],
+            "color": 5,
+            "Linetype": "Continuous",
+            "Lineweight": 35
+          },
+          {
+            "handle": "66",
+            "type": "AcDbLine",
+            "layer": "HJ_CENTER",
+            "length": 550.0,
+            "StartPoint": [
+              500.0,
+              -25.0,
+              0.0
+            ],
+            "EndPoint": [
+              500.0,
+              525.0,
+              0.0
+            ],
+            "color": 5,
+            "Linetype": "Continuous",
+            "Lineweight": 35
+          }
+        ]
+      },
+      "saved": false
+    }
+  },
+  {
+    "test": "stage3",
+    "time": "2026-12-18T07:49:51.333+09:00",
+    "method": "zwcad_plan",
+    "args": {
+      "action": {
+        "op": "layer_visibility",
+        "layer": "HJ_DIM",
+        "on": false
+      }
+    },
+    "result": {
+      "ok": true,
+      "drawing": "Copy_20261218_074938_c81b160ea37b.dwg",
+      "expires_in_seconds": 300,
+      "preview": {
+        "action": {
+          "op": "layer_visibility",
+          "layer": "HJ_DIM",
+          "on": false
+        },
+        "before": null,
+        "active_layer": "0",
+        "on": true
+      },
+      "insunits": 4,
+      "unit": "mm",
+      "basis": "도면 원단위와 그 제곱. INSUNITS는 삽입 단위 설정이며 실제 축척은 별도 확인."
+    }
+  },
+  {
+    "test": "stage3",
+    "time": "2026-12-18T07:49:51.833+09:00",
+    "method": "zwcad_apply",
+    "args": {
+      "confirmed": true
+    },
+    "result": {
+      "ok": true,
+      "applied": {
+        "layer": "HJ_DIM",
+        "on": false
+      },
+      "saved": false
+    }
+  },
+  {
+    "test": "stage3",
+    "time": "2026-12-18T07:49:52.212+09:00",
+    "method": "zwcad_plan",
+    "args": {
+      "action": {
+        "op": "layer_visibility",
+        "layer": "HJ_DIM",
+        "on": true
+      }
+    },
+    "result": {
+      "ok": true,
+      "drawing": "Copy_20261218_074938_c81b160ea37b.dwg",
+      "expires_in_seconds": 300,
+      "preview": {
+        "action": {
+          "op": "layer_visibility",
+          "layer": "HJ_DIM",
+          "on": true
+        },
+        "before": null,
+        "active_layer": "0",
+        "on": false
+      },
+      "insunits": 4,
+      "unit": "mm",
+      "basis": "도면 원단위와 그 제곱. INSUNITS는 삽입 단위 설정이며 실제 축척은 별도 확인."
+    }
+  },
+  {
+    "test": "stage3",
+    "time": "2026-12-18T07:49:52.671+09:00",
+    "method": "zwcad_apply",
+    "args": {
+      "confirmed": true
+    },
+    "result": {
+      "ok": true,
+      "applied": {
+        "layer": "HJ_DIM",
+        "on": true
+      },
+      "saved": false
+    }
+  },
+  {
+    "test": "stage3",
+    "time": "2026-12-18T07:49:53.137+09:00",
+    "method": "zwcad_plan",
+    "args": {
+      "action": {
+        "op": "length_label",
+        "handle": "69",
+        "point": [
+          730,
+          205
+        ],
+        "height": 14,
+        "layer": "HJ_TEXT",
+        "prefix": "연장"
+      }
+    },
+    "result": {
+      "ok": true,
+      "drawing": "Copy_20261218_074938_c81b160ea37b.dwg",
+      "expires_in_seconds": 300,
+      "preview": {
+        "action": {
+          "op": "length_label",
+          "handle": "69",
+          "point": [
+            730,
+            205
+          ],
+          "height": 14,
+          "layer": "HJ_TEXT",
+          "prefix": "연장"
+        },
+        "before": {
+          "handle": "69",
+          "type": "AcDbLine",
+          "layer": "HJ_STRUCTURE",
+          "length": 120.0,
+          "StartPoint": [
+            825.0,
+            70.0,
+            0.0
+          ],
+          "EndPoint": [
+            825.0,
+            190.0,
+            0.0
+          ],
+          "color": 256,
+          "Linetype": "ByLayer",
+          "Lineweight": -1
+        },
+        "label": "연장 = 120.00"
+      },
+      "insunits": 4,
+      "unit": "mm",
+      "basis": "도면 원단위와 그 제곱. INSUNITS는 삽입 단위 설정이며 실제 축척은 별도 확인."
+    }
+  },
+  {
+    "test": "stage3",
+    "time": "2026-12-18T07:49:54.098+09:00",
+    "method": "zwcad_apply",
+    "args": {
+      "confirmed": true
+    },
+    "result": {
+      "ok": true,
+      "applied": {
+        "handle": "137",
+        "type": "AcDbText",
+        "layer": "HJ_TEXT",
+        "TextString": "연장 = 120.00",
+        "InsertionPoint": [
+          730.0,
+          205.0,
+          0.0
+        ],
+        "color": 256,
+        "Linetype": "ByLayer",
+        "Lineweight": -1,
+        "Height": 14.0,
+        "StyleName": "HJ_Malgun",
+        "Rotation": 0.0
+      },
+      "saved": false
+    }
+  },
+  {
+    "test": "stage3",
+    "time": "2026-12-18T07:49:54.793+09:00",
+    "method": "zwcad_plan",
+    "args": {
+      "action": {
+        "op": "hatch",
+        "handle": "67",
+        "pattern_scale": 4,
+        "layer": "HJ_STRUCTURE"
+      }
+    },
+    "result": {
+      "ok": true,
+      "drawing": "Copy_20261218_074938_c81b160ea37b.dwg",
+      "expires_in_seconds": 300,
+      "preview": {
+        "action": {
+          "op": "hatch",
+          "handle": "67",
+          "pattern_scale": 4,
+          "layer": "HJ_STRUCTURE"
+        },
+        "before": {
+          "handle": "67",
+          "type": "AcDbCircle",
+          "layer": "HJ_STRUCTURE",
+          "length": 628.3185307179587,
+          "area": 31415.926535897932,
+          "Center": [
+            500.0,
+            250.0,
+            0.0
+          ],
+          "Radius": 100.0,
+          "color": 256,
+          "Linetype": "ByLayer",
+          "Lineweight": -1
+        }
+      },
+      "insunits": 4,
+      "unit": "mm",
+      "basis": "도면 원단위와 그 제곱. INSUNITS는 삽입 단위 설정이며 실제 축척은 별도 확인."
+    }
+  },
+  {
+    "test": "stage3",
+    "time": "2026-12-18T07:49:55.848+09:00",
+    "method": "zwcad_apply",
+    "args": {
+      "confirmed": true
+    },
+    "result": {
+      "ok": true,
+      "applied": {
+        "handle": "138",
+        "type": "AcDbHatch",
+        "layer": "HJ_STRUCTURE",
+        "color": 256,
+        "Linetype": "ByLayer",
+        "Lineweight": -1
+      },
+      "saved": false
+    }
+  },
+  {
+    "test": "stage3",
+    "time": "2026-12-18T07:49:56.347+09:00",
+    "method": "zwcad_save",
+    "args": {
+      "confirmed": true
+    },
+    "result": {
+      "ok": true,
+      "drawing": "Work_20261218_074955_a8d36a5d5213.dwg",
+      "version": "2026",
+      "layers": 7,
+      "model_entities": 15,
+      "editable_work": true,
+      "insunits": 4,
+      "unit": "mm",
+      "basis": "도면 원단위와 그 제곱. INSUNITS는 삽입 단위 설정이며 실제 축척은 별도 확인."
+    }
+  },
+  {
+    "test": "stage3",
+    "time": "2026-12-18T07:49:59.739+09:00",
+    "method": "zwcad_survey",
+    "args": {},
+    "result": {
+      "ok": true,
+      "drawing": "Work_20261218_074955_a8d36a5d5213.dwg",
+      "complete": true,
+      "scanned": 15,
+      "summary": {
+        "count": 15,
+        "types": {
+          "polyline": 2,
+          "line": 5,
+          "circle": 1,
+          "text": 2,
+          "aligneddimension": 2,
+          "arc": 1,
+          "mtext": 1,
+          "hatch": 1
+        },
+        "issue_counts": {
+          "OPEN": 1,
+          "DUPLICATE_CANDIDATE": 1
+        },
+        "layers": 5,
+        "unmapped": 15,
+        "basis": "도면 원단위 단순합. 중복·겹침·공제 미반영. 블록 및 외부참조 내부, 배치 제외. 실제 축척과 분류는 별도 확인.",
+        "duplicate_test": "동일 좌표의 선(역방향 포함), 원, 호, 같은 순서의 경량 폴리선만 비교. 중복 후보 자동 차감 없음.",
+        "scale_verified": false,
+        "insunits": 4,
+        "unit": "mm",
+        "scope": "model",
+        "drawing": "Work_20261218_074955_a8d36a5d5213.dwg",
+        "time": "2026-12-18T07:49:56+09:00"
+      }
+    }
+  },
+  {
+    "test": "stage3",
+    "time": "2026-12-18T07:49:59.880+09:00",
+    "method": "zwcad_results",
+    "args": {
+      "section": "problems"
+    },
+    "result": {
+      "ok": true,
+      "drawing": "Work_20261218_074955_a8d36a5d5213.dwg",
+      "section": "problems",
+      "as_of": "2026-12-18T07:49:56+09:00",
+      "total": 2,
+      "rows": [
+        {
+          "issue": "OPEN",
+          "handle": "135",
+          "layer": "HJ_STRUCTURE",
+          "other": null
+        },
+        {
+          "issue": "DUPLICATE_CANDIDATE",
+          "handle": "136",
+          "layer": "HJ_STRUCTURE",
+          "other": "68"
+        }
+      ],
+      "next_offset": null
+    }
+  },
+  {
+    "test": "stage3",
+    "time": "2026-12-18T07:50:00.026+09:00",
+    "method": "zwcad_compare",
+    "args": {
+      "confirmed_same_basis": true
+    },
+    "result": {
+      "ok": true,
+      "drawing": "Work_20261218_074955_a8d36a5d5213.dwg",
+      "counts": {
+        "added": 6,
+        "modified": 3
+      },
+      "before": "HJ_ZWCAD_MCP_TEST.dwg",
+      "after": "Work_20261218_074955_a8d36a5d5213.dwg",
+      "note": "같은 계보 DWG의 핸들과 추출 속성 비교. 블록 정의·참조 내부·미지원 속성 변경은 확인 불가. 증감은 측정 가능한 형상 기준."
+    }
+  },
+  {
+    "test": "stage3",
+    "time": "2026-12-18T07:50:00.161+09:00",
+    "method": "zwcad_results",
+    "args": {
+      "section": "changes"
+    },
+    "result": {
+      "ok": true,
+      "drawing": "Work_20261218_074955_a8d36a5d5213.dwg",
+      "section": "changes",
+      "as_of": "2026-12-18T07:49:56+09:00",
+      "total": 9,
+      "rows": [
+        {
+          "handle": "133",
+          "status": "added",
+          "before_layer": null,
+          "after_layer": "HJ_STRUCTURE",
+          "fields": []
+        },
+        {
+          "handle": "134",
+          "status": "added",
+          "before_layer": null,
+          "after_layer": "HJ_TEXT",
+          "fields": []
+        },
+        {
+          "handle": "135",
+          "status": "added",
+          "before_layer": null,
+          "after_layer": "HJ_STRUCTURE",
+          "fields": []
+        },
+        {
+          "handle": "136",
+          "status": "added",
+          "before_layer": null,
+          "after_layer": "HJ_STRUCTURE",
+          "fields": []
+        },
+        {
+          "handle": "137",
+          "status": "added",
+          "before_layer": null,
+          "after_layer": "HJ_TEXT",
+          "fields": []
+        },
+        {
+          "handle": "138",
+          "status": "added",
+          "before_layer": null,
+          "after_layer": "HJ_STRUCTURE",
+          "fields": []
+        },
+        {
+          "handle": "65",
+          "status": "modified",
+          "before_layer": "HJ_CENTER",
+          "after_layer": "HJ_CENTER",
+          "fields": [
+            "Linetype",
+            "Lineweight",
+            "color"
+          ]
+        },
+        {
+          "handle": "66",
+          "status": "modified",
+          "before_layer": "HJ_CENTER",
+          "after_layer": "HJ_CENTER",
+          "fields": [
+            "Linetype",
+            "Lineweight",
+            "color"
+          ]
+        },
+        {
+          "handle": "69",
+          "status": "modified",
+          "before_layer": "HJ_STRUCTURE",
+          "after_layer": "HJ_STRUCTURE",
+          "fields": [
+            "EndPoint",
+            "length"
+          ]
+        }
+      ],
+      "next_offset": null
+    }
+  },
+  {
+    "test": "stage3",
+    "time": "2026-12-18T07:50:00.283+09:00",
+    "method": "zwcad_results",
+    "args": {
+      "section": "delta"
+    },
+    "result": {
+      "ok": true,
+      "drawing": "Work_20261218_074955_a8d36a5d5213.dwg",
+      "section": "delta",
+      "as_of": "2026-12-18T07:49:56+09:00",
+      "total": 5,
+      "rows": [
+        {
+          "layer": "HJ_BOUNDARY",
+          "before_count": 1,
+          "after_count": 1,
+          "count_delta": 0,
+          "before_length": 3000.0,
+          "after_length": 3000.0,
+          "length_delta": 0.0,
+          "before_area": 500000.0,
+          "after_area": 500000.0,
+          "area_delta": 0.0
+        },
+        {
+          "layer": "HJ_CENTER",
+          "before_count": 2,
+          "after_count": 2,
+          "count_delta": 0,
+          "before_length": 1600.0,
+          "after_length": 1600.0,
+          "length_delta": 0.0,
+          "before_area": null,
+          "after_area": null,
+          "area_delta": null
+        },
+        {
+          "layer": "HJ_DIM",
+          "before_count": 2,
+          "after_count": 2,
+          "count_delta": 0,
+          "before_length": null,
+          "after_length": null,
+          "length_delta": null,
+          "before_area": null,
+          "after_area": null,
+          "area_delta": null
+        },
+        {
+          "layer": "HJ_STRUCTURE",
+          "before_count": 3,
+          "after_count": 7,
+          "count_delta": 4,
+          "before_length": 828.3185307179587,
+          "after_length": 1343.937979737193,
+          "length_delta": 515.6194490192344,
+          "before_area": 31415.926535897932,
+          "after_area": 31415.926535897932,
+          "area_delta": 0.0
+        },
+        {
+          "layer": "HJ_TEXT",
+          "before_count": 1,
+          "after_count": 3,
+          "count_delta": 2,
+          "before_length": null,
+          "after_length": null,
+          "length_delta": null,
+          "before_area": null,
+          "after_area": null,
+          "area_delta": null
+        }
+      ],
+      "next_offset": null
+    }
+  },
+  {
+    "test": "stage3",
+    "time": "2026-12-18T07:50:02.770+09:00",
+    "method": "zwcad_export",
+    "args": {
+      "formats": [
+        "csv",
+        "xlsx",
+        "changes"
+      ],
+      "title": "시험 도면 변경 비교",
+      "confirmed": true
+    },
+    "result": {
+      "ok": true,
+      "drawing": "Work_20261218_074955_a8d36a5d5213.dwg",
+      "files": [
+        "HJ.xlsx",
+        "changes.pdf",
+        "changes.png",
+        "객체.csv",
+        "레이어.csv",
+        "변경.csv",
+        "증감.csv"
+      ],
+      "snapshot_time": "2026-12-18T07:49:56+09:00",
+      "maps": [
+        {
+          "name": "changes",
+          "counts": {
+            "unsupported": 1
+          },
+          "note": "XY 개략도. 곡선·문자·치수·색 단순화. 블록·해치 등 제외. 정식 플롯 아님."
+        }
+      ],
+      "note": "도면 원단위 단순합. 중복·겹침·공제 미반영. 블록 및 외부참조 내부, 배치 제외. 실제 축척과 분류는 별도 확인."
+    }
+  },
+  {
+    "test": "stage3",
+    "time": "2026-12-18T07:50:02.922+09:00",
+    "method": "zwcad_forget",
+    "args": {},
+    "result": {
+      "ok": true,
+      "drawing": "Work_20261218_074955_a8d36a5d5213.dwg",
+      "cleared": true
+    }
+  },
+  {
+    "test": "stage3",
+    "time": "2026-12-18T07:50:03.061+09:00",
+    "method": "zwcad_results",
+    "args": {
+      "section": "objects"
+    },
+    "result": {
+      "ok": false,
+      "code": "SNAPSHOT",
+      "message": "최근 두 분석만 유지됩니다. 같은 MCP 세션에서 다시 분석하세요."
+    }
+  },
+  {
+    "test": "reverse",
+    "time": "2026-12-18T07:53:52.369+09:00",
+    "method": "mcpServerStatus/list",
+    "args": {},
+    "result": {
+      "tools": [
+        "zwcad_survey",
+        "zwcad_measure",
+        "zwcad_results",
+        "zwcad_work",
+        "zwcad_layers",
+        "zwcad_plan",
+        "zwcad_export",
+        "zwcad_compare",
+        "zwcad_save",
+        "zwcad_entities",
+        "zwcad_apply",
+        "zwcad_stations",
+        "zwcad_summary",
+        "zwcad_context",
+        "zwcad_forget"
+      ]
+    }
+  },
+  {
+    "test": "reverse",
+    "time": "2026-12-18T07:53:52.739+09:00",
+    "method": "zwcad_summary",
+    "args": {},
+    "result": {
+      "ok": true,
+      "drawing": "Work_20261218_074955_a8d36a5d5213.dwg",
+      "version": "2026",
+      "layers": 7,
+      "model_entities": 15,
+      "editable_work": false,
+      "insunits": 4,
+      "unit": "mm",
+      "basis": "도면 원단위와 그 제곱. INSUNITS는 삽입 단위 설정이며 실제 축척은 별도 확인."
+    }
+  },
+  {
+    "test": "reverse",
+    "time": "2026-12-18T07:53:54.030+09:00",
+    "method": "zwcad_survey",
+    "args": {},
+    "result": {
+      "ok": true,
+      "drawing": "Work_20261218_074955_a8d36a5d5213.dwg",
+      "complete": true,
+      "scanned": 15,
+      "summary": {
+        "count": 15,
+        "types": {
+          "polyline": 2,
+          "line": 5,
+          "circle": 1,
+          "text": 2,
+          "aligneddimension": 2,
+          "arc": 1,
+          "mtext": 1,
+          "hatch": 1
+        },
+        "issue_counts": {
+          "OPEN": 1,
+          "DUPLICATE_CANDIDATE": 1
+        },
+        "layers": 5,
+        "unmapped": 15,
+        "basis": "도면 원단위 단순합. 중복·겹침·공제 미반영. 블록 및 외부참조 내부, 배치 제외. 실제 축척과 분류는 별도 확인.",
+        "duplicate_test": "동일 좌표의 선(역방향 포함), 원, 호, 같은 순서의 경량 폴리선만 비교. 중복 후보 자동 차감 없음.",
+        "scale_verified": false,
+        "insunits": 4,
+        "unit": "mm",
+        "scope": "model",
+        "drawing": "Work_20261218_074955_a8d36a5d5213.dwg",
+        "time": "2026-12-18T07:53:52+09:00"
+      }
+    }
+  },
+  {
+    "test": "reverse",
+    "time": "2026-12-18T07:53:54.555+09:00",
+    "method": "zwcad_summary",
+    "args": {},
+    "result": {
+      "ok": true,
+      "drawing": "HJ_ZWCAD_MCP_TEST.dwg",
+      "version": "2026",
+      "layers": 7,
+      "model_entities": 9,
+      "editable_work": false,
+      "insunits": 4,
+      "unit": "mm",
+      "basis": "도면 원단위와 그 제곱. INSUNITS는 삽입 단위 설정이며 실제 축척은 별도 확인."
+    }
+  },
+  {
+    "test": "reverse",
+    "time": "2026-12-18T07:53:54.659+09:00",
+    "method": "zwcad_layers",
+    "args": {},
+    "result": {
+      "ok": false,
+      "code": "TARGET",
+      "message": "활성 도면이 달라졌거나 연결이 새로 시작됐습니다. summary를 다시 호출하세요."
+    }
+  },
+  {
+    "test": "reverse",
+    "time": "2026-12-18T07:53:54.907+09:00",
+    "method": "zwcad_measure",
+    "args": {},
+    "result": {
+      "ok": true,
+      "drawing": "HJ_ZWCAD_MCP_TEST.dwg",
+      "total": 9,
+      "offset": 0,
+      "scanned": 9,
+      "next_offset": null,
+      "partial_page": false,
+      "scope": "model",
+      "layer_filter": null,
+      "matched": 9,
+      "failed": 0,
+      "failed_indices": [],
+      "insunits": 4,
+      "unit": "mm",
+      "basis": "도면 원단위와 그 제곱. INSUNITS는 삽입 단위 설정이며 실제 축척은 별도 확인.",
+      "types": {
+        "polyline": 1,
+        "line": 4,
+        "circle": 1,
+        "text": 1,
+        "aligneddimension": 2
+      },
+      "complete": true,
+      "by_layer": {
+        "HJ_BOUNDARY": {
+          "count": 1,
+          "length_count": 1,
+          "area_count": 1,
+          "length": 3000.0,
+          "area": 500000.0,
+          "unmeasured": 0
+        },
+        "HJ_CENTER": {
+          "count": 2,
+          "length_count": 2,
+          "area_count": 0,
+          "length": 1600.0,
+          "area": 0.0,
+          "unmeasured": 0
+        },
+        "HJ_STRUCTURE": {
+          "count": 3,
+          "length_count": 3,
+          "area_count": 1,
+          "length": 828.3185307179587,
+          "area": 31415.926535897932,
+          "unmeasured": 0
+        },
+        "HJ_TEXT": {
+          "count": 1,
+          "length_count": 0,
+          "area_count": 0,
+          "length": 0.0,
+          "area": 0.0,
+          "unmeasured": 1
+        },
+        "HJ_DIM": {
+          "count": 2,
+          "length_count": 0,
+          "area_count": 0,
+          "length": 0.0,
+          "area": 0.0,
+          "unmeasured": 2
+        }
+      },
+      "totals": {
+        "length": 5428.318530717958,
+        "area": 531415.9265358979
+      },
+      "scope_note": "이 페이지의 단순 합계. 선·호·원·폴리선 길이, 원과 닫힌 2D 폴리선 면적. 중복·겹침·공제 미반영. 블록·외부참조 내부 제외."
+    }
+  },
+  {
+    "test": "reverse",
+    "time": "2026-12-18T07:53:56.607+09:00",
+    "method": "zwcad_survey",
+    "args": {},
+    "result": {
+      "ok": true,
+      "drawing": "HJ_ZWCAD_MCP_TEST.dwg",
+      "complete": true,
+      "scanned": 9,
+      "summary": {
+        "count": 9,
+        "types": {
+          "polyline": 1,
+          "line": 4,
+          "circle": 1,
+          "text": 1,
+          "aligneddimension": 2
+        },
+        "issue_counts": {},
+        "layers": 5,
+        "unmapped": 9,
+        "basis": "도면 원단위 단순합. 중복·겹침·공제 미반영. 블록 및 외부참조 내부, 배치 제외. 실제 축척과 분류는 별도 확인.",
+        "duplicate_test": "동일 좌표의 선(역방향 포함), 원, 호, 같은 순서의 경량 폴리선만 비교. 중복 후보 자동 차감 없음.",
+        "scale_verified": false,
+        "insunits": 4,
+        "unit": "mm",
+        "scope": "model",
+        "drawing": "HJ_ZWCAD_MCP_TEST.dwg",
+        "time": "2026-12-18T07:53:55+09:00"
+      }
+    }
+  },
+  {
+    "test": "reverse",
+    "time": "2026-12-18T07:53:56.851+09:00",
+    "method": "zwcad_compare",
+    "args": {
+      "confirmed_same_basis": true
+    },
+    "result": {
+      "ok": true,
+      "drawing": "HJ_ZWCAD_MCP_TEST.dwg",
+      "counts": {
+        "removed": 6,
+        "modified": 3
+      },
+      "before": "Work_20261218_074955_a8d36a5d5213.dwg",
+      "after": "HJ_ZWCAD_MCP_TEST.dwg",
+      "note": "같은 계보 DWG의 핸들과 추출 속성 비교. 블록 정의·참조 내부·미지원 속성 변경은 확인 불가. 증감은 측정 가능한 형상 기준."
+    }
+  },
+  {
+    "test": "reverse",
+    "time": "2026-12-18T07:53:57.617+09:00",
+    "method": "zwcad_survey",
+    "args": {
+      "layers": [
+        "HJ_BOUNDARY"
+      ],
+      "conversion": {
+        "metres_per_unit": 0.001,
+        "verified": true
+      }
+    },
+    "result": {
+      "ok": true,
+      "drawing": "HJ_ZWCAD_MCP_TEST.dwg",
+      "complete": true,
+      "scanned": 9,
+      "summary": {
+        "count": 1,
+        "types": {
+          "polyline": 1
+        },
+        "issue_counts": {},
+        "layers": 1,
+        "unmapped": 1,
+        "basis": "도면 원단위 단순합. 중복·겹침·공제 미반영. 블록 및 외부참조 내부, 배치 제외. 실제 축척과 분류는 별도 확인.",
+        "duplicate_test": "동일 좌표의 선(역방향 포함), 원, 호, 같은 순서의 경량 폴리선만 비교. 중복 후보 자동 차감 없음.",
+        "scale_verified": "user_confirmed",
+        "insunits": 4,
+        "unit": "mm",
+        "scope": "model",
+        "drawing": "HJ_ZWCAD_MCP_TEST.dwg",
+        "time": "2026-12-18T07:53:57+09:00",
+        "conversion": {
+          "metres_per_unit": 0.001,
+          "verified": true
+        }
+      }
+    }
+  },
+  {
+    "test": "reverse",
+    "time": "2026-12-18T07:53:57.800+09:00",
+    "method": "zwcad_results",
+    "args": {
+      "section": "layers"
+    },
+    "result": {
+      "ok": true,
+      "drawing": "HJ_ZWCAD_MCP_TEST.dwg",
+      "section": "layers",
+      "as_of": "2026-12-18T07:53:57+09:00",
+      "total": 1,
+      "rows": [
+        {
+          "layer": "HJ_BOUNDARY",
+          "count": 1,
+          "types": {
+            "polyline": 1
+          },
+          "unmeasured": 0,
+          "measurement_errors": 0,
+          "length": 3000.0,
+          "length_count": 1,
+          "area": 500000.0,
+          "area_count": 1,
+          "length_m": 3.0,
+          "area_sqm": 0.5
+        }
+      ],
+      "next_offset": null
+    }
+  },
+  {
+    "test": "reverse",
+    "time": "2026-12-18T07:53:57.969+09:00",
+    "method": "zwcad_forget",
+    "args": {},
+    "result": {
+      "ok": true,
+      "drawing": "HJ_ZWCAD_MCP_TEST.dwg",
+      "cleared": true
+    }
+  },
+  {
+    "test": "last",
+    "time": "2026-12-18T07:54:17.853+09:00",
+    "method": "mcpServerStatus/list",
+    "args": {},
+    "result": {
+      "tools": [
+        "zwcad_export",
+        "zwcad_work",
+        "zwcad_summary",
+        "zwcad_layers",
+        "zwcad_forget",
+        "zwcad_plan",
+        "zwcad_entities",
+        "zwcad_stations",
+        "zwcad_apply",
+        "zwcad_context",
+        "zwcad_save",
+        "zwcad_compare",
+        "zwcad_survey",
+        "zwcad_measure",
+        "zwcad_results"
+      ]
+    }
+  },
+  {
+    "test": "last",
+    "time": "2026-12-18T07:54:18.175+09:00",
+    "method": "zwcad_summary",
+    "args": {},
+    "result": {
+      "ok": true,
+      "drawing": "HJ_ZWCAD_MCP_TEST.dwg",
+      "version": "2026",
+      "layers": 7,
+      "model_entities": 9,
+      "editable_work": false,
+      "insunits": 4,
+      "unit": "mm",
+      "basis": "도면 원단위와 그 제곱. INSUNITS는 삽입 단위 설정이며 실제 축척은 별도 확인."
+    }
+  },
+  {
+    "test": "last",
+    "time": "2026-12-18T07:54:18.712+09:00",
+    "method": "zwcad_stations",
+    "args": {
+      "handle": "64"
+    },
+    "result": {
+      "ok": true,
+      "drawing": "HJ_ZWCAD_MCP_TEST.dwg",
+      "total": 4,
+      "rows": [
+        {
+          "index": 1,
+          "start": [
+            0.0,
+            0.0
+          ],
+          "end": [
+            1000.0,
+            0.0
+          ],
+          "shape": "line",
+          "angle_rad": 0.0,
+          "center": null,
+          "length": 1000.0,
+          "from_station": 0.0,
+          "to_station": 1000.0
+        },
+        {
+          "index": 2,
+          "start": [
+            1000.0,
+            0.0
+          ],
+          "end": [
+            1000.0,
+            500.0
+          ],
+          "shape": "line",
+          "angle_rad": 0.0,
+          "center": null,
+          "length": 500.0,
+          "from_station": 1000.0,
+          "to_station": 1500.0
+        },
+        {
+          "index": 3,
+          "start": [
+            1000.0,
+            500.0
+          ],
+          "end": [
+            0.0,
+            500.0
+          ],
+          "shape": "line",
+          "angle_rad": 0.0,
+          "center": null,
+          "length": 1000.0,
+          "from_station": 1500.0,
+          "to_station": 2500.0
+        },
+        {
+          "index": 4,
+          "start": [
+            0.0,
+            500.0
+          ],
+          "end": [
+            0.0,
+            0.0
+          ],
+          "shape": "line",
+          "angle_rad": 0.0,
+          "center": null,
+          "length": 500.0,
+          "from_station": 2500.0,
+          "to_station": 3000.0
+        }
+      ],
+      "next_offset": null,
+      "length": 3000.0,
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "elevation": 0.0,
+      "note": "입력 기준 측점에서 객체 작성 방향으로 누적. 도면의 공식 측점 및 좌표계와 대조 필요.",
+      "coordinates_basis": "OCS XY",
+      "insunits": 4,
+      "unit": "mm",
+      "basis": "도면 원단위와 그 제곱. INSUNITS는 삽입 단위 설정이며 실제 축척은 별도 확인."
+    }
+  },
+  {
+    "test": "last",
+    "time": "2026-12-18T07:54:19.271+09:00",
+    "method": "zwcad_survey",
+    "args": {
+      "box": [
+        [
+          350,
+          100
+        ],
+        [
+          650,
+          400
+        ]
+      ]
+    },
+    "result": {
+      "ok": true,
+      "drawing": "HJ_ZWCAD_MCP_TEST.dwg",
+      "complete": true,
+      "scanned": 9,
+      "summary": {
+        "count": 1,
+        "types": {
+          "circle": 1
+        },
+        "issue_counts": {},
+        "layers": 1,
+        "unmapped": 1,
+        "basis": "도면 원단위 단순합. 중복·겹침·공제 미반영. 블록 및 외부참조 내부, 배치 제외. 실제 축척과 분류는 별도 확인.",
+        "duplicate_test": "동일 좌표의 선(역방향 포함), 원, 호, 같은 순서의 경량 폴리선만 비교. 중복 후보 자동 차감 없음.",
+        "scale_verified": false,
+        "insunits": 4,
+        "unit": "mm",
+        "scope": "model",
+        "drawing": "HJ_ZWCAD_MCP_TEST.dwg",
+        "time": "2026-12-18T07:54:18+09:00"
+      }
+    }
+  },
+  {
+    "test": "last",
+    "time": "2026-12-18T07:54:20.367+09:00",
+    "method": "zwcad_survey",
+    "args": {
+      "mapping": [
+        {
+          "layer": "HJ_BOUNDARY",
+          "structure": "시험 경계"
+        }
+      ]
+    },
+    "result": {
+      "ok": true,
+      "drawing": "HJ_ZWCAD_MCP_TEST.dwg",
+      "complete": true,
+      "scanned": 9,
+      "summary": {
+        "count": 9,
+        "types": {
+          "polyline": 1,
+          "line": 4,
+          "circle": 1,
+          "text": 1,
+          "aligneddimension": 2
+        },
+        "issue_counts": {},
+        "layers": 5,
+        "unmapped": 8,
+        "basis": "도면 원단위 단순합. 중복·겹침·공제 미반영. 블록 및 외부참조 내부, 배치 제외. 실제 축척과 분류는 별도 확인.",
+        "duplicate_test": "동일 좌표의 선(역방향 포함), 원, 호, 같은 순서의 경량 폴리선만 비교. 중복 후보 자동 차감 없음.",
+        "scale_verified": false,
+        "insunits": 4,
+        "unit": "mm",
+        "scope": "model",
+        "drawing": "HJ_ZWCAD_MCP_TEST.dwg",
+        "time": "2026-12-18T07:54:19+09:00"
+      }
+    }
+  },
+  {
+    "test": "last",
+    "time": "2026-12-18T07:54:22.855+09:00",
+    "method": "zwcad_export",
+    "args": {
+      "formats": [
+        "xlsx",
+        "csv",
+        "plan"
+      ],
+      "title": "토목영업팀 MCP 시험 도면",
+      "confirmed": true
+    },
+    "result": {
+      "ok": true,
+      "drawing": "HJ_ZWCAD_MCP_TEST.dwg",
+      "files": [
+        "HJ.xlsx",
+        "plan.pdf",
+        "plan.png",
+        "객체.csv",
+        "구조물.csv",
+        "레이어.csv"
+      ],
+      "snapshot_time": "2026-12-18T07:54:19+09:00",
+      "maps": [
+        {
+          "name": "plan",
+          "counts": {},
+          "note": "XY 개략도. 곡선·문자·치수·색 단순화. 블록·해치 등 제외. 정식 플롯 아님."
+        }
+      ],
+      "note": "도면 원단위 단순합. 중복·겹침·공제 미반영. 블록 및 외부참조 내부, 배치 제외. 실제 축척과 분류는 별도 확인."
+    }
+  },
+  {
+    "test": "last",
+    "time": "2026-12-18T07:54:23.420+09:00",
+    "method": "zwcad_summary",
+    "args": {},
+    "result": {
+      "ok": true,
+      "drawing": "Work_20261218_074955_a8d36a5d5213.dwg",
+      "version": "2026",
+      "layers": 7,
+      "model_entities": 15,
+      "editable_work": false,
+      "insunits": 4,
+      "unit": "mm",
+      "basis": "도면 원단위와 그 제곱. INSUNITS는 삽입 단위 설정이며 실제 축척은 별도 확인."
+    }
+  },
+  {
+    "test": "last",
+    "time": "2026-12-18T07:54:24.826+09:00",
+    "method": "zwcad_survey",
+    "args": {},
+    "result": {
+      "ok": true,
+      "drawing": "Work_20261218_074955_a8d36a5d5213.dwg",
+      "complete": true,
+      "scanned": 15,
+      "summary": {
+        "count": 15,
+        "types": {
+          "polyline": 2,
+          "line": 5,
+          "circle": 1,
+          "text": 2,
+          "aligneddimension": 2,
+          "arc": 1,
+          "mtext": 1,
+          "hatch": 1
+        },
+        "issue_counts": {
+          "OPEN": 1,
+          "DUPLICATE_CANDIDATE": 1
+        },
+        "layers": 5,
+        "unmapped": 15,
+        "basis": "도면 원단위 단순합. 중복·겹침·공제 미반영. 블록 및 외부참조 내부, 배치 제외. 실제 축척과 분류는 별도 확인.",
+        "duplicate_test": "동일 좌표의 선(역방향 포함), 원, 호, 같은 순서의 경량 폴리선만 비교. 중복 후보 자동 차감 없음.",
+        "scale_verified": false,
+        "insunits": 4,
+        "unit": "mm",
+        "scope": "model",
+        "drawing": "Work_20261218_074955_a8d36a5d5213.dwg",
+        "time": "2026-12-18T07:54:23+09:00"
+      }
+    }
+  },
+  {
+    "test": "last",
+    "time": "2026-12-18T07:54:24.981+09:00",
+    "method": "zwcad_compare",
+    "args": {
+      "confirmed_same_basis": true
+    },
+    "result": {
+      "ok": true,
+      "drawing": "Work_20261218_074955_a8d36a5d5213.dwg",
+      "counts": {
+        "added": 6,
+        "modified": 3
+      },
+      "before": "HJ_ZWCAD_MCP_TEST.dwg",
+      "after": "Work_20261218_074955_a8d36a5d5213.dwg",
+      "note": "같은 계보 DWG의 핸들과 추출 속성 비교. 블록 정의·참조 내부·미지원 속성 변경은 확인 불가. 증감은 측정 가능한 형상 기준."
+    }
+  },
+  {
+    "test": "last",
+    "time": "2026-12-18T07:54:27.627+09:00",
+    "method": "zwcad_export",
+    "args": {
+      "formats": [
+        "xlsx",
+        "csv",
+        "changes"
+      ],
+      "title": "시험 도면 변경 비교",
+      "confirmed": true
+    },
+    "result": {
+      "ok": true,
+      "drawing": "Work_20261218_074955_a8d36a5d5213.dwg",
+      "files": [
+        "HJ.xlsx",
+        "changes.pdf",
+        "changes.png",
+        "객체.csv",
+        "레이어.csv",
+        "변경.csv",
+        "증감.csv"
+      ],
+      "snapshot_time": "2026-12-18T07:54:23+09:00",
+      "maps": [
+        {
+          "name": "changes",
+          "counts": {
+            "unsupported": 1
+          },
+          "note": "XY 개략도. 곡선·문자·치수·색 단순화. 블록·해치 등 제외. 정식 플롯 아님."
+        }
+      ],
+      "note": "도면 원단위 단순합. 중복·겹침·공제 미반영. 블록 및 외부참조 내부, 배치 제외. 실제 축척과 분류는 별도 확인."
+    }
+  },
+  {
+    "test": "last",
+    "time": "2026-12-18T07:54:27.842+09:00",
+    "method": "zwcad_forget",
+    "args": {},
+    "result": {
+      "ok": true,
+      "drawing": "Work_20261218_074955_a8d36a5d5213.dwg",
+      "cleared": true
+    }
+  },
+  {
+    "test": "features",
+    "time": "2026-12-18T07:55:25.958+09:00",
+    "method": "mcpServerStatus/list",
+    "args": {},
+    "result": {
+      "tools": [
+        "zwcad_export",
+        "zwcad_entities",
+        "zwcad_context",
+        "zwcad_layers",
+        "zwcad_results",
+        "zwcad_plan",
+        "zwcad_work",
+        "zwcad_forget",
+        "zwcad_apply",
+        "zwcad_compare",
+        "zwcad_save",
+        "zwcad_summary",
+        "zwcad_stations",
+        "zwcad_survey",
+        "zwcad_measure"
+      ]
+    }
+  },
+  {
+    "test": "features",
+    "time": "2026-12-18T07:55:26.299+09:00",
+    "method": "zwcad_summary",
+    "args": {},
+    "result": {
+      "ok": true,
+      "drawing": "Work_20261218_074955_a8d36a5d5213.dwg",
+      "version": "2026",
+      "layers": 7,
+      "model_entities": 15,
+      "editable_work": false,
+      "insunits": 4,
+      "unit": "mm",
+      "basis": "도면 원단위와 그 제곱. INSUNITS는 삽입 단위 설정이며 실제 축척은 별도 확인."
+    }
+  },
+  {
+    "test": "features",
+    "time": "2026-12-18T07:55:27.196+09:00",
+    "method": "zwcad_work",
+    "args": {
+      "mode": "blank"
+    },
+    "result": {
+      "ok": true,
+      "drawing": "Drawing3.dwg",
+      "version": "2026",
+      "layers": 1,
+      "model_entities": 0,
+      "editable_work": true,
+      "insunits": 4,
+      "unit": "mm",
+      "basis": "도면 원단위와 그 제곱. INSUNITS는 삽입 단위 설정이며 실제 축척은 별도 확인."
+    }
+  },
+  {
+    "test": "features",
+    "time": "2026-12-18T07:55:27.572+09:00",
+    "method": "zwcad_plan",
+    "args": {
+      "action": {
+        "op": "polyline",
+        "vertices": [
+          [
+            0,
+            0
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            30
+          ]
+        ],
+        "closed": false
+      }
+    },
+    "result": {
+      "ok": true,
+      "drawing": "Drawing3.dwg",
+      "expires_in_seconds": 300,
+      "preview": {
+        "action": {
+          "op": "polyline",
+          "vertices": [
+            [
+              0,
+              0
+            ],
+            [
+              20,
+              0
+            ],
+            [
+              20,
+              30
+            ]
+          ],
+          "closed": false
+        },
+        "before": null,
+        "active_layer": "0"
+      },
+      "insunits": 4,
+      "unit": "mm",
+      "basis": "도면 원단위와 그 제곱. INSUNITS는 삽입 단위 설정이며 실제 축척은 별도 확인."
+    }
+  },
+  {
+    "test": "features",
+    "time": "2026-12-18T07:55:28.027+09:00",
+    "method": "zwcad_apply",
+    "args": {
+      "confirmed": true
+    },
+    "result": {
+      "ok": true,
+      "applied": {
+        "handle": "5F",
+        "type": "AcDbPolyline",
+        "layer": "0",
+        "length": 50.0,
+        "closed": false,
+        "coordinates": [
+          0.0,
+          0.0,
+          20.0,
+          0.0,
+          20.0,
+          30.0
+        ],
+        "coordinates_truncated": false,
+        "coordinate_note": "CAD API 원좌표. 2D 폴리선의 OCS 및 고도를 확인하세요.",
+        "elevation": 0.0,
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "color": 256,
+        "Linetype": "ByLayer",
+        "Lineweight": -1
+      },
+      "saved": false
+    }
+  },
+  {
+    "test": "features",
+    "time": "2026-12-18T07:55:28.578+09:00",
+    "method": "zwcad_stations",
+    "args": {
+      "handle": "5F"
+    },
+    "result": {
+      "ok": true,
+      "drawing": "Drawing3.dwg",
+      "total": 2,
+      "rows": [
+        {
+          "index": 1,
+          "start": [
+            0.0,
+            0.0
+          ],
+          "end": [
+            20.0,
+            0.0
+          ],
+          "shape": "arc",
+          "angle_rad": 3.141592653589793,
+          "center": [
+            10.0,
+            0.0
+          ],
+          "length": 31.41592653589793,
+          "from_station": 0.0,
+          "to_station": 31.41592653589793
+        },
+        {
+          "index": 2,
+          "start": [
+            20.0,
+            0.0
+          ],
+          "end": [
+            20.0,
+            30.0
+          ],
+          "shape": "line",
+          "angle_rad": 0.0,
+          "center": null,
+          "length": 30.0,
+          "from_station": 31.41592653589793,
+          "to_station": 61.41592653589793
+        }
+      ],
+      "next_offset": null,
+      "length": 61.41592653589793,
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "elevation": 0.0,
+      "note": "입력 기준 측점에서 객체 작성 방향으로 누적. 도면의 공식 측점 및 좌표계와 대조 필요.",
+      "coordinates_basis": "OCS XY",
+      "insunits": 4,
+      "unit": "mm",
+      "basis": "도면 원단위와 그 제곱. INSUNITS는 삽입 단위 설정이며 실제 축척은 별도 확인."
+    }
+  },
+  {
+    "test": "features",
+    "time": "2026-12-18T07:55:29.503+09:00",
+    "method": "zwcad_context",
+    "args": {},
+    "result": {
+      "ok": true,
+      "drawing": "Drawing3.dwg",
+      "insunits": 4,
+      "unit": "mm",
+      "basis": "도면 원단위와 그 제곱. INSUNITS는 삽입 단위 설정이며 실제 축척은 별도 확인.",
+      "total": 7,
+      "offset": 0,
+      "scanned": 7,
+      "next_offset": null,
+      "partial_page": false,
+      "variables": {
+        "WORLDUCS": 1,
+        "UCSNAME": "",
+        "UCSORG": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "UCSXDIR": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "UCSYDIR": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "CANNOSCALE": "1:1",
+        "DIMSCALE": 1.0,
+        "MEASUREMENT": 1,
+        "DWGCODEPAGE": "ansi_949",
+        "DBMOD": 1
+      },
+      "blocks": [
+        {
+          "name": "*Model_Space",
+          "xref": false,
+          "layout": true,
+          "units": 0
+        },
+        {
+          "name": "*Paper_Space",
+          "xref": false,
+          "layout": true,
+          "units": 0
+        },
+        {
+          "name": "*Paper_Space0",
+          "xref": false,
+          "layout": true,
+          "units": 0
+        },
+        {
+          "name": "HJ_TEST_BLOCK",
+          "xref": false,
+          "layout": false,
+          "units": 0
+        },
+        {
+          "name": "HJ_TEST_REF",
+          "xref": true,
+          "layout": false,
+          "units": 4
+        },
+        {
+          "name": "*D|REF1",
+          "xref": false,
+          "layout": false,
+          "units": 0
+        },
+        {
+          "name": "*D|REF2",
+          "xref": false,
+          "layout": false,
+          "units": 0
+        }
+      ],
+      "note": "UCS는 지리좌표계 식별자가 아닙니다. EPSG 및 실제 축척 미확인. 외부참조는 정의만 조회."
+    }
+  },
+  {
+    "test": "features",
+    "time": "2026-12-18T07:55:30.173+09:00",
+    "method": "zwcad_survey",
+    "args": {},
+    "result": {
+      "ok": true,
+      "drawing": "Drawing3.dwg",
+      "complete": true,
+      "scanned": 3,
+      "summary": {
+        "count": 3,
+        "types": {
+          "polyline": 1,
+          "blockreference": 2
+        },
+        "issue_counts": {
+          "OPEN": 1,
+          "BLOCK": 1,
+          "XREF": 1
+        },
+        "layers": 1,
+        "unmapped": 3,
+        "basis": "도면 원단위 단순합. 중복·겹침·공제 미반영. 블록 및 외부참조 내부, 배치 제외. 실제 축척과 분류는 별도 확인.",
+        "duplicate_test": "동일 좌표의 선(역방향 포함), 원, 호, 같은 순서의 경량 폴리선만 비교. 중복 후보 자동 차감 없음.",
+        "scale_verified": false,
+        "insunits": 4,
+        "unit": "mm",
+        "scope": "model",
+        "drawing": "Drawing3.dwg",
+        "time": "2026-12-18T07:55:29+09:00"
+      }
+    }
+  },
+  {
+    "test": "features",
+    "time": "2026-12-18T07:55:30.319+09:00",
+    "method": "zwcad_results",
+    "args": {
+      "section": "blocks"
+    },
+    "result": {
+      "ok": true,
+      "drawing": "Drawing3.dwg",
+      "section": "blocks",
+      "as_of": "2026-12-18T07:55:29+09:00",
+      "total": 2,
+      "rows": [
+        {
+          "handle": "64",
+          "type": "AcDbBlockReference",
+          "layer": "0",
+          "EffectiveName": "HJ_TEST_BLOCK",
+          "Name": "HJ_TEST_BLOCK",
+          "InsertionPoint": [
+            10.0,
+            10.0,
+            0.0
+          ],
+          "color": 256,
+          "Linetype": "ByLayer",
+          "Lineweight": -1,
+          "kind": "blockreference",
+          "visible": true,
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "Rotation": 0.0,
+          "XScaleFactor": 1.0,
+          "YScaleFactor": 1.0,
+          "ZScaleFactor": 1.0,
+          "xref": false
+        },
+        {
+          "handle": "6F",
+          "type": "AcDbBlockReference",
+          "layer": "0",
+          "EffectiveName": "HJ_TEST_REF",
+          "Name": "HJ_TEST_REF",
+          "InsertionPoint": [
+            100.0,
+            100.0,
+            0.0
+          ],
+          "color": 256,
+          "Linetype": "ByLayer",
+          "Lineweight": -1,
+          "kind": "blockreference",
+          "visible": true,
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "Rotation": 0.0,
+          "XScaleFactor": 1.0,
+          "YScaleFactor": 1.0,
+          "ZScaleFactor": 1.0,
+          "xref": true
+        }
+      ],
+      "next_offset": null
+    }
+  },
+  {
+    "test": "features",
+    "time": "2026-12-18T07:55:30.529+09:00",
+    "method": "zwcad_survey",
+    "args": {
+      "scope": "preselected"
+    },
+    "result": {
+      "ok": false,
+      "code": "SELECTION",
+      "message": "선택된 객체가 없습니다."
+    }
+  },
+  {
+    "test": "features",
+    "time": "2026-12-18T07:55:30.746+09:00",
+    "method": "zwcad_forget",
+    "args": {},
+    "result": {
+      "ok": true,
+      "drawing": "Drawing3.dwg",
+      "cleared": true
+    }
+  },
+  {
+    "test": "pick",
+    "time": "2026-12-18T07:56:25.428+09:00",
+    "method": "mcpServerStatus/list",
+    "args": {},
+    "result": {
+      "tools": [
+        "zwcad_forget",
+        "zwcad_apply",
+        "zwcad_export",
+        "zwcad_stations",
+        "zwcad_work",
+        "zwcad_summary",
+        "zwcad_save",
+        "zwcad_compare",
+        "zwcad_plan",
+        "zwcad_survey",
+        "zwcad_entities",
+        "zwcad_context",
+        "zwcad_layers",
+        "zwcad_measure",
+        "zwcad_results"
+      ]
+    }
+  },
+  {
+    "test": "pick",
+    "time": "2026-12-18T07:56:25.600+09:00",
+    "method": "zwcad_summary",
+    "args": {},
+    "result": {
+      "ok": true,
+      "drawing": "Work_20261218_074955_a8d36a5d5213.dwg",
+      "version": "2026",
+      "layers": 7,
+      "model_entities": 15,
+      "editable_work": false,
+      "insunits": 4,
+      "unit": "mm",
+      "basis": "도면 원단위와 그 제곱. INSUNITS는 삽입 단위 설정이며 실제 축척은 별도 확인."
+    }
+  },
+  {
+    "test": "pick",
+    "time": "2026-12-18T07:56:25.807+09:00",
+    "method": "zwcad_survey",
+    "args": {
+      "scope": "preselected"
+    },
+    "result": {
+      "ok": true,
+      "drawing": "Work_20261218_074955_a8d36a5d5213.dwg",
+      "complete": true,
+      "scanned": 1,
+      "summary": {
+        "count": 1,
+        "types": {
+          "polyline": 1
+        },
+        "issue_counts": {},
+        "layers": 1,
+        "unmapped": 1,
+        "basis": "도면 원단위 단순합. 중복·겹침·공제 미반영. 블록 및 외부참조 내부, 배치 제외. 실제 축척과 분류는 별도 확인.",
+        "duplicate_test": "동일 좌표의 선(역방향 포함), 원, 호, 같은 순서의 경량 폴리선만 비교. 중복 후보 자동 차감 없음.",
+        "scale_verified": false,
+        "insunits": 4,
+        "unit": "mm",
+        "scope": "preselected",
+        "drawing": "Work_20261218_074955_a8d36a5d5213.dwg",
+        "time": "2026-12-18T07:56:25+09:00"
+      }
+    }
+  },
+  {
+    "test": "pick",
+    "time": "2026-12-18T07:56:25.835+09:00",
+    "method": "zwcad_results",
+    "args": {
+      "section": "layers"
+    },
+    "result": {
+      "ok": true,
+      "drawing": "Work_20261218_074955_a8d36a5d5213.dwg",
+      "section": "layers",
+      "as_of": "2026-12-18T07:56:25+09:00",
+      "total": 1,
+      "rows": [
+        {
+          "layer": "HJ_BOUNDARY",
+          "count": 1,
+          "types": {
+            "polyline": 1
+          },
+          "unmeasured": 0,
+          "measurement_errors": 0,
+          "length": 3000.0,
+          "length_count": 1,
+          "area": 500000.0,
+          "area_count": 1
+        }
+      ],
+      "next_offset": null
+    }
+  }
+]
