@@ -28,7 +28,7 @@ class V5(unittest.TestCase):
         with self.assertRaises(c.Issue) as ex:run(s,tool,a)
         self.assertEqual(ex.exception.code,code)
     def test_tools(self):
-        self.assertEqual(len(c.TOOLS),24)
+        self.assertEqual(len(c.TOOLS),29)
         from jsonschema import Draft202012Validator as V
         for tool in c.TOOLS:V.check_schema(tool["inputSchema"])
         schema=c.BY_NAME["zwcad_budget"]["inputSchema"]

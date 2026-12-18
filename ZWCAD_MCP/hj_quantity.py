@@ -22,7 +22,7 @@ def read_entity(c,e,layer_state,doc):
         except Exception:r["bulges"]=None
     if k in ("circle","arc","blockreference","insert","text","mtext"):
         r["normal"]=c.optional(e,"Normal")
-    if k in ("text","mtext"):r["TextString"]=str(e.TextString);r.pop("text_truncated",None)
+    if k in ("text","mtext"):r.update(Height=c.optional(e,"Height"),Rotation=c.optional(e,"Rotation"));r["TextString"]=str(e.TextString);r.pop("text_truncated",None)
     if k=="arc":
         for p in ("StartAngle","EndAngle","TotalAngle"):r[p]=c.optional(e,p)
     if k in ("blockreference","insert","externalreference","minsertblock"):

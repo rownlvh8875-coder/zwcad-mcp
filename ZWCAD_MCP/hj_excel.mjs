@@ -11,7 +11,7 @@ const sheets=new Map(tables.map(t=>[t.name,wb.worksheets.add(t.name)]));
 const col=i=>String.fromCharCode(66+i);
 const n=d.tables[0].rows.length+6;
 const ranges=[];
-const rank=n=>["공구 물량","공사비 내역","공구 손익","수주 손익","원가 민감도"].indexOf(n);
+const rank=n=>["공구 물량","공사비 내역","공구 손익","수주 손익","원가 민감도","지분 손익","구성사 손익"].indexOf(n);
 const endOf=n=>6+tables.find(v=>v.name===n).rows.length;
 const span=(n,c)=>"'"+n+"'!$"+c+"$7:$"+c+"$"+endOf(n);
 for(const t of [d.tables[0],...tables.slice(0,-1).sort((a,b)=>rank(a.name)-rank(b.name))]){
@@ -67,17 +67,34 @@ for(const t of [d.tables[0],...tables.slice(0,-1).sort((a,b)=>rank(a.name)-rank(
     if(t.note)for(const i of numeric){
       const h=t.header[i],target=r(col(i)+"7:"+col(i)+end);
       if(h.endsWith(" 원"))target.setNumberFormat("#,##0;[Red](#,##0);0");
-      if(h.endsWith("률")||h==="간접비율")target.setNumberFormat("0.00%;[Red](0.00%);0.00%");
+      if(h.endsWith("률")||h.endsWith("율"))target.setNumberFormat("0.00%;[Red](0.00%);0.00%");
       if(h.includes("곡률 1"))target.setNumberFormat("0.00000000");
       if((t.name==="공사비 내역"&&h==="수량")||(t.name==="분할 검산"&&h==="잔차"))target.setNumberFormat("#,##0.000000");
     }
     const edit=addr=>{r(addr).format.fill="#E6F0FF";r(addr).format.font={name:font,color:"#1456A0",bold:true,size:10}};
     const put=(column,j,expr)=>{r(column+j).formulas=[["="+expr]]};
     if(t.name==="공사비 내역")edit("G7:H"+end);
-    if(t.name==="공구 손익"){edit("E7:E"+end);edit("G7:G"+end)}
-    if(t.name==="원가 민감도")edit("B7:B"+end);
+    if(t.name==="공구 손익"&&!sheets.has("연동 정보")){edit("E7:E"+end);edit("G7:G"+end)}
+    if(t.name==="원가 민감도"&&!sheets.has("연동 정보"))edit("B7:B"+end);
     if(t.name==="수주 손익"){r("B7:J7").format.fill="#D7F1EB";r("B7:J7").format.font={name:font,size:11,bold:true,color:teal}}
     for(let j=7;j<=end;j++){
+      if(t.name==="지분 손익"){
+        const row=t.rows[j-7],lot=row[21],last=row[23]==="예";
+        let start=j;
+        while(start>7&&t.rows[start-8][21]===lot)start--;
+        for(const [col,src] of [["E","C"],["F","H"]]){
+          const base="'공구 손익'!"+src+lot;
+          put(col,j,last?base+(start===j?"":"-SUM("+col+start+":"+col+(j-1)+")"):"ROUND("+base+"*D"+j+",0)");
+        }
+        for(const [col,expr] of Object.entries({N:"ROUND(F@*H@*G@,0)",O:"ROUND(N@*I@,0)",P:"ROUND((F@+N@)*J@,0)",
+          Q:"ROUND(P@*K@*L@/12,0)",R:"ROUND(P@*M@,0)",S:"E@+O@",T:"F@+N@+Q@+R@",U:"S@-T@",V:'IF(S@=0,"",U@/S@)'}))put(col,j,expr.replaceAll("@",String(j)));
+      }
+      if(t.name==="구성사 손익"){
+        for(const [col,src] of Object.entries({C:"E",D:"F",E:"N",F:"O",G:"Q",H:"R",I:"S",J:"T",K:"U"})){
+          put(col,j,"SUMIFS("+span("지분 손익",src)+","+span("지분 손익","X")+",$M"+j+")");
+        }
+        put("L",j,'IF(I'+j+'=0,"",K'+j+'/I'+j+')');
+      }
       if(t.name==="공사비 내역"){
         const key=t.rows[j-7][1],isQty=key==="공구 물량";
         put("F",j,"ROUND(SUMIFS("+span(key,isQty?"E":"D")+","+span(key,isQty?"J":"F")+",$K"+j+"),6)");

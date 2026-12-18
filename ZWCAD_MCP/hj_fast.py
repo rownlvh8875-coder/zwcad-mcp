@@ -18,7 +18,7 @@ class ReadProxy:
                     return dynamic.Dispatch(self.raw).GetBulge(i)
             self.values[key]=bulge
             return bulge
-        if key=="GetBoundingBox":
+        if key in ("GetBoundingBox","GetText"):
             from win32com.client import dynamic
             return getattr(dynamic.Dispatch(self.raw),key)
         if key.startswith("_"):raise AttributeError(key)

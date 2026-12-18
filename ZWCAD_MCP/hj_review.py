@@ -83,7 +83,9 @@ def brief(s,title):
         checks=[v for v in s.get("split_checks",[]) if v["unit"]==unit]
         if checks:
             totals.append(dict(unit=unit,**{k:math.fsum(v[k] for v in checks) for k in ("original","assigned","outside","border")}))
-    return dict(title=title,allocation=summary,checks=totals,profile=s.get("profile"),transitions=s.get("transitions",[]),
+    return dict(title=title,ourTerms=[x for x in s.get("finance_lines",[]) if x["name"]==s["finance_summary"]["ours"]["name"]],consortium=s.get("finance_summary"),members=s.get("member_totals",[]),
+                checks_design=s.get("standards"),design_flags=[v for v in s.get("standard_rows",[]) if v["status"]!="충족"],
+                read_count=len(s.get("applied_cells",[])),allocation=summary,checks=totals,profile=s.get("profile"),transitions=s.get("transitions",[]),
                 budget=s.get("budget"),finance=s.get("budget_lots",[]),scenarios=s.get("scenarios",[]),drawing=s["drawing"],time=s["time"],rail=r,alignment=s["rail_lots"],lots=s["lots"],
                 scale=summary["scale"],ref=refs,unmapped=len(ignored),unmapped_rail=sum(v["path"] in paths for v in ignored),
                 issues=summary["issues"],unused=len(summary["unused_rules"]),assigned=summary["assigned"],
@@ -92,9 +94,12 @@ def brief(s,title):
                 scope=s["scope"],filtered=bool(s["options"].get("layers") or s["options"].get("box")),
                 segments=[{k:r[k] for k in ("index","from_m","to_m","length_m","turn","radius_m","heading_change_deg")} for r in s["rail_segments"]])
 
-def generate(c,s,a):
-    c.require("rail" in s and s.get("lots"),"REVIEW","같은 분석에서 공구 물량과 노선을 먼저 확정하세요.")
-    data=brief(s,a["title"])
+def generate(c,s,a,prepared=None,assets=None,destination=None):
+    if prepared is None:
+        c.require("rail" in s and s.get("lots"),"REVIEW","같은 분석에서 공구 물량과 노선을 먼저 확정하세요.")
+        data=brief(s,a["title"])
+    else:data=prepared
+    c.require(len(data["members"])<=6 and len(data["design_flags"])<=70,"REVIEW_SIZE","보고서 한도는 구성사 6개, 설계 확인 항목 70건입니다. Excel을 사용하세요.")
     c.require(len(data["finance"])<=6 and len(data["transitions"])<=60,"REVIEW_SIZE","손익은 공구 6개, 완화곡선은 60개까지 지원합니다.")
     c.require(len(data["alignment"])<=6 and len(data["lots"])<=60 and len(data["segments"])<=120 and
               sum(len(v["structures"]) for v in data["alignment"])<=60,"REVIEW_SIZE","보고서 한도는 공구 6개, 물량·구조물 각 60행, 선형 120구간입니다. 범위를 좁히거나 Excel로 출력하세요.")
@@ -105,17 +110,23 @@ def generate(c,s,a):
     base=Path.home()/"Documents/ZWCAD_MCP/Reports"
     c.require(base.resolve().is_relative_to(Path.home().resolve()),"PATH","보고서 폴더를 확인하세요.")
     base.mkdir(exist_ok=True,parents=True)
-    folder=base/(c.now().strftime("%Y%m%d_%H%M%S_")+c.new_id()[:12])
+    folder=destination or base/(c.now().strftime("%Y%m%d_%H%M%S_")+c.new_id()[:12])
     import pymupdf
     with tempfile.TemporaryDirectory(dir=base) as temp:
         td=Path(temp)
-        omitted=draw_route(s,td)
-        data["omitted_labels"]=omitted
-        files=["review.pptx","review.pdf","rail.pdf","rail.png"]
-        if data["profile"]:
-            import hj_profile_plot
-            hj_profile_plot.draw(s,td)
-            files.extend(["profile.pdf","profile.png"])
+        files=["review.pptx","review.pdf"]
+        if assets:
+            omitted=data.get("omitted_labels",0)
+            for name in (["rail.png","profile.png"] if data.get("profile") else ["rail.png"]):
+                shutil.copyfile(assets/name,td/name)
+        else:
+            omitted=draw_route(s,td)
+            data["omitted_labels"]=omitted
+            files.extend(["rail.pdf","rail.png"])
+            if data["profile"]:
+                import hj_profile_plot
+                hj_profile_plot.draw(s,td)
+                files.extend(["profile.pdf","profile.png"])
         env={k:v for k,v in os.environ.items() if k.upper() in ("SYSTEMROOT","WINDIR","USERPROFILE","TEMP","TMP","LOCALAPPDATA","APPDATA")}
         cmd=[str(exe),str(home/"hj_review.mjs")]
         try:
@@ -136,4 +147,4 @@ def generate(c,s,a):
         folder.mkdir(exist_ok=False)
         for f in files:shutil.copyfile(td/f,folder/f)
     return dict(folder=folder.relative_to(Path.home()).as_posix(),files=sorted(f.name for f in folder.iterdir()),slides=slides,
-                omitted_boundary_labels=omitted,as_of=s["time"],note="편집 가능한 표와 평면도 이미지. 검토 PDF는 슬라이드 미리보기입니다. 공구·노선 집계는 별도 검토하세요.")
+                omitted_boundary_labels=omitted,as_of=data["time"],note="편집 가능한 표와 평면도 이미지. 검토 PDF는 슬라이드 미리보기입니다. 공구·노선 집계는 별도 검토하세요.")

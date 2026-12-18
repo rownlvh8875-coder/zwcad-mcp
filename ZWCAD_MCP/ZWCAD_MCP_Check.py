@@ -9,7 +9,7 @@ def run():
     report={"time":m.now().isoformat(timespec="seconds"),"ok":False,"version":m.VERSION}
     cfg=install.parse((root/"config.toml").read_bytes())["mcp_servers"].get("zwcad")
     files=install.package(Path(__file__).resolve().parent)
-    dst=root/"zwcad_mcp"/("v5_"+install.digest(files))/"ZWCAD_MCP_2026.py"
+    dst=root/"zwcad_mcp"/("v6_"+install.digest(files))/"ZWCAD_MCP_2026.py"
     if cfg!=install.settings(dst) or install.package(dst.parent)!=files:
         return dict(report,error="등록 경로 또는 설치본 불일치. install.py로 점검하세요.")
     report["registered"]=True

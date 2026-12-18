@@ -133,7 +133,7 @@ def verify(app,doc,ids,dest,extra=None):
     did=call("summary")["drawing_id"]
     ctx=call("context",limit=100)
     assert ctx["next_offset"] is None and sum(w["xref"] is True for w in ctx["blocks"])==1
-    r=call("survey",references="loaded_xrefs",conversion=dict(verified=True,metres_per_unit=.001))
+    r=call("survey",capture_tables=True,references="loaded_xrefs",conversion=dict(verified=True,metres_per_unit=.001))
     while not r["complete"]:r=call("survey",resume=r["resume"])
     sid=r["snapshot"]
     def rows(key):return call("results",snapshot=sid,section=key,limit=100)["rows"]

@@ -76,17 +76,44 @@ text(front,"Date",d.time.slice(0,10).replaceAll("-",". "),box(80,608,900,39),{..
 notes(front,"어떤 구간과 물량이 이번 검토 범위에 들어가는지 먼저 확인합니다.","도면에서 확인한 기하와 지정한 공구 및 구조물 구간을 기준으로 합니다.");
 const money=v=>(v/1e8).toLocaleString("ko-KR",{minimumFractionDigits:2,maximumFractionDigits:2});
 const margin=v=>(100*v).toFixed(2)+"%";
+const fin=d.consortium;
+if(fin){
+ const ours=fin.ours,overall=fin.project;
+ const tag=d.budget.scenario==="example"?"가상 조건":"입력 조건";
+ const subtitle=(d.revision!=null?"   /   단가 반영 "+d.revision+"회":"");
+ const f=page(ours.name+"의 조정 수익률은 "+margin(ours.margin)+"입니다",
+   "물가변동과 금융비용을 반영한 "+ours.name+" 예상이익은 "+money(ours.profit_won)+"억원입니다"+subtitle,
+   tag+" 기준입니다. 공구별 지분을 적용했으며 수익률의 분모는 각 구성사의 조정 공사비입니다.",
+   "구성사마다 공구별 지분과 금융조건이 다르므로 전체 수익률과 다를 수 있습니다.",fin.basis+" / 지분 손익 및 구성사 손익 시트.");
+ const row=v=>[v.name||"전체",money(v.revenue_won),money(v.cost_won),money(v.profit_won),v.margin==null?"해당 없음":margin(v.margin)];
+ table(f,["구성사","조정 공사비 (억원)","총원가 (억원)","이익 (억원)","수익률"],[...d.members.map(row),row(overall)],[208,262,232,234,212],["left"],true);
+ const b=page(ours.name+"의 이익 변동 내역",
+   "당초 예상이익 "+money(ours.baseline_profit)+"억원에서 물가변동과 금융비용을 반영했습니다",
+   "물가 보전액은 입력한 보전율을 적용한 가정값입니다. 금융비용은 단리 이자와 일회성 수수료의 합계입니다.",
+   "발주처의 실제 조정 요건과 기성 수령 일정은 계약서에서 따로 확인합니다.",fin.basis+" / 구성사 손익 시트.");
+ const effects=[["기초 예상이익",v=>v.baseline_profit],["원가 물가변동 효과",v=>-v.rise],["공사비 조정 효과",v=>v.refund],["차입 이자",v=>-v.interest],["금융 수수료",v=>-v.charge],["최종 예상이익",v=>v.profit_won]];
+ table(b,["구분",ours.name+" (억원)","공동수급체 전체 (억원)"],effects.map(([n,fn])=>[n,money(fn(ours)),money(fn(overall))]),[390,323,435],["left"],true);
+ const a=d.ourTerms;
+ const h=page(ours.name+"의 공구별 지분과 자금 조건",
+   "평균 차입액은 "+money(ours.debt)+"억원이고 금융비용은 "+money(ours.financing)+"억원입니다",
+   "물가율은 기간 전체에 대한 누적 변동률입니다. 대상률은 당초 원가 중 물가변동의 영향을 받는 비율입니다.",
+   "공구별 원가와 공사비에 동일 지분을 적용했습니다. 원 단위 반올림 차이는 마지막 참여사에 배정됩니다.",fin.basis+" / 지분 손익 시트.");
+ table(h,["공구","지분","누적 물가율","대상률","보전율","조정 이익 (억원)"],
+   a.map(v=>[v.lot,margin(v.share),margin(v.inflation),margin(v.exposure),margin(v.recovery),money(v.profit_won)]),
+   [155,155,199,178,174,287],["left"]);
+ if(a.length<=4)text(h,"Borrowing","차입률 "+margin(a[0].borrow)+"   /   연이율 "+margin(a[0].annual)+"   /   "+fmt(a[0].months)+"개월   /   수수료율 "+margin(a[0].fee),box(68,575,1130,48),style(17,teal,true));
+}
 if(d.budget){
  const b=d.budget,tag=b.scenario==="example"?"가상 단가":"입력 단가";
  const scope=tag+" · 부가세 제외 · "+(b.structures?"공구 물량과 구조물 연장":"공구 물량")+(b.partial?" · 일부 물량 제외":"");
- const f=page("예상수익률은 "+margin(b.margin)+"입니다",
+ const f=page((fin?"조정 전 전체 수익률은 ":"예상수익률은 ")+margin(b.margin)+"입니다",
   "공사비 "+money(b.revenue_won)+"억원에서 실행원가 "+money(b.cost_won)+"억원을 빼면 예상이익은 "+money(b.profit_won)+"억원입니다",
   scope+" 기준입니다. 예상수익률은 예상이익을 공사비로 나눈 값입니다.",
   "공구별 수익률 차이와 산출에서 빠진 공종을 검토합니다. 공사비와 원가는 원 단위로 계산한 뒤 억원으로 표시했습니다.",
   b.basis+" / 공사비 내역과 공구 손익 시트. 직접비에 간접비, 고정비를 더했습니다.");
  const row=v=>[v.lot||"전체",money(v.revenue_won),money(v.cost_won),money(v.profit_won),margin(v.margin)];
  table(f,["공구","공사비 (억원)","실행원가 (억원)","예상이익 (억원)","수익률"],[...d.finance.map(row),row(b)],[190,235,250,250,223],["left"],true);
- const costs=page("실행원가 구성",
+ const costs=page(fin?"조정 전 실행원가 구성":"실행원가 구성",
    "직접비 "+money(b.direct_won)+"억원, 간접비 "+money(b.indirect_won)+"억원, 고정비 "+money(b.fixed_won)+"억원을 반영했습니다",
    scope+" 기준입니다. 간접비는 공구별 직접비에 간접비율을 곱한 값입니다.",
    "고정비가 직접비와 겹치지 않는지 확인합니다.",b.basis+" / 공구 손익 및 수주 손익 시트.");
@@ -95,7 +122,7 @@ if(d.budget){
    [...d.finance.map(cr),cr(b)],[171,208,151,210,204,204],["left"],true);
  if(d.scenarios.length>1)chunks(d.scenarios,7,(rows,suffix)=>{
    const h=b.cost_won>0?(b.profit_won>=0?"실행원가가 "+margin(b.profit_won/b.cost_won)+" 오르면":"실행원가가 "+margin(-b.profit_won/b.cost_won)+" 내려가면")+" 손익분기점에 도달합니다":"실행원가가 0원이므로 손익분기 변동률을 표시하지 않았습니다";
-   const pg=page("실행원가 변동에 따른 손익"+suffix,h,scope+" 기준입니다. 공사비를 고정하고 실행원가 총액만 조정했습니다.",
+   const pg=page((fin?"조정 전 원가 민감도":"실행원가 변동에 따른 손익")+suffix,h,scope+" 기준입니다. 공사비를 고정하고 실행원가 총액만 조정했습니다.",
    "수익률과 원가 변동률의 분모는 각각 공사비와 실행원가입니다.",b.basis+" / 원가 민감도 시트.");
    table(pg,["원가 변동률","공사비 (억원)","실행원가 (억원)","예상이익 (억원)","수익률"],
      rows.map(v=>[(v.change>0?"+":"")+margin(v.change),money(v.revenue_won),money(v.cost_won),money(v.profit_won),margin(v.margin)]),
@@ -164,7 +191,7 @@ if(d.profile){
     ["캔트 변화율 절댓값",fmt(v.max_cant_rate_mm_s)+" mm/s","설정 캔트의 초당 변화량 최댓값"]
  ],[326,282,540],["left","right","left"]);
  chunks(d.transitions,7,(rows,suffix)=>{
-   const pg=page("클로소이드 완화곡선"+suffix,
+   const pg=page("완화곡선의 선형 곡률 분석"+suffix,
       "완화구간은 "+v.transitions+"개, 총 "+fmt(v.transition_length_m)+"m이며 곡률이 불연속인 지점은 "+v.curvature_jumps+"곳입니다",
       "좌곡선은 양수, 우곡선은 음수입니다. 반경은 m 단위이며 회전각 차이는 원래 선형과 비교한 값입니다.",
       "완화구간의 측점 길이는 전체 노선에 다시 더하지 않습니다. 별도 좌표 설계가 필요합니다.",v.basis+" / 완화곡선 시트.");
@@ -172,6 +199,28 @@ if(d.profile){
    table(pg,["시점 (m)","종점 (m)","반경 변화","길이 (m)","A (m)","회전각 차이 (°)"],
       rows.map(t=>[fmt(t.from_m),fmt(t.to_m),rad(t.start_radius_m)+" → "+rad(t.end_radius_m),fmt(t.length_m),fmt(t.A_m),fmt(t.delta_deg)]),
       [170,173,248,159,152,246],["right","right","center"]);
+ });
+}
+if(d.checks_design){
+ const v=d.checks_design,counts=v.counts;
+ const check=page("철도 설계기준 예비 검토",
+   "선정 항목 "+v.checked+"건 중 충족 "+(counts["충족"]||0)+"건, 미충족 "+(counts["미충족"]||0)+"건, 확인 필요 "+(counts["확인 필요"]||0)+"건입니다",
+   "국토교통부고시 제2025-244호 제6~11조 중 선정 항목입니다. 전체 판정에는 원설계와 적용 조건 확인이 필요합니다.",
+   "확인되지 않은 조건은 충족으로 처리하지 않았습니다. 적용판과 예외 사유를 먼저 대조합니다.",v.source+" / 기준 검토 시트");
+ table(check,["대조 조건","입력 또는 결과"],[
+    ["대상","일반 신설 본선"+(v.scope==="ordinary_new_main"?"":" 외 구간")],
+    ["도상과 용도",(v.track==="ballast"?"자갈도상":"콘크리트도상")+" · "+({mixed:"여객·화물 혼용",passenger:"여객 전용",emu:"전기동차 전용"})[v.service]],
+    ["설계속도",fmt(v.design_kmh)+" km/h"],["저속 열차",v.slowest_kmh==null?"미확인":fmt(v.slowest_kmh)+" km/h"],
+    ["설계표 입력",d.read_count?"도면에서 판독한 셀 "+d.read_count+"개":"별도 확인한 입력표"]
+ ],[404,744],["left","left"]);
+ chunks(d.design_flags,7,(items,suffix)=>{
+   const flags=page("설계 검토가 필요한 항목"+suffix,
+     "미충족 구간은 원설계와 대조하고 미확인 항목은 적용 근거를 확인해야 합니다",
+     "측점은 종단교점 또는 검토 구간의 시작 위치입니다. 상세 수치와 근거는 Excel 기준 검토 시트에 있습니다.",
+     "예외 적용 가능성은 근거 문서와 대조한 후 판단합니다.",v.source+" / 기준 검토 시트");
+   table(flags,["조문","항목","측점 (m)","계산·확인값","기준","결과"],
+     items.map(t=>[t.article,t.subject,t.station_m==null?"전체":fmt(t.station_m),typeof t.actual==="number"?fmt(t.actual):t.actual||"미확인",t.limit,t.status]),
+     [143,230,137,217,251,170],["left","left","right","left","left","center"]);
  });
 }
 if(d.checks.length){

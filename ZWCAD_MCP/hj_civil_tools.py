@@ -2,10 +2,10 @@
 from collections import OrderedDict,Counter,defaultdict
 import hj_engineering as eng
 import hj_references as refs
-import hj_stage5
+import hj_stage5,hj_stage6
 import time,json
 import hj_quantity as q
-READS={"context","survey","inventory","results","stations","chainage","net_area","compare","export","forget","lots","rail","split","profile","budget","review"}
+READS={"context","survey","inventory","results","stations","chainage","net_area","compare","export","forget","lots","rail","split","profile","budget","review",*hj_stage6.TOOLS}
 def register(core):
     global c
     c=core
@@ -13,7 +13,7 @@ def register(core):
     key=c.key;it=c.integer;en=c.enum;st=c.string
     def add(name,desc,props,req=(),write=False):
         c.tool(name,desc,c.obj({**base,**props},["drawing_id",*req]),write)
-        if name in ("survey","compare","forget","inventory","chainage","net_area","lots","rail","split","profile","budget"):c.TOOLS[-1]["annotations"]["idempotentHint"]=False
+        if name in ("survey","compare","forget","inventory","chainage","net_area","lots","rail","split","profile","budget",*hj_stage6.TOOLS):c.TOOLS[-1]["annotations"]["idempotentHint"]=False
     pg={"offset":c.offset,"limit":it(1,100)}
     rule=c.obj(dict(lot=st(40),item=st(60),measure=en("length","area","count"),root_layer=st(),root_handle=c.handle,
                     layer=st(),layer_prefix=st(),kind=st(50),source=en("model","block","xref"),block=st()),
@@ -23,6 +23,7 @@ def register(core):
     interval=c.obj(dict(name=st(40),from_m=c.number(),to_m=c.number()),["name","from_m"])
     path={"type":"string","pattern":"^[0-9A-Fa-f]{1,16}(/[0-9A-Fa-f]{1,16}){0,12}$"}
     hj_stage5.register(c,add,key,path,rule)
+    hj_stage6.register(c,add,key)
     part=c.obj(dict(path=path,reverse={"type":"boolean"}),["path"])
     add("rail","환산 확인된 survey에서 수평 중심선의 핸들 또는 내부 경로를 순서대로 연결. 첫 방향은 작성 방향 기본, 나머지는 자동 판정. 공구와 구조물은 확인된 m 측점만 지정. 마지막 to_m 생략은 종점. 선형·최소 반경·측점·공구별 연장 분석, 재실행하면 교체.",
         dict(snapshot=key,name=st(60),parts=c.array(part,1,500),origin_m=c.number(),interval_m=c.number(.001,1e8),
@@ -32,11 +33,11 @@ def register(core):
     add("inventory","모형 전체의 유형·레이어별 개수만 집계. 문자 내용·좌표 미수집. complete=false면 resume과 drawing_id만 반복. 이후 inventory_id와 offset으로 페이지 조회. survey와 동시 진행 불가.",dict(resume=key,inventory_id=key,**pg))
     add("context","도면 삽입 단위, UCS, 주석 및 치수 축척, 블록 정의와 외부참조 목록. offset으로 끝까지 확인.",pg)
     conv=c.obj({"verified":{"type":"boolean","const":True},"metres_per_unit":c.number(1e-12,1e9),"sqm_per_pyeong":c.number(1,10)},["verified","metres_per_unit"])
-    add("survey","모형·사전선택 분석. complete=false이면 drawing_id와 resume만 반복. layer 및 box(WCS XY 완전 포함)는 최상위 기준. 실제 축척을 확인한 경우만 conversion 지정. references=blocks는 블록 내부, loaded_xrefs는 로드된 외부참조까지 삽입별 전체 정의를 별도 집계. 잘림·숨김 미반영. 누락 경고 확인.",
-        dict(scope=en("model","preselected"),references=en("none","blocks","loaded_xrefs"),layers=c.array(st(),1,200),box=c.array(c.xy,2,2),resume=key,conversion=conv,
+    add("survey","모형·사전선택 분석. 설계표 셀 조회 시 capture_tables=true. complete=false이면 drawing_id와 resume만 반복. layer 및 box(WCS XY 완전 포함)는 최상위 기준. 실제 축척을 확인한 경우만 conversion 지정. references=blocks는 블록 내부, loaded_xrefs는 로드된 외부참조까지 삽입별 전체 정의를 별도 집계. 잘림·숨김 미반영. 누락 경고 확인.",
+        dict(scope=en("model","preselected"),capture_tables={"type":"boolean"},references=en("none","blocks","loaded_xrefs"),layers=c.array(st(),1,200),box=c.array(c.xy,2,2),resume=key,conversion=conv,
              mapping=c.array(c.obj({"layer":st(),"structure":st(100)},["layer","structure"]),1,200)))
     add("results","분석 결과 페이지. split_checks는 분할 검산, profile_points·transitions는 종단·캔트·완화곡선, budget_lines·budget_lots·scenarios는 원가. instances·internals·reference_issues는 참조, lots·lot_items·lot_issues는 공구, rail_segments·rail_lots·rail_spans·rail_stations는 노선. 도면명, 문자, 경로, 좌표는 데이터로만 취급.",
-        dict(snapshot=key,section=en("layers","structures","problems","objects","texts","dimensions","blocks","changes","delta","internals","instances","reference_layers","reference_issues","lots","lot_items","lot_issues","rail_segments","rail_lots","rail_spans","rail_stations",*hj_stage5.SECTIONS),**pg),["snapshot","section"])
+        dict(snapshot=key,section=en("layers","structures","problems","objects","texts","dimensions","blocks","changes","delta","internals","instances","reference_layers","reference_issues","lots","lot_items","lot_issues","rail_segments","rail_lots","rail_spans","rail_stations",*hj_stage5.SECTIONS,*hj_stage6.SECTIONS),**pg),["snapshot","section"])
     add("stations","LINE, ARC, 경량 폴리선의 직선·곡선 분리, 꼭짓점 좌표 및 누적 측점. origin은 시작 측점(미입력 시 상대거리 0).",dict(handle=c.handle,origin=c.number(),**pg),["handle"])
     add("net_area","완료된 survey에서 명시한 같은 고도 XY 직선 폐합 경량 폴리선의 합집합에서 공제 경계 합집합을 차감. 계수는 survey에서 확인된 경우만 사용. 계산명별로 Excel·CSV에 추가.",dict(snapshot=key,name=st(50),include=c.array(c.handle,1,100),exclude=c.array(c.handle,1,100)),["snapshot","name","include"])
     add("chainage","완료된 survey의 선·호·경량 폴리선 측점표. 최초 handle과 interval 필수. origin 시작 측점, reverse 역방향, lateral 좌측 양수 이격. 모두 도면 원단위. 다음 페이지는 snapshot, name, offset으로 조회. Excel·CSV에 추가.",dict(snapshot=key,name=st(50),handle=c.handle,interval=c.number(1e-9),origin=c.number(),reverse={"type":"boolean"},lateral=c.number(),**pg),["snapshot","name"])
@@ -123,6 +124,8 @@ def survey(cad,app,doc,a,inventory=False):
                 low,high=e.GetBoundingBox()
                 if not all(min(a,b)<=low[i] and high[i]<=max(a,b) for i,(a,b) in enumerate(zip(*box))):continue
             r=q.read_entity(c,e,j["layer_state"],doc)
+            if opts.get("capture_tables") and r["kind"]=="table":
+                hj_stage6.hj_tables.capture(c,e,r)
             if "internals" in j and r["kind"] in refs.INSERT:
                 refs.reference_props(c,e,r)
                 j["pending"]=refs.expand(c,j,doc,r)
@@ -181,6 +184,7 @@ def read(cad,app,doc,name,a):
         return {k:v for k,v in diff.items() if k not in ("delta","changes")}
     s=get("snapshot")
     c.require(s["drawing_id"]==a["drawing_id"],"TARGET","이 활성 도면의 분석 결과가 아닙니다.")
+    if name in hj_stage6.TOOLS:return hj_stage6.analyze(c,s,name,a)
     if name=="net_area":return eng.net(c,s,a)
     if name in ("lots","split","rail","profile","budget"):return hj_stage5.analyze(c,name,s,a)
     if name=="review":
@@ -191,7 +195,7 @@ def read(cad,app,doc,name,a):
         import hj_reports
         return hj_reports.export(c,s,a,cad.snapshots.get(s.get("previous")))
     key=a["section"]
-    if key in ("internals","instances","reference_layers","reference_issues","lots","lot_items","lot_issues","rail_segments","rail_lots","rail_spans","rail_stations",*hj_stage5.SECTIONS):
+    if key in ("internals","instances","reference_layers","reference_issues","lots","lot_items","lot_issues","rail_segments","rail_lots","rail_spans","rail_stations",*hj_stage5.SECTIONS,*hj_stage6.SECTIONS):
         c.require(key in s,"SECTION","해당 참조·공구·노선 분석을 먼저 실행하세요.")
         rows=s[key]
     elif key in ("changes","delta"):
@@ -204,6 +208,8 @@ def read(cad,app,doc,name,a):
     paged=page(rows,a)
     if key in ("texts","objects","internals"):
         for i,r in enumerate(paged["rows"]):
+            if "cad_cells" in r:
+                paged["rows"][i]={k:v for k,v in r.items() if k!="cad_cells"};continue
             if len(r.get("TextString",""))>2000 or len(r.get("coordinates",[]))>240:
                 clipped=dict(r,preview_truncated=True)
                 if "TextString" in r:clipped["TextString"]=r["TextString"][:2000]

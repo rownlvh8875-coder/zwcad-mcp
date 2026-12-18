@@ -8,6 +8,8 @@ ISSUES={"OUTSIDE":"공구 밖 잔량","SHARED":"공유선 제외","UNMAPPED":"�
 def add(s,tables):
     def sheet(name,header,rows,note):
         if rows:tables.append(dict(name=name,header=header.split("/"),rows=rows,note=note))
+    import hj_stage6
+    hj_stage6.sheets(s,sheet)
     import hj_stage5_tables
     hj_stage5_tables.add(s,sheet)
     if "internals" in s:

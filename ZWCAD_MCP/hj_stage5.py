@@ -33,4 +33,6 @@ def analyze(c,name,s,a):
     if name=="lots":stale.extend(("split_checks","zones"))
     if name=="rail":stale.extend(("profile","profile_points","vertical_segments","transitions","cant_input","vertical_input"))
     for k in stale:s.pop(k,None)
+    import hj_stage6
+    hj_stage6.invalidate(s,name)
     return result

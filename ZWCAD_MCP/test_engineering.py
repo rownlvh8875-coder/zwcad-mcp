@@ -95,7 +95,7 @@ class TestEngineering(unittest.TestCase):
         self.assertRaises(ValueError,eng.station_rows,dict(arc,normal=[0,1,0]),0,1)
     def test_schema(self):
         from jsonschema import Draft202012Validator
-        self.assertEqual(len(m.TOOLS),24)
+        self.assertEqual(len(m.TOOLS),29)
         for t in m.TOOLS:Draft202012Validator.check_schema(t["inputSchema"])
         self.assertEqual(rep.clean(" =bad"),"' =bad")
 if __name__=="__main__":unittest.main(verbosity=2)
