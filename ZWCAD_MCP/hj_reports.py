@@ -54,6 +54,8 @@ def data(s):
                 rows=[[r.get("before_handle",r["handle"] if r["before_layer"] else None),r.get("after_handle",r["handle"] if r["after_layer"] else None),
                        {"added":"추가","removed":"삭제","modified":"변경","unsupported":"미지원","ambiguous":"중복 후보"}[r["status"]],r["before_layer"],r["after_layer"],", ".join(r["fields"]),
                        "형상" if d["method"]=="geometry" else "핸들"] for r in d["changes"]])])
+    import hj_ledgers
+    hj_ledgers.add(s,tables)
     for t in tables:t["rows"]=[[clean(v) for v in row] for row in t["rows"]]
     return dict(tables=tables,source=clean(s["drawing"]),unit=s["unit"],time=s["time"],scope=s["scope"],
                 previous=clean(s.get("diff",{}).get("before","")),filtered=bool(s["options"].get("box") or s["options"].get("layers")))
@@ -63,8 +65,8 @@ def excel(c,d,folder):
     exe=RUNTIME/"bin/node.exe"
     c.require(exe.is_file() and (home/"node_modules").exists() and (home/"node_modules").samefile(RUNTIME/"node_modules"),
               "RUNTIME","Codex 로컬 Node 번들 확인 후 설치를 다시 실행하세요.")
-    c.require(len(d["tables"][0]["rows"])<=20000 and all(len(x)<=32000 for t in d["tables"] for row in t["rows"] for x in row if isinstance(x,str)),
-        "EXCEL_LIMIT","2만 객체 및 셀당 32,000자까지 지원합니다. CSV를 사용하세요.")
+    c.require(all(len(t["rows"])<=20000 for t in d["tables"]) and sum(len(t["rows"]) for t in d["tables"])<=50000 and all(len(x)<=32000 for t in d["tables"] for row in t["rows"] for x in row if isinstance(x,str)),
+        "EXCEL_LIMIT","시트당 2만 행, 총 5만 행 및 셀당 32,000자까지 지원합니다. CSV를 사용하세요.")
     env={k:v for k,v in os.environ.items() if k.upper() in ("SYSTEMROOT","WINDIR","USERPROFILE","TEMP","TMP","LOCALAPPDATA","APPDATA")}
     cmd=[str(exe),str(home/"hj_excel.mjs")]
     with tempfile.TemporaryDirectory(dir=folder) as td:

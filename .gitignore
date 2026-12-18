@@ -53,6 +53,7 @@ Thumbs.db
 !/시험결과/설계변경표.xlsx
 # Local civil engineering sessions
 HJ_v3_*/
+HJ_v4_*/
 *.hwp
 *.hwpx
 *.docx

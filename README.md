@@ -2,7 +2,16 @@
 
 Windows에서 실행 중인 ZWCAD 2026을 Codex에 연결하는 로컬 MCP 서버입니다. 도면의 레이어와 객체를 조회하고 토목 물량을 집계하며 작업 복사본에서 도면을 수정할 수 있습니다.
 
-**v3.0.0**　[저장소 ZIP](https://github.com/rownlvh8875-coder/zwcad-mcp/archive/refs/heads/main.zip) · [설치 및 복구](./ZWCAD_MCP/README.md) · [3단계 실무 안내](./ZWCAD_MCP/3단계_실무안내.md) · [도구 18개 입력 규격](./검증/도구스키마.json)
+**v4.0.0**　[저장소 ZIP](https://github.com/rownlvh8875-coder/zwcad-mcp/archive/refs/heads/main.zip) · [설치 및 복구](./ZWCAD_MCP/README.md) · [4단계 실무 안내](./ZWCAD_MCP/4단계_실무안내.md) · [3단계 실무 안내](./ZWCAD_MCP/3단계_실무안내.md) · [도구 21개 입력 규격](./검증/도구스키마.json)
+
+## 4단계 고도화
+
+- `zwcad_survey`에서 중첩 블록과 이미 로드된 외부참조의 내부 객체를 삽입별로 분석합니다. 회전, 대칭, 축척을 반영하고 누락 사유를 기록합니다.
+- `zwcad_lots`는 확인된 공구·공종 규칙에 맞는 길이, 면적과 수량을 자동 집계합니다. Excel에서 공구별 합계와 산출 근거가 수식으로 연결됩니다.
+- `zwcad_rail`은 직선과 원호를 연결해 철도 수평 선형, 최소 곡선반경, 측점, 공구와 구조물 경계별 연장을 계산합니다.
+- `zwcad_review`는 같은 분석에서 수주심의용 물량 검토 PPTX, 검토용 PDF와 노선도 PDF·PNG를 만듭니다. 사업비와 수익성은 별도 자료로 검토합니다.
+
+가상 철도 시험 도면 두 장을 ZWCAD 2026에서 새로 작성한 후 다시 열었습니다. 참조 내부 10개와 모형 직선 1개를 세 공구에 배정한 결과 배수관 165m와 기초 291㎡를 확인했습니다. 중심선 3,156.637m에서 측점 65개를 계산했습니다. 시험 통합문서 13개 시트와 PowerPoint 7장도 검증했습니다. [시험 도면 재생성 및 명령 예시](./ZWCAD_MCP/4단계_실무안내.md)를 참고하세요.
 
 ## 3단계 고도화
 
@@ -29,7 +38,7 @@ Windows 11 x64의 ZWCAD 2026 전문가용 한국어판 26.30.0.20272와 Python 3
 | COM 및 입력 검증 | pywin32 312, jsonschema 4.26.0 |
 | 순면적과 다각형 해치 | Shapely 2.1.2, NumPy 2.5.0 |
 | PDF와 PNG | reportlab 5.0.1, PyMuPDF 1.28.2, 맑은 고딕 |
-| Excel | Codex 데스크톱의 로컬 Node.js 번들과 @oai/artifact-tool |
+| Excel 및 PowerPoint | Codex 데스크톱의 로컬 Node.js 번들과 @oai/artifact-tool |
 
 설치기는 패키지를 자동으로 내려받지 않습니다. 다음 명령은 설정을 백업하고 zwcad 항목을 등록한 뒤 연결을 확인합니다.
 
@@ -55,6 +64,7 @@ python -I -B install.py --remove
 | --- | --- |
 | 도면 정보, UCS, 레이어 및 객체 조회 | `zwcad_inventory`, `zwcad_summary`, `zwcad_context`, `zwcad_layers`, `zwcad_entities` |
 | 길이, 면적, 구조물, 중복 후보 및 측점 | `zwcad_net_area`, `zwcad_chainage`, `zwcad_measure`, `zwcad_survey`, `zwcad_results`, `zwcad_stations` |
+| 공구·철도·수주심의 | `zwcad_lots`, `zwcad_rail`, `zwcad_review` |
 | 신규 도면과 복사본 편집 | `zwcad_work`, `zwcad_plan`, `zwcad_apply`, `zwcad_save` |
 | 설계 변경 비교 및 보고서 | `zwcad_compare`, `zwcad_export` |
 | 분석 메모리 정리 | `zwcad_forget` |
@@ -79,8 +89,8 @@ python -I -B install.py --remove
 
 ## 검증과 적용 범위
 
-- 모의 시험은 ZWCAD_MCP 폴더에서 `python -I -B test_simulated.py`와 `python -I -B test_engineering.py`로 실행합니다. 실제 시험은 [시험 절차](./ZWCAD_MCP/README.md)에 따라 별도로 실행하며 새 DWG와 보고서를 만듭니다.
-- 레이어별 길이와 면적은 원단위 단순합입니다. 지정 경계의 순면적은 별도로 계산합니다. 실제 축척, 구조물 분류, 중복, 겹침 및 공제를 검토한 후 사용합니다. 블록 및 외부참조 내부의 물량은 제외합니다.
+- 모의 시험은 ZWCAD_MCP 폴더에서 `python -I -B test_simulated.py`, `python -I -B test_engineering.py`, `python -I -B test_stage4.py`로 실행합니다. 실제 시험은 [시험 절차](./ZWCAD_MCP/README.md)에 따라 별도로 실행하며 새 DWG와 보고서를 만듭니다.
+- 레이어별 길이와 면적은 원단위 단순합입니다. 지정 경계의 순면적은 별도로 계산합니다. 실제 축척, 구조물 분류, 중복, 겹침 및 공제를 검토한 후 사용합니다. 기본 설정에서는 참조 내부를 제외합니다. `references=blocks` 또는 `references=loaded_xrefs`를 선택하면 삽입된 정의 전체를 별도로 분석합니다. 잘린 부분과 숨김 상태는 반영하지 않습니다.
 - 기본 비교는 같은 계보의 도면 핸들 기준입니다. 형상 비교 모드에서는 이동·형상 변경이 삭제 및 추가 후보로 분리됩니다. PNG와 PDF는 XY 평면 개략도입니다. 일부 객체와 해치는 표시되지 않습니다.
 - MCP 응답에 도면명, 문자, 좌표 등이 포함될 수 있습니다. 업무 도면, 실제 작업 로그와 설정 백업을 공개 저장소에 추가하지 마세요.
 

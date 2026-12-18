@@ -1,6 +1,6 @@
-# ZWCAD 2026 MCP 3.0.0
+# ZWCAD 2026 MCP 4.0.0
 
-Windows 11 x64, ZWCAD 2026 한국어판, 같은 Windows 로그인 세션의 Codex에서 사용하는 로컬 stdio 서버입니다. 소스와 함께 배포되는 [도구 입력 규격](도구스키마.json)과 [3단계 실무 안내](3단계_실무안내.md)를 참고하세요.
+Windows 11 x64, ZWCAD 2026 한국어판, 같은 Windows 로그인 세션의 Codex에서 사용하는 로컬 stdio 서버입니다. [4단계 실무 안내](4단계_실무안내.md)에서 참조 내부 산출부터 공구별 집계, 철도 노선 분석, 수주심의 보고서 작성까지 따라 할 수 있습니다. [도구 입력 규격](도구스키마.json)과 [3단계 기본 기능 안내](3단계_실무안내.md)도 함께 제공합니다.
 
 ## 설치와 복구
 
@@ -17,12 +17,13 @@ python -I -B ZWCAD_MCP_Check.py --json
 4. 새 Codex 대화에서 “ZWCAD 현재 도면을 수정하지 말고 도면명과 모형 공간 객체 수만 확인해줘”라고 요청합니다. 목록에 새 도구가 보이지 않을 때는 Codex를 완전히 종료하고 다시 실행합니다.
 5. 등록을 해제하려면 동일한 설치본의 폴더에서 `python -I -B install.py --remove`를 실행하고 해제 대화상자를 확인합니다. 이전판으로 돌아갈 때는 먼저 현재 판을 해제하고 보관한 이전판의 install.py --install을 실행하세요. 설정 전체를 덮어쓰지 마세요. 설정은 변경 직전 Codex 설정 폴더의 config.toml.zwcad-일시.bak에 백업되며 도면과 설치 폴더는 유지됩니다. 직접 수정한 등록은 자동 교체하지 않습니다.
 
-## 도구 18개
+## 도구 21개
 
 | 목적 | 이름에서 zwcad_를 생략한 목록 |
 | --- | --- |
 | 활성 도면, 단위, 참조, 레이어와 객체 | summary, context, layers, entities, inventory |
 | 물량과 측점 | measure, survey, results, stations, net_area, chainage |
+| 공구별 집계, 수평 선형 분석, 수주심의 물량 검토 | lots, rail, review |
 | 작업 도면과 승인 편집 | work, plan, apply, save |
 | 비교, 로컬 파일과 분석 세션 | compare, export, forget |
 
@@ -31,12 +32,15 @@ python -I -B ZWCAD_MCP_Check.py --json
 - ZWCAD_MCP_2026.py가 stdio, 연결, 대상 확인, 작업 승인과 저장을 처리합니다. hj_edit.py는 이벤트 감시와 편집, hj_fast.py는 COM 일괄 조회를 담당합니다.
 - hj_civil_tools.py는 도구 등록과 분석 세션, hj_quantity.py는 형상·물량·비교, hj_engineering.py는 경계 연산과 측점표를 처리합니다.
 - hj_reports.py와 hj_excel.mjs가 표를 내보냅니다. hj_map.py가 평면도와 변경 강조도, hj_takeoff_map.py가 순면적 검토도를 생성합니다.
+- hj_references.py는 삽입별 변환, hj_lots.py는 공구 규칙, hj_rail.py는 노선, hj_ledgers.py는 산출 근거표를 담당합니다. hj_review.py와 hj_review.mjs는 노선도와 보고서를 만듭니다. PowerPoint 생성에도 Excel과 동일한 로컬 Node 번들이 필요합니다.
 - codex_client.py는 모델 호출 없이 등록된 서버를 Codex App Server를 통해 시험합니다. 자동화 시험 중에는 도면을 전환하거나 편집하지 마세요.
 
 | 명령 | 시험 범위 |
 | --- | --- |
 | python -I -B test_simulated.py | 가상 COM 객체와 임시 설정 파일 |
 | python -I -B test_engineering.py | 경계 검증, 합집합, 비교, 측점, 도구 스키마 |
+| python -I -B test_stage4.py | 참조 좌표·누락, 배정 충돌, 중복, 선형 연결·구간 검증 등 18개 시험 |
+| python -I -B test_live_v4.py --run-test | 별도의 숨겨진 ZWCAD 프로세스에서 새 가상 노선과 참조 DWG 작성·재개방, 공구 검산, Excel·CSV·수주심의 자료 생성. 현재 작업 폴더에 HJ_v4_ 결과 폴더 생성 |
 | python -I -B test_live_v3.py --run-test "활성 도면명.dwg" | 실제 ZWCAD에서 신규 mm 시험 도면 두 장 작성·저장·비교. 현재 작업 폴더에 별도 HJ_v3_ 결과 폴더 생성 |
 | python -I -B test_draw.py --run-test "활성 도면명.dwg" | 2단계 신규 도면 작성과 저장 |
 | python -I -B test_stage3.py --run-test | 기존 시험으로 생성한 로컬 HJ_ZWCAD_MCP_TEST.dwg를 활성화한 상태에서만 복사 편집과 보고서 생성. 핸들 기준 일치 필요 |

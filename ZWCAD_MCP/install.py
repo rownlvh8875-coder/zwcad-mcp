@@ -6,7 +6,8 @@ from ZWCAD_MCP_2026 import NAME, VERSION, Issue, require, arguments, js, now, ch
 def package(folder):
     items={p.name:p.read_bytes() for p in folder.glob("hj_*.py") if p.is_file()}
     items["ZWCAD_MCP_2026.py"]=(folder/"ZWCAD_MCP_2026.py").read_bytes()
-    if (folder/"hj_excel.mjs").is_file():items["hj_excel.mjs"]=(folder/"hj_excel.mjs").read_bytes()
+    for name in ("hj_excel.mjs","hj_review.mjs"):
+        if (folder/name).is_file():items[name]=(folder/name).read_bytes()
     return items
 def digest(items):
     h=hashlib.sha256()
@@ -56,7 +57,7 @@ def update(root,source,remove=False):
     files=package(source.parent)
     folder=root/"zwcad_mcp"
     require(folder.resolve().is_relative_to(root.resolve()),"CONFIG","서버 설치 폴더를 확인하세요.")
-    dst=folder/("v3_"+digest(files))/"ZWCAD_MCP_2026.py"
+    dst=folder/("v4_"+digest(files))/"ZWCAD_MCP_2026.py"
     require(dst.resolve().is_relative_to(folder.resolve()),"PATH","설치 폴더 경로 확인")
     old=parse(original).get("mcp_servers",{}).get(NAME)
     buf=original
@@ -66,7 +67,7 @@ def update(root,source,remove=False):
         prior=Path(args[2])
         known=prior==folder/"server_627e4191ff005a7b.py" and hashlib.sha256(prior.read_bytes()).hexdigest()=="627e4191ff005a7b933e70d8d04e84deeb2ceccc5c8ad5f1acbe6ddfcf27e835"
         if prior.name=="ZWCAD_MCP_2026.py" and prior.parent.parent==folder:
-            known=prior.parent.name in {p+digest(package(prior.parent)) for p in ("v2_","v3_")}
+            known=prior.parent.name in {p+digest(package(prior.parent)) for p in ("v2_","v3_","v4_")}
         require(known,"CONFLICT","다른 서버는 교체하지 않습니다.")
         buf=prepare(original,prior,True)
     replacement=prepare(buf,dst,remove)

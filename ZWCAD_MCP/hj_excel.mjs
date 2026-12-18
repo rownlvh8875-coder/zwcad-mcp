@@ -11,7 +11,7 @@ const sheets=new Map(tables.map(t=>[t.name,wb.worksheets.add(t.name)]));
 const col=i=>String.fromCharCode(66+i);
 const n=d.tables[0].rows.length+6;
 const ranges=[];
-for(const t of [d.tables[0],...tables.slice(0,-1)]){
+for(const t of [d.tables[0],...tables.slice(0,-1).sort((a,b)=>Number(a.name==="공구 물량")-Number(b.name==="공구 물량"))]){
   const ws=sheets.get(t.name),end=6+t.rows.length,last=col(t.header.length-1);
   const r=a=>ws.getRange(a);
   ws.showGridLines=false;
@@ -21,7 +21,7 @@ for(const t of [d.tables[0],...tables.slice(0,-1)]){
   all.format.verticalAlignment="center";
   all.format.rowHeight=21;
   const title={"객체":"도면 객체별 측정값","증감":"설계 변경 비교","변경":"설계 변경 비교","순면적":"사업구역 순면적 산출","측점":"노선 측점 및 이격 좌표","순면적 증감":"사업구역 순면적 증감 비교"};
-  r("B2").values=[[title[t.name]||"도면 물량 집계"]];
+  r("B2").values=[[title[t.name]||(t.note?t.name+" 검토":"도면 물량 집계")]];
   r("B2").format.font={name:font,size:14,bold:true,color:navy};
   r("B2:"+last+"2").format.borders={bottom:{style:"thin",color:"#ACC8CF"}};
   r("B2").format.rowHeight=28;
@@ -51,10 +51,29 @@ for(const t of [d.tables[0],...tables.slice(0,-1)]){
     }
     const numeric={"객체":[3,4,5,8,9],"레이어":[1,2,3,4,5,6,7],"구조물":[1,2,3,4,5,6,7],"증감":[1,2,3,4,5,6,7,8,9],"순면적":[1,2,3,4,5,6,7,8,9,10,13],"측점":[2,3,4,6,7,8,9,10,11,12,14]}[t.name]||[];
     if(t.name==="순면적 증감")numeric.push(2,3,4,5,6,7,8,9,10);
+    if(t.note&&!numeric.length)t.header.forEach((h,i)=>{if(t.rows.some(v=>typeof v[i]==="number"))numeric.push(i)});
     for(const i of numeric){
       const rr=r(col(i)+"7:"+col(i)+end);
       rr.format.horizontalAlignment="right";
       rr.setNumberFormat(/수$|수량 증감|원구간/.test(t.header[i])?"#,##0":t.name==="순면적"&&[9,10].includes(i)?"0.00##########":t.name==="측점"||t.name.startsWith("순면적")?"#,##0.000":"#,##0.00");
+    }
+    if(t.note&&!t.name.startsWith("순면적")&&t.name!=="측점")for(const i of numeric){
+      const h=t.header[i];
+      r(col(i)+"7:"+col(i)+end).setNumberFormat(/대비$/.test(h)?"0.00%":/수$|번호$|구간$/.test(h)?"#,##0":h==="접속 오차 m"?"0.00000000":"#,##0.000");
+    }
+    if(t.name==="공구 물량"){
+      const lastItem=6+tables.find(v=>v.name==="물량 근거").rows.length;
+      const range=col=>"'물량 근거'!$"+col+"$7:$"+col+"$"+lastItem;
+      for(let j=7;j<=end;j++){
+        const key=range("L")+",$J"+j;
+        r("E"+j).formulas=[["=SUMIFS("+range("E")+","+key+")"]];
+        r("F"+j).formulas=[["=COUNTIFS("+key+")"]];
+        for(const [col,src] of [["G","모형"],["H","블록"],["I","외부참조"]]){
+          r(col+j).formulas=[['=COUNTIFS('+key+','+range("G")+',"'+src+'")']];
+        }
+      }
+      r("E7:E"+end).format.fill="#D7F1EB";
+      r("E7:E"+end).format.font={name:font,size:10,bold:true,color:teal};
     }
     if(t.name==="측점")for(const col of ["F","G","O"])r(col+"7:"+col+end).format.horizontalAlignment="center";
     if(t.name==="순면적 증감"){
@@ -110,7 +129,7 @@ const saved=await SpreadsheetFile.importXlsx(await FileBlob.load("HJ.xlsx"));
 for(const t of tables){
   const sheet=saved.worksheets.getItem(t.name);
   if(!sheet||sheet.getRange("B6").values[0][0]!==t.header[0])throw Error("sheet");
-  if(["레이어","구조물","증감","순면적","순면적 증감","측점"].includes(t.name)&&t.rows.length){
+  if((t.note||["레이어","구조물","증감"].includes(t.name))&&t.rows.length){
     const rows=sheet.getRange("B7:"+col(t.header.length-1)+(6+t.rows.length)).values;
     for(let i=0;i<t.rows.length;i++)for(let j=0;j<t.header.length;j++){
       const expected=t.rows[i][j],actual=rows[i][j];
