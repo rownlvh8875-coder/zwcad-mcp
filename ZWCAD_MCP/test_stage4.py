@@ -95,5 +95,5 @@ class V4(unittest.TestCase):
         for tool in ("review","rail","lots","survey"):
             schema=c.BY_NAME["zwcad_"+tool]["inputSchema"]
             self.assertFalse(Draft202012Validator(schema).is_valid(dict(drawing_id="a"*24,path="p")))
-        self.assertEqual(len(c.TOOLS),29)
+        self.assertEqual(len(c.TOOLS),31)
 if __name__=="__main__":unittest.main(verbosity=2)

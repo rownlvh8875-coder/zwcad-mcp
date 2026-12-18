@@ -56,6 +56,14 @@ HJ_v3_*/
 HJ_v4_*/
 HJ_v5_*/
 HJ_v6_*/
+HJ_v7_*/
+Templates/
+*.potx
+*.pptm
+*.potm
+*.xltx
+*.xltm
+*.xlsb
 Linked_*/
 .sync/
 *.xlsm

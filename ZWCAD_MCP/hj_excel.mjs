@@ -11,7 +11,7 @@ const sheets=new Map(tables.map(t=>[t.name,wb.worksheets.add(t.name)]));
 const col=i=>String.fromCharCode(66+i);
 const n=d.tables[0].rows.length+6;
 const ranges=[];
-const rank=n=>["공구 물량","공사비 내역","공구 손익","수주 손익","원가 민감도","지분 손익","구성사 손익"].indexOf(n);
+const rank=n=>["공구 물량","공사비 내역","공구 손익","수주 손익","원가 민감도","지분 손익","구성사 손익","자금 조건","월별 현금흐름","투찰 조건","투찰 역산","입찰률 분석"].indexOf(n);
 const endOf=n=>6+tables.find(v=>v.name===n).rows.length;
 const span=(n,c)=>"'"+n+"'!$"+c+"$7:$"+c+"$"+endOf(n);
 for(const t of [d.tables[0],...tables.slice(0,-1).sort((a,b)=>rank(a.name)-rank(b.name))]){
@@ -78,6 +78,58 @@ for(const t of [d.tables[0],...tables.slice(0,-1).sort((a,b)=>rank(a.name)-rank(
     if(t.name==="원가 민감도"&&!sheets.has("연동 정보"))edit("B7:B"+end);
     if(t.name==="수주 손익"){r("B7:J7").format.fill="#D7F1EB";r("B7:J7").format.font={name:font,size:11,bold:true,color:teal}}
     for(let j=7;j<=end;j++){
+      if(t.name==="자금 조건"){
+        const k=t.rows[0][6],m="'구성사 손익'!",last=endOf("월별 현금흐름");
+        put("I",j,m+"I"+k);put("J",j,m+"D"+k+"+"+m+"E"+k);put("K",j,m+"G"+k);put("L",j,m+"H"+k);
+        put("M",j,"MAX("+span("월별 현금흐름","V")+")");
+        put("N",j,"'월별 현금흐름'!T"+last);put("O",j,"N7-F7-"+m+"K"+k);
+      }
+      if(t.name==="월별 현금흐름"){
+        const cf="'자금 조건'!",prev=col=>j===7?"0":col+(j-1);
+        put("G",j,"SUM(D$7:D"+j+")");put("H",j,"SUM(E$7:E"+j+")");
+        const delta=(col,base)=>"ROUND("+col+j+"*"+base+",0)-ROUND("+prev(col)+"*"+base+",0)";
+        put("I",j,delta("G",cf+"I7"));
+        const held=v=>"ROUND(ROUND("+v+"*"+cf+"I7,0)*"+cf+"D7,0)";
+        put("J",j,held("G"+j)+"-"+held(prev("G")));
+        put("K",j,"IF(C"+j+"<="+cf+"C7,C"+j+"+F"+j+",0)");
+        put("L",j,"I"+j+"-J"+j);
+        put("M",j,"SUMIFS($L$7:$L$"+end+",$K$7:$K$"+end+",C"+j+")");
+        put("N",j,"IF(C"+j+"="+cf+"E7,ROUND("+cf+"I7*"+cf+"D7,0),0)");
+        put("O",j,"M"+j+"+N"+j);put("P",j,delta("H",cf+"J7"));
+        const due=v=>"ROUND("+cf+"K7*MIN("+v+","+cf+"G7)/"+cf+"G7,0)";
+        put("Q",j,"IF("+cf+"G7=0,0,"+due("C"+j)+"-"+due(prev("C"))+")");
+        put("R",j,j===7?cf+"L7":"0");
+        put("S",j,"O"+j+"-SUM(P"+j+":R"+j+")");put("T",j,(j===7?cf+"F7":prev("T"))+"+S"+j);
+        put("U",j,prev("U")+"+I"+j+"-O"+j);put("V",j,"MAX(0,-T"+j+")");
+      }
+      if(t.name==="투찰 조건"){
+        const k=t.rows[0][6],m="'구성사 손익'!";
+        for(const [col,src] of [["I","C"],["K","J"],["M","F"]])put(col,j,"SUM("+span("구성사 손익",src)+")");
+        for(const [col,src] of [["J","C"],["L","J"],["N","F"]])put(col,j,m+src+k);
+        put("O",j,"MAX(F7,'투찰 역산'!E9,'투찰 역산'!E10)");
+        put("P",j,'IF(OR(G7="",G7>=O7),O7,"")');
+      }
+      if(t.name==="투찰 역산"||t.name==="입찰률 분석"){
+        const b="'투찰 조건'!",rev=t.name==="투찰 역산";
+        const [v,rate,own,ar,ap,am,or,op,om]=rev?"EFGHIJKLM":"CDEFGHIJK";
+        if(rev){
+          const us=(j===8||j===10);
+          put("D",j,j<9?"0":b+"E7");
+          const need="MAX(0,MAX(1,ROUNDUP("+b+(us?"L":"K")+"7/(1-D"+j+"),0))-"+b+(us?"N":"M")+"7)";
+          const threshold=us?"("+need+"-0.5)*"+b+"I7/"+b+"J7":need;
+          put(v,j,"MAX(1,ROUNDUP("+threshold+"/"+b+"D7,0))*"+b+"D7");
+        }else{
+          put(v,j,"ROUND("+b+"C7*B"+j+"/"+b+"D7,0)*"+b+"D7");
+          put("L",j,'IF(AND(C'+j+'>='+b+'F7,OR('+b+'G7="",C'+j+'<='+b+'G7)),"범위 내","범위 밖")');
+        }
+        put(rate,j,v+j+"/"+b+"C7");
+        put(own,j,"ROUND("+v+j+"*("+b+"J7/"+b+"I7),0)");
+        for(const [x,y,z,base,refund,cost] of [[ar,ap,am,v,"M","K"],[or,op,om,own,"N","L"]]){
+          put(x,j,base+j+"+"+b+refund+"7");put(y,j,x+j+"-"+b+cost+"7");
+          put(z,j,'IF('+x+j+'>0,'+y+j+'/'+x+j+',"")');
+        }
+        r(rate+j).setNumberFormat("0.0000%");
+      }
       if(t.name==="지분 손익"){
         const row=t.rows[j-7],lot=row[21],last=row[23]==="예";
         let start=j;

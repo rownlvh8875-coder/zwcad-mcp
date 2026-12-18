@@ -74,6 +74,7 @@ def draw_route(s,folder):
     return len(bounds)-len(labels)
 
 def brief(s,title):
+    import hj_stage7
     r=s["rail"];summary=s["lot_summary"]
     paths={v["path"] for v in s["rail_segments"]}
     ignored=[v for v in s["lot_issues"] if v["issue"]=="UNMAPPED"]
@@ -83,7 +84,7 @@ def brief(s,title):
         checks=[v for v in s.get("split_checks",[]) if v["unit"]==unit]
         if checks:
             totals.append(dict(unit=unit,**{k:math.fsum(v[k] for v in checks) for k in ("original","assigned","outside","border")}))
-    return dict(title=title,ourTerms=[x for x in s.get("finance_lines",[]) if x["name"]==s["finance_summary"]["ours"]["name"]],consortium=s.get("finance_summary"),members=s.get("member_totals",[]),
+    return dict(**hj_stage7.report(s),title=title,ourTerms=[x for x in s.get("finance_lines",[]) if x["name"]==s["finance_summary"]["ours"]["name"]],consortium=s.get("finance_summary"),members=s.get("member_totals",[]),
                 checks_design=s.get("standards"),design_flags=[v for v in s.get("standard_rows",[]) if v["status"]!="충족"],
                 read_count=len(s.get("applied_cells",[])),allocation=summary,checks=totals,profile=s.get("profile"),transitions=s.get("transitions",[]),
                 budget=s.get("budget"),finance=s.get("budget_lots",[]),scenarios=s.get("scenarios",[]),drawing=s["drawing"],time=s["time"],rail=r,alignment=s["rail_lots"],lots=s["lots"],
@@ -98,7 +99,10 @@ def generate(c,s,a,prepared=None,assets=None,destination=None):
     if prepared is None:
         c.require("rail" in s and s.get("lots"),"REVIEW","같은 분석에서 공구 물량과 노선을 먼저 확정하세요.")
         data=brief(s,a["title"])
+        data["company_form"]=a.get("company_form",False)
     else:data=prepared
+    if data.get("company_form"):
+        c.require(data.get("cash_summary") and data.get("bid_summary"),"FORM_DATA","회사 양식은 현금흐름 및 투찰 분석 후 생성하세요.")
     c.require(len(data["members"])<=6 and len(data["design_flags"])<=70,"REVIEW_SIZE","보고서 한도는 구성사 6개, 설계 확인 항목 70건입니다. Excel을 사용하세요.")
     c.require(len(data["finance"])<=6 and len(data["transitions"])<=60,"REVIEW_SIZE","손익은 공구 6개, 완화곡선은 60개까지 지원합니다.")
     c.require(len(data["alignment"])<=6 and len(data["lots"])<=60 and len(data["segments"])<=120 and
@@ -144,6 +148,10 @@ def generate(c,s,a,prepared=None,assets=None,destination=None):
                 page=doc.new_page(width=960,height=540)
                 page.insert_image(page.rect,filename=str(im))
             doc.save(td/"review.pdf",deflate=True)
+        if data.get("company_form"):
+            import hj_committee
+            hj_committee.export(c,data,td)
+            files.extend(["committee.pptx","committee.pdf"])
         folder.mkdir(exist_ok=False)
         for f in files:shutil.copyfile(td/f,folder/f)
     return dict(folder=folder.relative_to(Path.home()).as_posix(),files=sorted(f.name for f in folder.iterdir()),slides=slides,

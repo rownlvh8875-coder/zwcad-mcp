@@ -103,6 +103,46 @@ if(fin){
    [155,155,199,178,174,287],["left"]);
  if(a.length<=4)text(h,"Borrowing","차입률 "+margin(a[0].borrow)+"   /   연이율 "+margin(a[0].annual)+"   /   "+fmt(a[0].months)+"개월   /   수수료율 "+margin(a[0].fee),box(68,575,1130,48),style(17,teal,true));
 }
+if(d.cash_summary){
+ const v=d.cash_summary,cf=d.cash_months;
+ const h=page(v.peak_won?"최대 자금 부족액은 "+money(v.peak_won)+"억원입니다":"월말 자금 부족이 없습니다",
+  v.start+"부터 "+v.end+"까지 당사 현금흐름을 계산했습니다"+(v.peak_month?"   /   자금 부족이 가장 큰 달은 "+v.peak_month+"입니다":""),
+  "기초 가용액 "+money(v.opening)+"억원. 월말 기준이며 차입금 유입과 원금 상환은 제외했습니다.",
+  "기성 대금 회수일과 원가 지급일을 확인하고 필요한 차입 한도를 검토합니다.",v.basis);
+ table(h,["당사 자금 항목","금액 (억원)","계산 근거"],[
+   ["기성 등 총입금",money(v.receipts),"유보금 반환 포함"],
+   ["원가 지급",money(v.cost_won),"물가변동 반영"],
+   ["금융비용",money(v.finance_won),"이자와 일회 수수료"],
+   ["최대 부족액",money(v.peak_won),v.peak_month||"부족 없음"],
+   ["최종 잔액",money(v.final_won),v.recovery?"자금 부족 해소 "+v.recovery:v.peak_won?"기간 내 미해소":"전 기간 잔액 0 이상"]
+ ],[340,290,518],["left","right","left"],true);
+ let indices=new Set([0,v.months-1,cf.length-1]);
+ cf.forEach((x,i)=>{if(x.returned||x.month===v.peak_month||x.month===v.recovery)indices.add(i)});
+ const rows=cf.length<=21?cf:cf.filter((_,i)=>indices.has(i));
+ chunks(rows,7,(arr,tag)=>{
+   const s=page("당사 월별 현금흐름"+tag,
+    "기성 회수 시차 "+(v.collection_min===v.collection_max?v.collection_min:v.collection_min+"~"+v.collection_max)+"개월, 유보율 "+margin(v.hold)+"를 적용했습니다",
+    "단위는 억원입니다. "+(cf.length>21?"주요 월만 표시했습니다. ":"")+"전체 월별 계산은 Excel 월별 현금흐름 시트에서 확인할 수 있습니다.",
+    "공정률과 지출률을 구분합니다. 회수 지연 구간에서 누적 자금 부족이 발생하는지 확인합니다.",v.basis);
+   table(s,["예상월","누적 공정률","총입금","지급액","순현금","월말 잔액"],arr.map(x=>[x.month,margin(x.progress_total),money(x.receipts),money(x.expense+x.interest+x.fee),money(x.net),money(x.balance)]),[174,202,185,187,185,215],["left"]);
+ });
+}
+if(d.bid_summary){
+ const b=d.bid_summary,goal=margin(b.goal),rate=v=>(v*100).toFixed(4)+"%",percent=v=>v==null?"해당 없음":margin(v);
+ const s=page(b.feasible?"목표를 충족하는 최소 투찰액은 "+money(b.combined_min)+"억원입니다":"입력 범위에서 목표 달성이 어렵습니다",
+  "당사와 전체 목표수익률은 "+goal+"입니다. "+b.reference_name+" "+money(b.reference)+"억원을 기준으로 계산했습니다",
+  "부가세 제외. 공구별 도급액 비중, 물가 보전과 총원가를 고정했습니다. 투찰 단위는 "+fmt(b.step)+"원입니다.",
+  "반올림한 표시 금액과 실제 투찰 하한을 구분합니다. 공고문상 제한을 확인합니다.",b.basis);
+ table(s,["검토 항목","대상","투찰액 (원)","입찰률","전체 수익률","당사 수익률"],d.bid_points.map(z=>[z.kind,z.subject,fmt(z.bid_won),rate(z.rate),percent(z.project_margin),percent(z.our_margin)]),[178,112,274,190,197,197],["left","left"]);
+ text(s,"Target",b.feasible?"입력 범위 내 최소 투찰액   "+fmt(b.combined_min)+"원    /    입찰률 "+rate(b.candidate.rate):"필요한 투찰액이 입력 상한을 초과합니다.",box(66,574,1148,48),style(17,teal,true));
+ const perPage=Math.ceil(d.bid_scenarios.length/Math.ceil(d.bid_scenarios.length/7));
+ chunks(d.bid_scenarios,perPage,(arr,tag)=>{
+  const p=page("입찰률별 예상 손익"+tag,"전체와 당사의 이익률은 각각 물가 보전액을 더한 조정 공사비를 기준으로 합니다",
+   "단위는 억원입니다. 범위는 입력한 투찰 상하한이며, 낙찰 가능성은 별도 검토합니다.",
+   "입찰률은 기준금액에 적용한 뒤 지정한 투찰 단위로 반올림합니다.",b.basis);
+  table(p,["입찰률","투찰액","전체 이익","당사 이익","당사 수익률","입력 범위"],arr.map(x=>[percent(x.input_rate),money(x.bid_won),money(x.project_profit),money(x.our_profit),percent(x.our_margin),x.permitted?"범위 내":"범위 밖"]),[168,198,203,195,211,173],["left"]);
+ });
+}
 if(d.budget){
  const b=d.budget,tag=b.scenario==="example"?"가상 단가":"입력 단가";
  const scope=tag+" · 부가세 제외 · "+(b.structures?"공구 물량과 구조물 연장":"공구 물량")+(b.partial?" · 일부 물량 제외":"");

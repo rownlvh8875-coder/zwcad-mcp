@@ -28,8 +28,8 @@ def register(core):
     add("rail","환산 확인된 survey에서 수평 중심선의 핸들 또는 내부 경로를 순서대로 연결. 첫 방향은 작성 방향 기본, 나머지는 자동 판정. 공구와 구조물은 확인된 m 측점만 지정. 마지막 to_m 생략은 종점. 선형·최소 반경·측점·공구별 연장 분석, 재실행하면 교체.",
         dict(snapshot=key,name=st(60),parts=c.array(part,1,500),origin_m=c.number(),interval_m=c.number(.001,1e8),
              tolerance_m=c.number(0,.05),lots=c.array(interval,1,100),structures=c.array(interval,1,500)),["snapshot","name","parts"])
-    add("review","동일 survey에서 lots와 rail 완료 후 수주심의용 (profile 종단·완화·캔트와 budget 금액이 있으면 포함) PPTX·PDF·노선 개략도 PNG를 로컬에 생성. title은 확인된 사업명. 엑셀·CSV는 export 사용. 입력 자료에 없는 사업비·입찰 조건은 작성하지 않음.",
-        dict(snapshot=key,title=st(52),confirmed={"type":"boolean","const":True}),["snapshot","title","confirmed"],True)
+    add("review","동일 survey에서 lots와 rail 완료 후 수주심의용 (profile 종단·완화·캔트와 budget 금액이 있으면 포함) PPTX·PDF·노선 개략도 PNG를 로컬에 생성. title은 확인된 사업명. company_form=true면 등록한 로컬 양식도 생성. 엑셀·CSV는 export 사용. 입력 자료에 없는 사업비·입찰 조건은 작성하지 않음.",
+        dict(snapshot=key,title=st(52),company_form={"type":"boolean"},confirmed={"type":"boolean","const":True}),["snapshot","title","confirmed"],True)
     add("inventory","모형 전체의 유형·레이어별 개수만 집계. 문자 내용·좌표 미수집. complete=false면 resume과 drawing_id만 반복. 이후 inventory_id와 offset으로 페이지 조회. survey와 동시 진행 불가.",dict(resume=key,inventory_id=key,**pg))
     add("context","도면 삽입 단위, UCS, 주석 및 치수 축척, 블록 정의와 외부참조 목록. offset으로 끝까지 확인.",pg)
     conv=c.obj({"verified":{"type":"boolean","const":True},"metres_per_unit":c.number(1e-12,1e9),"sqm_per_pyeong":c.number(1,10)},["verified","metres_per_unit"])

@@ -5,10 +5,15 @@ from decimal import Decimal as D
 from pathlib import Path
 from xml.etree import ElementTree as ET
 sys.path.insert(0,str(Path(__file__).resolve().parent))
-import hj_reports,hj_review,hj_budget,hj_finance
+import hj_reports,hj_review,hj_budget,hj_finance,hj_stage7
 
 BASE=Path.home()/"Documents/ZWCAD_MCP/Reports"
 REPORTS=("review.pptx","review.pdf")
+COMPANY=("committee.pptx","committee.pdf")
+def report_names(p):
+    f=p/".sync/state.json"
+    if f.is_file():return REPORTS+COMPANY if load(f).get("company_form") else REPORTS
+    return REPORTS+COMPANY if (p/"committee.pptx").is_file() else REPORTS
 def digest(data):return hashlib.sha256(data).hexdigest()
 def ensure(ok):
     if not ok:raise ValueError("Invalid linked package")
@@ -33,7 +38,7 @@ def book(p):
 def stamp(p):
     z=safe(p/"HJ.xlsx").stat()
     return (z.st_ino,z.st_size,z.st_mtime_ns)
-def outputs(p):return [digest(safe(p/name).read_bytes()) for name in REPORTS]
+def outputs(p):return [digest(safe(p/name).read_bytes()) for name in report_names(p)]
 def xml(z,name):
     b=z.read(name)
     ensure(b"\0" not in b and b"<!DOCTYPE" not in b and b"<!ENTITY" not in b)
@@ -47,7 +52,7 @@ def prices(raw,key,count):
         links={v.get("Id"):v.get("Target") for v in xml(z,"xl/_rels/workbook.xml.rels") if v.get("TargetMode")!="External"}
         def txt(x):return "".join(v.text or "" for v in x.findall(".//{*}t"))
         strings=[txt(v) for v in xml(z,"xl/sharedStrings.xml")] if "xl/sharedStrings.xml" in z.namelist() else []
-        required={"연동 정보","공사비 내역","공구 손익","물량 근거","구조물 연장","공구 물량","원가 민감도","지분 손익","수주 손익","구성사 손익"}
+        required={"월별 현금흐름","자금 조건","투찰 조건","입찰률 분석","투찰 역산","연동 정보","공사비 내역","공구 손익","물량 근거","구조물 연장","공구 물량","원가 민감도","지분 손익","수주 손익","구성사 손익"}
         for row in xml(z,"xl/workbook.xml").findall(".//{*}sheet"):
             name=row.get("name")
             if name not in required:continue
@@ -95,6 +100,9 @@ def recalc(c,packet,rates):
     if packet.get("terms"):
         result=hj_finance.calculate(c,state,packet["terms"])
         data.update(consortium=result,members=state["member_totals"],ourTerms=[w for w in state["finance_lines"] if w["name"]==result["ours"]["name"]])
+    for key,fn in [("cash_input",hj_stage7.cashflow),("bid_input",hj_stage7.bid)]:
+        if packet.get(key):fn(c,state,packet[key])
+    data.update(hj_stage7.report(state))
     return data
 def record(c,p,result):
     a=p/".sync"
@@ -105,15 +113,24 @@ def totals(data):
     result=dict(profit_won=data["budget"]["profit_won"],margin=data["budget"]["margin"])
     if data["consortium"]:
         r=data["consortium"]["ours"];result.update(our_profit_won=r["profit_won"],our_margin=r["margin"])
+    if data.get("cash_summary"):
+        z=data["cash_summary"];result.update(peak_won=z["peak_won"],peak_month=z["peak_month"],closing_won=z["final_won"])
+    if data.get("bid_summary"):
+        z=data["bid_summary"];result.update(our_break=z["our_break"],target_bid=z["combined_min"] if z["feasible"] else None,feasible=z["feasible"])
     return result
 def create(c,s,a):
     c.require(s.get("budget") and s.get("rail") and s.get("lots"),"LINK","본선·공구·공사비 분석을 먼저 완료하세요.")
+    if a.get("company_form"):
+        c.require(s.get("cash_summary") and s.get("bid_summary"),"FORM_DATA","회사 양식은 현금흐름 및 투찰 분석 후 생성하세요.")
+        import hj_committee
+        form_digest=hj_committee.identity(c)
     k=c.new_id();p=folder(k);p.mkdir(exist_ok=False,parents=True);d=p/".sync";d.mkdir()
     shot=dict(s,link_id=k)
     hj_reports.excel(c,hj_reports.data(shot),p)
     rates,lock=prices(book(p),k,len(s["budget_lines"]))
-    data=hj_review.brief(s,a["title"]);data["revision"]=0
-    packet=dict(brief=data,budget=s["budget"],lots=s["lots"],lines=s["budget_lines"],terms=s.get("finance_inputs"),
+    data=hj_review.brief(s,a["title"]);data["revision"]=0;data["company_form"]=a.get("company_form",False)
+    if data["company_form"]:data["form_digest"]=form_digest
+    packet=dict(brief=data,cash_input=s.get("cash_input"),bid_input=s.get("bid_input"),budget=s["budget"],lots=s["lots"],lines=s["budget_lines"],terms=s.get("finance_inputs"),
                 overheads=[dict(lot=v["lot"],indirect_pct=float(D(str(v["indirect_rate"]))*100),fixed_won=v["fixed_won"]) for v in s["budget_lots"]],
                 stress=[float(D(str(v["change"]))*100) for v in s["scenarios"]],lock=lock)
     ensure(totals(recalc(c,packet,rates))==totals(hj_review.brief(s,a["title"])))
@@ -122,7 +139,7 @@ def create(c,s,a):
     (p/"generated").rmdir()
     packet["images"]={n:digest((p/n).read_bytes()) for n in ("rail.png","profile.png") if (p/n).is_file()}
     write(d/"input.json",packet)
-    write(d/"state.json",dict(revision=0,time=c.now().isoformat(),book=digest(book(p)),prices=rates,hashes=outputs(p),totals=totals(data)))
+    write(d/"state.json",dict(company_form=data["company_form"],revision=0,time=c.now().isoformat(),book=digest(book(p)),prices=rates,hashes=outputs(p),totals=totals(data)))
     if a["watch"]:start(c,p)
     return dict(**record(c,p,"생성 완료"),files=["HJ.xlsx",*result["files"]],slides=result["slides"])
 @contextmanager
@@ -159,12 +176,12 @@ def refresh(c,p):
             c.require(sha==digest(book(p)),"RESAVED","저장 중입니다. 최신본으로 재검사합니다.")
             c.require(outputs(p)==state["hashes"],"EDITED","직접 수정된 보고서는 덮어쓰지 않습니다. 새 연동을 생성하세요.")
             previous=Path(td)/"previous";previous.mkdir()
-            for name in REPORTS:shutil.copyfile(p/name,previous/name)
+            for name in report_names(p):shutil.copyfile(p/name,previous/name)
             moved=[]
             try:
-                for name in REPORTS:
+                for name in report_names(p):
                     os.replace(tmp/name,p/name);moved.append(name)
-                write(d/"state.json",dict(revision=data["revision"],time=c.now().isoformat(),book=sha,prices=rates,hashes=outputs(p),totals=totals(data)))
+                write(d/"state.json",dict(company_form=data.get("company_form",False),revision=data["revision"],time=c.now().isoformat(),book=sha,prices=rates,hashes=outputs(p),totals=totals(data)))
             except Exception:
                 for n in moved:os.replace(previous/n,p/n)
                 raise
@@ -185,7 +202,7 @@ def watch(c,p):
             except Exception as ex:
                 code=ex.code if isinstance(ex,c.Issue) else "IO"
                 write(d/"status.json",dict(ok=False,status=code,time=c.now().isoformat()))
-                if code in ("LAYOUT","BOOK","EDITED","REVENUE","SIZE","PRECISION"):last=sig
+                if code in ("LAYOUT","BOOK","EDITED","REVENUE","SIZE","PRECISION","FORM","FORM_DATA","BID"):last=sig
                 time.sleep(5)
             time.sleep(1.2)
 def start(c,p):
