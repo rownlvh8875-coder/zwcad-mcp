@@ -57,6 +57,12 @@ HJ_v4_*/
 HJ_v5_*/
 HJ_v6_*/
 HJ_v7_*/
+HJ_v8_*/
+Inputs/
+Decision_*/
+*.docm
+*.dotx
+*.dotm
 Templates/
 *.potx
 *.pptm

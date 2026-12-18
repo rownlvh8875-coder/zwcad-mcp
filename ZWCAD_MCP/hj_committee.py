@@ -145,6 +145,7 @@ def populate(deck,d,meta,folder):
         yy=123+i*45
         label(page,key,550,yy,107,42,13);label(page,val,660,yy,265,42,12 if len(val)<28 else 10)
     tag="가상 시나리오" if d["budget"]["scenario"]=="example" else "입력 자료 기준"
+    if d.get("stage8"):tag+="   /   투찰 역산은 평균 차입 가정"
     label(page,tag+"   /   "+b["reference_name"]+" "+eok(b["reference"])+"억원   /   부가세 제외",30,469,900,32)
     band(strategy,"2. 추진 전략","1. 손익분기점과 목표수익률")
     rows=[["검토 기준","대상","투찰액 (백만원)","입찰률","전체 이익률","당사 이익률"]]
@@ -176,6 +177,11 @@ def populate(deck,d,meta,folder):
        ["유보금",pct(v["hold"])+" 유보","준공 "+str(v["release_months"])+"개월 후 반환 가정"],
        ["자금 부족",eok(v["peak_won"])+"억원","차입 한도와 지급일별 부족액 확인"],
        ["목표수익률",pct(b["goal"]),"원가·지분 변경 시 투찰액 재산정"]]
+    if d.get("stage8"):
+        z=d["stage8"]
+        rows[2:]=[["잔액 기준 수익률",pct(z["margin"]),"시나리오 최저 "+pct(z["low"])],
+            ["최대 조달 필요액",eok(z["peak"])+"억원","차입 실적 입력 "+str(z["observed"])+"개월과 이후 예측"],
+            ["참여 사전 검토",z["status"],"미결 "+str(z["pending"])+"건. 참여 판단표 확인"]]
     for z in flags[:3]:
         rows.append([z["article"]+" "+z["status"],z["subject"],str(z["actual"])+"   /   "+z["limit"]])
     grid(risk,rows,[210,274,416],height=322,align=3)

@@ -76,12 +76,31 @@ text(front,"Date",d.time.slice(0,10).replaceAll("-",". "),box(80,608,900,39),{..
 notes(front,"어떤 구간과 물량이 이번 검토 범위에 들어가는지 먼저 확인합니다.","도면에서 확인한 기하와 지정한 공구 및 구조물 구간을 기준으로 합니다.");
 const money=v=>(v/1e8).toLocaleString("ko-KR",{minimumFractionDigits:2,maximumFractionDigits:2});
 const margin=v=>(100*v).toFixed(2)+"%";
+if(d.stage8){
+ const a=d.stage8;
+ const flags=a.conditions.filter(r=>r.status!=="충족").map(r=>r.item);
+ const q=page("참여 사전 검토   /   "+a.status,
+   a.agency+" 심사 조건은 "+a.award+"입니다. 당사 기준 이익은 "+money(a.profit)+"억원, 수익률은 "+margin(a.margin)+"입니다.",
+   "기존 평균 차입 가정은 뒤쪽 비교 자료에 별도 표시했습니다. 세부 근거는 참여 판단표에 있습니다.",
+   "추가 확인 항목을 점검한 후 위원회에서 의견을 작성합니다.","decision.xlsx / 참여 판단, 심사 기준, 손익 비교");
+ const parts=[["심의 전 확인",a.pending+"건"],["최저 수익률",margin(a.low)],["최대 조달 필요액",money(a.peak)+"억원"]];
+ for(let i=0;i<flags.length;i+=5)parts.push([i?"추가 확인":"검토할 항목",flags.slice(i,i+5).join("  ·  ")]);
+ table(q,["항목","검토 결과"],parts,[280,868],["left","left"]);
+ chunks(a.cases,6,(arr,no)=>{
+   const j=page("월별 차입잔액과 원가 변동"+no,"차입 실적 입력 "+a.observed+"개월과 이후 예측을 반영했습니다. 금액 단위는 억원입니다.",
+     "당사 기준이며 연장비와 재료비 보전액을 반영했습니다. 시나리오별 조달 한도와 월별 미조달액을 확인하세요.",
+     "원자재 가격과 공기 지연을 함께 검토합니다.","decision.xlsx / 손익 비교, 차입 원장, 자재 노출");
+   table(j,["조건","추가 재료비","지연 개월","금융비","최대 조달","이익","수익률"],
+    arr.map(x=>[x.name,money(x.material),String(x.delay),money(x.finance),money(x.peak),money(x.profit),margin(x.margin)]),
+    [390,148,110,122,132,124,122],["left"]);
+ });
+}
 const fin=d.consortium;
 if(fin){
  const ours=fin.ours,overall=fin.project;
  const tag=d.budget.scenario==="example"?"가상 조건":"입력 조건";
  const subtitle=(d.revision!=null?"   /   단가 반영 "+d.revision+"회":"");
- const f=page(ours.name+"의 조정 수익률은 "+margin(ours.margin)+"입니다",
+ const f=page((d.stage8?"평균 차입 가정에서 ":"")+ours.name+"의 조정 수익률은 "+margin(ours.margin)+"입니다",
    "물가변동과 금융비용을 반영한 "+ours.name+" 예상이익은 "+money(ours.profit_won)+"억원입니다"+subtitle,
    tag+" 기준입니다. 공구별 지분을 적용했으며 수익률의 분모는 각 구성사의 조정 공사비입니다.",
    "구성사마다 공구별 지분과 금융조건이 다르므로 전체 수익률과 다를 수 있습니다.",fin.basis+" / 지분 손익 및 구성사 손익 시트.");

@@ -2,7 +2,23 @@
 
 Windows에서 실행 중인 ZWCAD 2026을 Codex에 연결하는 로컬 MCP 서버입니다. 도면의 레이어와 객체를 조회하고 토목 물량을 집계하며 작업 복사본에서 도면을 수정할 수 있습니다.
 
-**v7.0.0**　[저장소 ZIP](https://github.com/rownlvh8875-coder/zwcad-mcp/archive/refs/heads/main.zip) · [설치 및 복구](./ZWCAD_MCP/README.md) · [7단계 실무 안내](./ZWCAD_MCP/7단계_실무안내.md) · [6단계 실무 안내](./ZWCAD_MCP/6단계_실무안내.md) · [5단계 실무 안내](./ZWCAD_MCP/5단계_실무안내.md) · [4단계 실무 안내](./ZWCAD_MCP/4단계_실무안내.md) · [3단계 실무 안내](./ZWCAD_MCP/3단계_실무안내.md) · [도구 31개 입력 규격](./검증/도구스키마.json)
+**v8.0.0**　[저장소 ZIP](https://github.com/rownlvh8875-coder/zwcad-mcp/archive/refs/heads/main.zip) · [설치 및 복구](./ZWCAD_MCP/README.md) · [8단계 실무 안내](./ZWCAD_MCP/8단계_실무안내.md) · [7단계 실무 안내](./ZWCAD_MCP/7단계_실무안내.md) · [6단계 실무 안내](./ZWCAD_MCP/6단계_실무안내.md) · [5단계 실무 안내](./ZWCAD_MCP/5단계_실무안내.md) · [4단계 실무 안내](./ZWCAD_MCP/4단계_실무안내.md) · [3단계 실무 안내](./ZWCAD_MCP/3단계_실무안내.md) · [도구 38개 입력 규격](./검증/도구스키마.json)
+
+## 8단계 입찰 사전 검토
+
+| 도구 | 산출 결과 |
+| --- | --- |
+| zwcad_tender | PDF·DOCX·HWPX·일반 HWP의 입찰공고 및 안내서 조건, 원문 위치와 충돌 |
+| zwcad_costlink | 설계·실행원가 Excel과 도면의 공구, 공종, 단위, 수량 대조 및 확인 후 단가 적용 |
+| zwcad_award | 발주기관·공고 판본과 조항, 가중치, 적격심사 가격 하한·점수, 공동이행 자격 조건 대조 |
+| zwcad_liquidity | 월별 차입·상환 및 평잔에 따른 이자와 수수료, 추가 재료비·공기 순연·복합 위험 |
+| zwcad_allocation | 회사별 도급 한도, 당사 자금 및 수익률 조건을 반영한 공동이행 지분 대안 |
+| zwcad_participation | 기술·원가·공고·자금·지분 등 11개 항목별 참여 판단과 미결 사유 |
+| zwcad_dossier | 참여 검토 Excel 10개 시트와 로컬 등록 양식의 체크리스트·실무진 및 경영진 의결서 초안 |
+
+[8단계 사용법과 검토 범위](./ZWCAD_MCP/8단계_실무안내.md)를 먼저 확인하세요. 실제 적용판과 점수, 공사 구분, 세금 기준, 원장·수량을 확인해 입력합니다. 종합심사 순위, 분담·혼합 지분, 증빙과 예외는 별도 검토합니다. 위원 평가, 의결과 서명은 자동화하지 않습니다.
+
+zwcad_link의 dossier=true로 단가 저장에 참여 검토표를 연동할 수 있습니다. company_form=true를 함께 사용하려면 지정된 형식의 국내 턴키용 빈 서식과 회사 발표자료 서식을 PC에 별도 등록합니다. 회사 양식과 생성 문서, 사업별 입력 파일은 제공하지 않습니다.
 
 ## 7단계 고도화
 
@@ -104,6 +120,7 @@ python -I -B install.py --remove
 | --- | --- |
 | 도면 정보, UCS, 레이어 및 객체 조회 | `zwcad_inventory`, `zwcad_summary`, `zwcad_context`, `zwcad_layers`, `zwcad_entities` |
 | 길이, 면적, 구조물, 중복 후보 및 측점 | `zwcad_net_area`, `zwcad_chainage`, `zwcad_measure`, `zwcad_survey`, `zwcad_results`, `zwcad_stations` |
+| 공고, 원가, 차입, 공동수급 및 심의 | tender, costlink, award, liquidity, allocation, participation, dossier |
 | 현금흐름·투찰 역산 | `zwcad_cashflow`, `zwcad_bid` |
 | 설계표·기준·지분 손익·보고서 연동 | `zwcad_tables`, `zwcad_standards`, `zwcad_finance`, `zwcad_link`, `zwcad_sync` |
 | 경계·종단·손익 | `zwcad_split`, `zwcad_profile`, `zwcad_budget` |
@@ -132,7 +149,7 @@ python -I -B install.py --remove
 
 ## 검증과 적용 범위
 
-- 모의 시험은 ZWCAD_MCP 폴더에서 `python -I -B test_simulated.py`, `python -I -B test_engineering.py`, `python -I -B test_stage4.py`, `python -I -B test_stage5.py`, `python -I -B test_stage6.py`, `python -I -B test_stage7.py`로 실행합니다. 실제 시험은 [시험 절차](./ZWCAD_MCP/README.md)에 따라 별도로 실행하며 새 DWG와 보고서를 만듭니다.
+- 모의 시험은 ZWCAD_MCP 폴더에서 `python -I -B test_simulated.py`, `python -I -B test_engineering.py`, `python -I -B test_stage4.py`, `python -I -B test_stage5.py`, `python -I -B test_stage6.py`, `python -I -B test_stage7.py`, `python -I -B test_stage8.py`로 실행합니다. 실제 시험은 [시험 절차](./ZWCAD_MCP/README.md)에 따라 별도로 실행하며 새 DWG와 보고서를 만듭니다.
 - 레이어별 길이와 면적은 원단위 단순합입니다. 지정 경계의 순면적은 별도로 계산합니다. 실제 축척, 구조물 분류, 중복, 겹침 및 공제를 검토한 후 사용합니다. 기본 설정에서는 참조 내부를 제외합니다. `references=blocks` 또는 `references=loaded_xrefs`를 선택하면 삽입된 정의 전체를 별도로 분석합니다. 잘린 부분과 숨김 상태는 반영하지 않습니다.
 - 기본 비교는 같은 계보의 도면 핸들 기준입니다. 형상 비교 모드에서는 이동·형상 변경이 삭제 및 추가 후보로 분리됩니다. PNG와 PDF는 XY 평면 개략도입니다. 일부 객체와 해치는 표시되지 않습니다.
 - MCP 응답에 도면명, 문자, 좌표 등이 포함될 수 있습니다. 업무 도면, 실제 작업 로그와 설정 백업을 공개 저장소에 추가하지 마세요.

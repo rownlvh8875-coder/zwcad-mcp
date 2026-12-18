@@ -1,19 +1,22 @@
-"""Local per-report Excel save watcher. No macros, application automation or supplied paths."""
+"""Local per-report Excel save watcher. No macros or supplied paths. Optional local Office draft copies only."""
 import hashlib,io,json,os,posixpath,re,shutil,subprocess,sys,tempfile,time,zipfile
 from contextlib import contextmanager
 from decimal import Decimal as D
 from pathlib import Path
 from xml.etree import ElementTree as ET
 sys.path.insert(0,str(Path(__file__).resolve().parent))
-import hj_reports,hj_review,hj_budget,hj_finance,hj_stage7
+import hj_reports,hj_review,hj_budget,hj_finance,hj_stage7,hj_stage8,hj_dossier
 
 BASE=Path.home()/"Documents/ZWCAD_MCP/Reports"
 REPORTS=("review.pptx","review.pdf")
 COMPANY=("committee.pptx","committee.pdf")
 def report_names(p):
     f=p/".sync/state.json"
-    if f.is_file():return REPORTS+COMPANY if load(f).get("company_form") else REPORTS
-    return REPORTS+COMPANY if (p/"committee.pptx").is_file() else REPORTS
+    meta=load(f) if f.is_file() else dict(company_form=(p/"committee.pptx").is_file(),dossier=(p/"decision.xlsx").is_file())
+    company=meta.get("company_form")
+    names=REPORTS+(COMPANY if company else ())
+    if meta.get("dossier"):names+=hj_dossier.REPORTS+(hj_dossier.COPIES if company else ())
+    return names
 def digest(data):return hashlib.sha256(data).hexdigest()
 def ensure(ok):
     if not ok:raise ValueError("Invalid linked package")
@@ -103,14 +106,22 @@ def recalc(c,packet,rates):
     for key,fn in [("cash_input",hj_stage7.cashflow),("bid_input",hj_stage7.bid)]:
         if packet.get(key):fn(c,state,packet[key])
     data.update(hj_stage7.report(state))
+    if packet.get("v8"):
+        packet["_state"]=hj_stage8.recalc(c,state,packet["v8"])
+        data["stage8"]=brief8(state)
     return data
 def record(c,p,result):
     a=p/".sync"
     state=load(a/"state.json")
     return dict(link_id=p.name[7:],folder=p.relative_to(Path.home()).as_posix(),revision=state["revision"],updated=state["time"],
                 watching=running(a),result=result,**state["totals"])
+def brief8(s):
+    return dict(status=s["decision"]["status"],pending=s["decision"]["pending"],profit=s["risk"]["base"]["profit"],
+        cases=s["risk_cases"],conditions=s["decision_rows"],agency=s["award"]["agency"],award=s["award"]["status"],observed=s["risk"]["observed"],
+        margin=s["risk"]["base"]["margin"],low=min(r["margin"] for r in s["risk_cases"]),peak=s["risk"]["peak"])
 def totals(data):
     result=dict(profit_won=data["budget"]["profit_won"],margin=data["budget"]["margin"])
+    if data.get("stage8"):result["stage8"]={k:v for k,v in data["stage8"].items() if k not in ("cases","conditions")}
     if data["consortium"]:
         r=data["consortium"]["ours"];result.update(our_profit_won=r["profit_won"],our_margin=r["margin"])
     if data.get("cash_summary"):
@@ -134,12 +145,17 @@ def create(c,s,a):
                 overheads=[dict(lot=v["lot"],indirect_pct=float(D(str(v["indirect_rate"]))*100),fixed_won=v["fixed_won"]) for v in s["budget_lots"]],
                 stress=[float(D(str(v["change"]))*100) for v in s["scenarios"]],lock=lock)
     ensure(totals(recalc(c,packet,rates))==totals(hj_review.brief(s,a["title"])))
+    if a.get("dossier"):
+        packet["v8"]=hj_stage8.capture(c,s,data["company_form"])
+        data["stage8"]=brief8(s)
     result=hj_review.generate(c,s,a,prepared=data,destination=p/"generated")
+    if packet.get("v8"):
+        result["files"].extend(hj_dossier.export(c,dict(s,**packet["v8"]),p/"generated",data["company_form"]))
     for f in result["files"]:(p/"generated"/f).rename(p/f)
     (p/"generated").rmdir()
     packet["images"]={n:digest((p/n).read_bytes()) for n in ("rail.png","profile.png") if (p/n).is_file()}
     write(d/"input.json",packet)
-    write(d/"state.json",dict(company_form=data["company_form"],revision=0,time=c.now().isoformat(),book=digest(book(p)),prices=rates,hashes=outputs(p),totals=totals(data)))
+    write(d/"state.json",dict(company_form=data["company_form"],dossier=bool(packet.get("v8")),revision=0,time=c.now().isoformat(),book=digest(book(p)),prices=rates,hashes=outputs(p),totals=totals(data)))
     if a["watch"]:start(c,p)
     return dict(**record(c,p,"생성 완료"),files=["HJ.xlsx",*result["files"]],slides=result["slides"])
 @contextmanager
@@ -160,8 +176,12 @@ def refresh(c,p):
         c.require(free,"BUSY","이미 갱신 중입니다.")
         state=load(d/"state.json");raw=book(p);sha=digest(raw)
         c.require(outputs(p)==state["hashes"],"EDITED","직접 수정된 보고서는 보존합니다. 새 연동을 사용하세요.")
-        if sha==state["book"]:return "단가 변경 없음"
         packet=load(d/"input.json")
+        if state.get("dossier"):
+            ensure(packet.get("v8"))
+            hj_stage8.fresh(c,packet["v8"])
+            if state.get("company_form"):c.require(hj_dossier.verify(c)==packet["v8"]["template_hashes"],"FORM","양식 변경. 새로 연동하세요.")
+        if sha==state["book"]:return "단가 변경 없음"
         try:rates,lock=prices(raw,p.name[7:],len(packet["lines"]))
         except Exception:raise c.Issue("BOOK","연동 ID와 단가 셀을 확인하세요. G·H열에는 0 이상인 원 단위 숫자만 입력합니다.")
         c.require(lock==packet["lock"],"LAYOUT","단가 외 기초 데이터 또는 표 구조 변경. 원본 입력을 복원하거나 새로 연동하세요.")
@@ -173,6 +193,8 @@ def refresh(c,p):
         with tempfile.TemporaryDirectory(dir=d) as td:
             tmp=Path(td)/"out"
             hj_review.generate(c,None,{},prepared=data,assets=p,destination=tmp)
+            if packet.get("v8"):
+                hj_dossier.export(c,packet["_state"],tmp,data["company_form"],data["revision"])
             c.require(sha==digest(book(p)),"RESAVED","저장 중입니다. 최신본으로 재검사합니다.")
             c.require(outputs(p)==state["hashes"],"EDITED","직접 수정된 보고서는 덮어쓰지 않습니다. 새 연동을 생성하세요.")
             previous=Path(td)/"previous";previous.mkdir()
@@ -181,7 +203,7 @@ def refresh(c,p):
             try:
                 for name in report_names(p):
                     os.replace(tmp/name,p/name);moved.append(name)
-                write(d/"state.json",dict(company_form=data.get("company_form",False),revision=data["revision"],time=c.now().isoformat(),book=sha,prices=rates,hashes=outputs(p),totals=totals(data)))
+                write(d/"state.json",dict(company_form=data.get("company_form",False),dossier=bool(packet.get("v8")),revision=data["revision"],time=c.now().isoformat(),book=sha,prices=rates,hashes=outputs(p),totals=totals(data)))
             except Exception:
                 for n in moved:os.replace(previous/n,p/n)
                 raise
@@ -202,7 +224,7 @@ def watch(c,p):
             except Exception as ex:
                 code=ex.code if isinstance(ex,c.Issue) else "IO"
                 write(d/"status.json",dict(ok=False,status=code,time=c.now().isoformat()))
-                if code in ("LAYOUT","BOOK","EDITED","REVENUE","SIZE","PRECISION","FORM","FORM_DATA","BID"):last=sig
+                if code in ("LAYOUT","BOOK","EDITED","REVENUE","SIZE","PRECISION","FORM","FORM_DATA","BID","STALE"):last=sig
                 time.sleep(5)
             time.sleep(1.2)
 def start(c,p):

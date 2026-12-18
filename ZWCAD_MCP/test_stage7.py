@@ -105,7 +105,7 @@ class Models(unittest.TestCase):
         self.assertEqual(self.s["cash_months"],old)
     def test_controlled_input(self):
         from jsonschema import Draft202012Validator
-        self.assertEqual(len(c.TOOLS),31)
+        self.assertEqual(len(c.TOOLS),38)
         for name,args in [("bid",self.bid),("cashflow",self.cash)]:
             v=Draft202012Validator(c.BY_NAME["zwcad_"+name]["inputSchema"])
             p=dict(args,snapshot="0"*24,drawing_id="0"*24)
