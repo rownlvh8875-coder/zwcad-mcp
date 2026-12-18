@@ -19,7 +19,7 @@ def isolated():
     print("New hidden ZWCAD",current,flush=True)
     return app
 
-def build(a,dest):
+def build(a,dest,extend=None):
     assert not a.Visible and a.Documents.Count<=1
     d=a.ActiveDocument if a.Documents.Count else a.Documents.Add()
     def empty(doc):
@@ -74,6 +74,8 @@ def build(a,dest):
     last=space.AddLightWeightPolyline(m.vector([1200000,1000000,1600000,1400000,2100000,1400000]))
     last.SetBulge(0,-math.tan(math.pi/8));last.Layer="S4_RAIL";last.Update();rail.append(last)
     assert space.Count==9
+    if extend:extend(doc,space,rect,line,pt,insert)
+    expected=space.Count
     doc.Regen(1)
     # ZoomExtents requires a visible view. Keep the test process hidden.
     vp=doc.ActiveViewport
@@ -84,7 +86,7 @@ def build(a,dest):
     doc.Close(False)
     reopened=a.Documents.Open(str(dest/"S4_RAIL.dwg"),True)
     m.assert_active(a,reopened)
-    assert reopened.ReadOnly and reopened.ModelSpace.Count==9
+    assert reopened.ReadOnly and reopened.ModelSpace.Count==expected
     return reopened,[reopened.ModelSpace.Item(i).Handle for i in range(5,9)]
 
 def probe(doc):
@@ -100,7 +102,7 @@ def probe(doc):
                 for j in range(coll.Count):
                     v=coll.Item(j)
                     print(v.ObjectName,v.Layer,m.optional(v,"Name"),m.optional(v,"Length"),flush=True)
-def verify(app,doc,ids,dest):
+def verify(app,doc,ids,dest,extra=None):
     # Route only this test client's in-memory JSON-RPC messages to the isolated COM process.
     def bind():
         assert not app.Visible
@@ -135,6 +137,8 @@ def verify(app,doc,ids,dest):
     while not r["complete"]:r=call("survey",resume=r["resume"])
     sid=r["snapshot"]
     def rows(key):return call("results",snapshot=sid,section=key,limit=100)["rows"]
+    if extra:
+        extra(call,sid,ids,rows,dest,server.cad.snapshots[sid]);assert doc.Saved;return
     print(r["summary"]["references"],rows("reference_issues"),flush=True)
     measured=rows("internals")
     print([(x["layer"],x["length"],x.get("area")) for x in measured],flush=True)

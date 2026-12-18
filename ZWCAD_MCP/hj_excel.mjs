@@ -11,7 +11,10 @@ const sheets=new Map(tables.map(t=>[t.name,wb.worksheets.add(t.name)]));
 const col=i=>String.fromCharCode(66+i);
 const n=d.tables[0].rows.length+6;
 const ranges=[];
-for(const t of [d.tables[0],...tables.slice(0,-1).sort((a,b)=>Number(a.name==="공구 물량")-Number(b.name==="공구 물량"))]){
+const rank=n=>["공구 물량","공사비 내역","공구 손익","수주 손익","원가 민감도"].indexOf(n);
+const endOf=n=>6+tables.find(v=>v.name===n).rows.length;
+const span=(n,c)=>"'"+n+"'!$"+c+"$7:$"+c+"$"+endOf(n);
+for(const t of [d.tables[0],...tables.slice(0,-1).sort((a,b)=>rank(a.name)-rank(b.name))]){
   const ws=sheets.get(t.name),end=6+t.rows.length,last=col(t.header.length-1);
   const r=a=>ws.getRange(a);
   ws.showGridLines=false;
@@ -60,6 +63,40 @@ for(const t of [d.tables[0],...tables.slice(0,-1).sort((a,b)=>Number(a.name==="�
     if(t.note&&!t.name.startsWith("순면적")&&t.name!=="측점")for(const i of numeric){
       const h=t.header[i];
       r(col(i)+"7:"+col(i)+end).setNumberFormat(/대비$/.test(h)?"0.00%":/수$|번호$|구간$/.test(h)?"#,##0":h==="접속 오차 m"?"0.00000000":"#,##0.000");
+    }
+    if(t.note)for(const i of numeric){
+      const h=t.header[i],target=r(col(i)+"7:"+col(i)+end);
+      if(h.endsWith(" 원"))target.setNumberFormat("#,##0;[Red](#,##0);0");
+      if(h.endsWith("률")||h==="간접비율")target.setNumberFormat("0.00%;[Red](0.00%);0.00%");
+      if(h.includes("곡률 1"))target.setNumberFormat("0.00000000");
+      if((t.name==="공사비 내역"&&h==="수량")||(t.name==="분할 검산"&&h==="잔차"))target.setNumberFormat("#,##0.000000");
+    }
+    const edit=addr=>{r(addr).format.fill="#E6F0FF";r(addr).format.font={name:font,color:"#1456A0",bold:true,size:10}};
+    const put=(column,j,expr)=>{r(column+j).formulas=[["="+expr]]};
+    if(t.name==="공사비 내역")edit("G7:H"+end);
+    if(t.name==="공구 손익"){edit("E7:E"+end);edit("G7:G"+end)}
+    if(t.name==="원가 민감도")edit("B7:B"+end);
+    if(t.name==="수주 손익"){r("B7:J7").format.fill="#D7F1EB";r("B7:J7").format.font={name:font,size:11,bold:true,color:teal}}
+    for(let j=7;j<=end;j++){
+      if(t.name==="공사비 내역"){
+        const key=t.rows[j-7][1],isQty=key==="공구 물량";
+        put("F",j,"ROUND(SUMIFS("+span(key,isQty?"E":"D")+","+span(key,isQty?"J":"F")+",$K"+j+"),6)");
+        put("I",j,"ROUND(F"+j+"*G"+j+",0)");put("J",j,"ROUND(F"+j+"*H"+j+",0)");
+      }
+      if(t.name==="공구 손익"){
+        for(const [to,from] of [["C","I"],["D","J"]])put(to,j,"SUMIFS("+span("공사비 내역",from)+","+span("공사비 내역","L")+",$K"+j+")");
+        put("F",j,"ROUND(D"+j+"*E"+j+",0)");
+      }
+      if(t.name==="수주 손익")for(const h of ["C","D","F","G"])put(h,j,"SUM("+span("공구 손익",h)+")");
+      if(["수주 손익","공구 손익"].includes(t.name)){
+        put("H",j,"D"+j+"+F"+j+"+G"+j);put("I",j,"C"+j+"-H"+j);
+        put("J",j,'IF(C'+j+'=0,"",I'+j+'/C'+j+')');
+      }
+      if(t.name==="원가 민감도"){
+        put("C",j,"'수주 손익'!$C$7");put("D",j,"ROUND('수주 손익'!$H$7*(1+B"+j+"),0)");
+        put("E",j,"C"+j+"-D"+j);put("F",j,'IF(C'+j+'=0,"",E'+j+'/C'+j+')');
+      }
+      if(t.name==="분할 검산")put("I",j,"E"+j+"-F"+j+"-G"+j+"-H"+j);
     }
     if(t.name==="공구 물량"){
       const lastItem=6+tables.find(v=>v.name==="물량 근거").rows.length;

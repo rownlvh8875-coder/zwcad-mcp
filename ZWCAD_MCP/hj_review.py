@@ -78,7 +78,13 @@ def brief(s,title):
     paths={v["path"] for v in s["rail_segments"]}
     ignored=[v for v in s["lot_issues"] if v["issue"]=="UNMAPPED"]
     refs=s["summary"].get("references",{})
-    return dict(title=title,drawing=s["drawing"],time=s["time"],rail=r,alignment=s["rail_lots"],lots=s["lots"],
+    totals=[]
+    for unit in ("m","㎡"):
+        checks=[v for v in s.get("split_checks",[]) if v["unit"]==unit]
+        if checks:
+            totals.append(dict(unit=unit,**{k:math.fsum(v[k] for v in checks) for k in ("original","assigned","outside","border")}))
+    return dict(title=title,allocation=summary,checks=totals,profile=s.get("profile"),transitions=s.get("transitions",[]),
+                budget=s.get("budget"),finance=s.get("budget_lots",[]),scenarios=s.get("scenarios",[]),drawing=s["drawing"],time=s["time"],rail=r,alignment=s["rail_lots"],lots=s["lots"],
                 scale=summary["scale"],ref=refs,unmapped=len(ignored),unmapped_rail=sum(v["path"] in paths for v in ignored),
                 issues=summary["issues"],unused=len(summary["unused_rules"]),assigned=summary["assigned"],
                 reference_issues=summary["reference_issues"],reference_mode=summary["references"],
@@ -89,6 +95,7 @@ def brief(s,title):
 def generate(c,s,a):
     c.require("rail" in s and s.get("lots"),"REVIEW","같은 분석에서 공구 물량과 노선을 먼저 확정하세요.")
     data=brief(s,a["title"])
+    c.require(len(data["finance"])<=6 and len(data["transitions"])<=60,"REVIEW_SIZE","손익은 공구 6개, 완화곡선은 60개까지 지원합니다.")
     c.require(len(data["alignment"])<=6 and len(data["lots"])<=60 and len(data["segments"])<=120 and
               sum(len(v["structures"]) for v in data["alignment"])<=60,"REVIEW_SIZE","보고서 한도는 공구 6개, 물량·구조물 각 60행, 선형 120구간입니다. 범위를 좁히거나 Excel로 출력하세요.")
     home=Path(__file__).resolve().parent;node=hj_reports.RUNTIME
@@ -104,6 +111,11 @@ def generate(c,s,a):
         td=Path(temp)
         omitted=draw_route(s,td)
         data["omitted_labels"]=omitted
+        files=["review.pptx","review.pdf","rail.pdf","rail.png"]
+        if data["profile"]:
+            import hj_profile_plot
+            hj_profile_plot.draw(s,td)
+            files.extend(["profile.pdf","profile.png"])
         env={k:v for k,v in os.environ.items() if k.upper() in ("SYSTEMROOT","WINDIR","USERPROFILE","TEMP","TMP","LOCALAPPDATA","APPDATA")}
         cmd=[str(exe),str(home/"hj_review.mjs")]
         try:
@@ -122,6 +134,6 @@ def generate(c,s,a):
                 page.insert_image(page.rect,filename=str(im))
             doc.save(td/"review.pdf",deflate=True)
         folder.mkdir(exist_ok=False)
-        for f in ("review.pptx","review.pdf","rail.pdf","rail.png"):shutil.copyfile(td/f,folder/f)
+        for f in files:shutil.copyfile(td/f,folder/f)
     return dict(folder=folder.relative_to(Path.home()).as_posix(),files=sorted(f.name for f in folder.iterdir()),slides=slides,
                 omitted_boundary_labels=omitted,as_of=s["time"],note="편집 가능한 표와 평면도 이미지. 검토 PDF는 슬라이드 미리보기입니다. 공구·노선 집계는 별도 검토하세요.")

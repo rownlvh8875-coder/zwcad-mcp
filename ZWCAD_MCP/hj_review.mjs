@@ -41,7 +41,7 @@ function notes(slide,cue,src){
 }
 const source="자료  "+r.name+" 도면 분석    "+d.time.slice(0,10)+(d.filtered||d.scope!=="model"?"    선택 범위 기준":"");
 function page(heading,sub,note,cue,src){
-  if(/[.]$/.test(heading)||/[.]$/.test(sub))throw Error("heading punctuation");
+  if(!heading || !sub)throw Error("Missing title or subtitle");
   const s=pres.slides.add({layoutId:body.id});s.background.fill=white;
   title(s,heading);subtitle(s,sub);footer(s,source+"    "+note);
   notes(s,cue,src);return s;
@@ -70,13 +70,41 @@ function chunks(items,count,callback){
 const coverHeading=slot(cover,"Title","title",0,box(77,181,1120,185),style(d.title.length>26?34:44,white,true));
 const front=pres.slides.add({layoutId:cover.id});front.background.fill="#102F46";
 coverHeading(front,d.title);
-text(front,"Purpose","철도 선형과 공구별 물량 검토",box(80,378,1110,64),style(23,"#AEECDB",true));
+text(front,"Purpose",d.budget?(d.budget.scenario==="example"?"가상 단가를 적용한 공구별 손익과 철도 선형 검토":"공구별 예상 손익과 철도 선형 검토"):"철도 선형과 공구별 물량 검토",box(80,378,1110,64),style(23,"#AEECDB",true));
 text(front,"Audience","HJ중공업 토목영업팀",box(80,553,900,48),style(17,white));
 text(front,"Date",d.time.slice(0,10).replaceAll("-",". "),box(80,608,900,39),{...style(14,"#BBD2DE"),italic:true});
 notes(front,"어떤 구간과 물량이 이번 검토 범위에 들어가는지 먼저 확인합니다.","도면에서 확인한 기하와 지정한 공구 및 구조물 구간을 기준으로 합니다.");
+const money=v=>(v/1e8).toLocaleString("ko-KR",{minimumFractionDigits:2,maximumFractionDigits:2});
+const margin=v=>(100*v).toFixed(2)+"%";
+if(d.budget){
+ const b=d.budget,tag=b.scenario==="example"?"가상 단가":"입력 단가";
+ const scope=tag+" · 부가세 제외 · "+(b.structures?"공구 물량과 구조물 연장":"공구 물량")+(b.partial?" · 일부 물량 제외":"");
+ const f=page("예상수익률은 "+margin(b.margin)+"입니다",
+  "공사비 "+money(b.revenue_won)+"억원에서 실행원가 "+money(b.cost_won)+"억원을 빼면 예상이익은 "+money(b.profit_won)+"억원입니다",
+  scope+" 기준입니다. 예상수익률은 예상이익을 공사비로 나눈 값입니다.",
+  "공구별 수익률 차이와 산출에서 빠진 공종을 검토합니다. 공사비와 원가는 원 단위로 계산한 뒤 억원으로 표시했습니다.",
+  b.basis+" / 공사비 내역과 공구 손익 시트. 직접비에 간접비, 고정비를 더했습니다.");
+ const row=v=>[v.lot||"전체",money(v.revenue_won),money(v.cost_won),money(v.profit_won),margin(v.margin)];
+ table(f,["공구","공사비 (억원)","실행원가 (억원)","예상이익 (억원)","수익률"],[...d.finance.map(row),row(b)],[190,235,250,250,223],["left"],true);
+ const costs=page("실행원가 구성",
+   "직접비 "+money(b.direct_won)+"억원, 간접비 "+money(b.indirect_won)+"억원, 고정비 "+money(b.fixed_won)+"억원을 반영했습니다",
+   scope+" 기준입니다. 간접비는 공구별 직접비에 간접비율을 곱한 값입니다.",
+   "고정비가 직접비와 겹치지 않는지 확인합니다.",b.basis+" / 공구 손익 및 수주 손익 시트.");
+ const cr=v=>[v.lot||"전체",money(v.direct_won),v.indirect_rate==null?"":margin(v.indirect_rate),money(v.indirect_won),money(v.fixed_won),money(v.cost_won)];
+ table(costs,["공구","직접비 (억원)","간접비율","간접비 (억원)","고정비 (억원)","원가 (억원)"],
+   [...d.finance.map(cr),cr(b)],[171,208,151,210,204,204],["left"],true);
+ if(d.scenarios.length>1)chunks(d.scenarios,7,(rows,suffix)=>{
+   const h=b.cost_won>0?(b.profit_won>=0?"실행원가가 "+margin(b.profit_won/b.cost_won)+" 오르면":"실행원가가 "+margin(-b.profit_won/b.cost_won)+" 내려가면")+" 손익분기점에 도달합니다":"실행원가가 0원이므로 손익분기 변동률을 표시하지 않았습니다";
+   const pg=page("실행원가 변동에 따른 손익"+suffix,h,scope+" 기준입니다. 공사비를 고정하고 실행원가 총액만 조정했습니다.",
+   "수익률과 원가 변동률의 분모는 각각 공사비와 실행원가입니다.",b.basis+" / 원가 민감도 시트.");
+   table(pg,["원가 변동률","공사비 (억원)","실행원가 (억원)","예상이익 (억원)","수익률"],
+     rows.map(v=>[(v.change>0?"+":"")+margin(v.change),money(v.revenue_won),money(v.cost_won),money(v.profit_won),margin(v.margin)]),
+     [205,231,256,245,211],["right"]);
+ });
+}
 const s=page("중심선 총연장은 "+fmt(r.length_m)+"m입니다",
  "직선 "+fmt(r.straight_m)+"m와 원곡선 "+fmt(r.curve_m)+"m를 지정한 순서대로 연결했습니다",
- "수평면 기준이며 종단과 완화곡선은 별도로 검토해야 합니다.",
+ d.profile?"원도면의 평면 중심선입니다. 완화곡선 분석 구간은 원래 연장에 포함됩니다.":"수평면 기준이며 종단과 완화곡선은 별도로 검토해야 합니다.",
  "공구 경계 측점을 확인하고, 최소 곡선 반경이 나타나는 구간을 선형표에서 대조합니다.",
  "공구 연장 및 철도 선형 시트. 연장은 도면 원단위에 "+String(d.scale)+"을 곱해 m로 환산했습니다.");
 const bytes=await fs.readFile("rail.png");
@@ -114,6 +142,49 @@ chunks(d.segments,7,(seg,ending)=>{
   seg.map(x=>[String(x.index),x.turn,fmt(x.from_m),fmt(x.to_m),fmt(x.length_m),x.radius_m==null?"":fmt(x.radius_m)]),
   [106,175,225,225,221,196],["center","left"]);
 });
+if(d.profile){
+ const v=d.profile;
+ const z=page("종단 계획고와 캔트 변화",
+    "최고 계획고는 "+fmt(v.highest.value)+"m, 최저 계획고는 "+fmt(v.lowest.value)+"m이며 최대 절대 기울기는 "+fmt(v.max_grade_permille)+"‰입니다",
+    "종단 교점과 설정 캔트 표를 사용했습니다. 수평 측점과 원도면의 평면 좌표는 유지했습니다.",
+    "곡선의 고점과 저점 위치, 캔트 방향 변경부를 확인합니다.",v.basis+" / 종단 선형 및 종단과 캔트 시트.");
+ const pic=await fs.readFile("profile.png");
+ z.images.add({blob:pic.buffer.slice(pic.byteOffset,pic.byteOffset+pic.byteLength),contentType:"image/png",fit:"contain",alt:"측점별 종단 계획고와 설정·평형 캔트",position:box(66,175,1148,470.68)});
+ const g=page("종단선형과 캔트 분석",
+    "속도 "+fmt(v.speed_kmh)+"km/h와 평형캔트 계수 "+fmt(v.cant_factor)+"을 적용했습니다",
+    "일정 속도로 계산한 값입니다. 적용 기준과 허용 한도는 별도로 검토해야 합니다.",
+    "계획고는 입력한 교점과 대칭 포물선에서 산출합니다. 부족과 초과 캔트의 최대 발생 위치를 확인합니다.",v.basis+" / 선형 요약 시트.");
+ table(g,["항목","분석값","측점 또는 산출 기준"],[
+    ["최고 계획고",fmt(v.highest.value)+" m",fmt(v.highest.station_m)+" m"],
+    ["최저 계획고",fmt(v.lowest.value)+" m",fmt(v.lowest.station_m)+" m"],
+    ["경사장",fmt(v.slope_length_m)+" m","종곡선 "+v.vertical_curves+"개를 포함한 연장"],
+    ["최대 설정 캔트 절댓값",fmt(v.max_cant_mm)+" mm","전 구간 최대"],
+    ["최대 부족 캔트",fmt(v.max_deficiency.value)+" mm",fmt(v.max_deficiency.station_m)+" m"],
+    ["최대 초과 캔트",fmt(v.max_excess.value)+" mm",fmt(v.max_excess.station_m)+" m"],
+    ["캔트 변화율 절댓값",fmt(v.max_cant_rate_mm_s)+" mm/s","설정 캔트의 초당 변화량 최댓값"]
+ ],[326,282,540],["left","right","left"]);
+ chunks(d.transitions,7,(rows,suffix)=>{
+   const pg=page("클로소이드 완화곡선"+suffix,
+      "완화구간은 "+v.transitions+"개, 총 "+fmt(v.transition_length_m)+"m이며 곡률이 불연속인 지점은 "+v.curvature_jumps+"곳입니다",
+      "좌곡선은 양수, 우곡선은 음수입니다. 반경은 m 단위이며 회전각 차이는 원래 선형과 비교한 값입니다.",
+      "완화구간의 측점 길이는 전체 노선에 다시 더하지 않습니다. 별도 좌표 설계가 필요합니다.",v.basis+" / 완화곡선 시트.");
+   const rad=n=>n?fmt(n):"직선";
+   table(pg,["시점 (m)","종점 (m)","반경 변화","길이 (m)","A (m)","회전각 차이 (°)"],
+      rows.map(t=>[fmt(t.from_m),fmt(t.to_m),rad(t.start_radius_m)+" → "+rad(t.end_radius_m),fmt(t.length_m),fmt(t.A_m),fmt(t.delta_deg)]),
+      [170,173,248,159,152,246],["right","right","center"]);
+ });
+}
+if(d.checks.length){
+ const b=d.allocation;
+ const p=page("공구 경계에서 나눈 물량",
+   "대상 객체 "+b.objects+"개 중 "+b.split_objects+"개가 여러 공구에 걸쳐 있어 총 "+b.assigned+"건으로 나눠 집계했습니다",
+   "공유선은 경계와 일치하는 부분입니다. 공유선 수량과 공구 밖 잔량은 합계에서 제외했습니다.",
+   "원수량에서 공구 배정량, 공구 밖, 공유선 수량을 빼서 오차를 확인합니다.","분할 검산과 물량 근거 시트. 측정 가능한 객체의 단위별 합계.");
+ table(p,["단위","분할 전","공구 배정","공구 밖","공유선","잔차"],
+   d.checks.map(t=>[t.unit,fmt(t.original),fmt(t.assigned),fmt(t.outside),fmt(t.border),fmt(t.original-t.assigned-t.outside-t.border)]),
+   [160,217,213,195,183,180],["center"]);
+ text(p,"Allocation policy","같은 객체라도 공구가 다르면 각 공구에 해당하는 길이 또는 면적만 반영했습니다.",box(68,473,1130,66),style(18,teal,true));
+}
 const itemSums=new Map();
 for(const v of d.lots){
   const key=JSON.stringify([v.item,v.unit]);
@@ -123,7 +194,7 @@ const summary=[...itemSums].map(([k,v])=>{const [n,u]=JSON.parse(k);return n+" "
 chunks(d.lots,7,(rows,ending)=>{
  const pg=page("공구별 주요 물량"+ending,
   summary.length<=57?"전체 공구 합계    "+summary:"공종별로 측정 단위를 구분해 집계했습니다. 중심선 연장과 별도로 검토합니다",
-  "객체 수는 산출에 반영한 도면 객체의 개수입니다.","물량 근거 시트에서 블록과 외부참조의 삽입 경로를 확인합니다.","공구 물량 및 물량 근거 시트.");
+  d.checks.length?"경계에 걸친 객체는 공구별로 나누어 셌습니다.":"객체 수는 산출에 반영한 도면 객체의 개수입니다.","물량 근거 시트에서 블록과 외부참조의 삽입 경로를 확인합니다.","공구 물량 및 물량 근거 시트.");
  table(pg,["공구","공종","단위","물량","객체 수"],rows.map(z=>[z.lot,z.item,z.unit,fmt(z.total),String(z.count)]),[220,359,135,248,186],["left","left","center"]);
 });
 const issues=d.issues,sc=d.sources;
@@ -133,7 +204,7 @@ const qa=page("물량 산출 범위와 확인 사항",caution,
     "규칙이 충돌하는 항목의 담당 공구와, 아직 분류하지 않은 객체의 포함 여부를 결정합니다.",
     "참조 삽입, 물량 근거, 배정 규칙 및 배정 확인 시트. 계산 시각 "+d.time);
 table(qa,["검토 항목","건수","처리 기준"],[
- ["물량에 반영한 객체",String(d.assigned),"모형 "+(sc.model||0)+"개, 블록 "+(sc.block||0)+"개, 외부참조 "+(sc.xref||0)+"개"],
+ [d.checks.length?"공구별 배정 건수":"물량에 반영한 객체",String(d.assigned),"모형 "+(sc.model||0)+"개, 블록 "+(sc.block||0)+"개, 외부참조 "+(sc.xref||0)+"개"],
  ["공종 미배정",String(d.unmapped),"중심선 "+d.unmapped_rail+"개와 기타 "+(d.unmapped-d.unmapped_rail)+"개를 물량에서 제외"],
  ["규칙 충돌 및 측정 불가",String((issues.CONFLICT||0)+(issues.UNMEASURED||0)),"물량에서 제외하고 배정 규칙을 재검토"],
  ["중복 후보",String(issues.DUPLICATE_CANDIDATE||0),"도면의 동일 형상과 경로를 대조"],

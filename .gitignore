@@ -54,6 +54,14 @@ Thumbs.db
 # Local civil engineering sessions
 HJ_v3_*/
 HJ_v4_*/
+HJ_v5_*/
+*.xlsm
+*.ppt
+*.dwf
+*.dwl
+*.tsv
+*.sqlite*
+*.db
 *.hwp
 *.hwpx
 *.docx
